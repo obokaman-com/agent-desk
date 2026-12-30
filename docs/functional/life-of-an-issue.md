@@ -23,7 +23,7 @@ Several people can each have an engine on the same repository: **who is assigned
 | Only other people | Not of the owner, also if the owner opened it. If it was, its session is stopped as when its labels are taken off, and its folder stays. Its pull request, if there is one, is still of who opened it |
 | The owner and others | Of the owner if it has a worktree here. If not, it does not start, and shows in `Your turn` with `It is assigned to more than one person.`, with nothing on GitHub |
 
-The engine never takes the owner off an issue. One person with two computers is still one owner: their two engines cannot follow the same repository.
+The engine never takes the owner off an issue. One person with two computers is still one owner: an engine that finds `agent:implementing` on an issue of its owner with no worktree here takes it for an attempt of its own that was cut, and starts it again. So their two engines cannot follow the same repository.
 
 An attempt starts if the issue is of the owner and:
 

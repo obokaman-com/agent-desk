@@ -48,6 +48,10 @@ Use the command and not the file of the release: the app is not notarized by App
 It opens the board at <http://127.0.0.1:4747>. Press `Choose a repo`, and it finds your copy and how the project is installed and tested. The rest is
 in [Getting started](docs/guide/getting-started.md).
 
+**Run it on one computer only.** Another Agent Desk of yours does not know what the first one has taken: both would work on the same issue or review
+the same pull request. The rest of your team can each run their own on the same repositories
+([how they share the work](docs/guide/issues.md#with-more-people-on-the-repository)).
+
 ## What an agent cannot do
 
 An agent reads what other people write, and any of it can try to fool it. So the limits do not depend on what it is told:
@@ -90,8 +94,8 @@ packaging/macos/dmg.sh                                 # the app and its DMG, in
 packaging/linux/build.sh                               # what installs it on Linux, in build/ (from a Mac too)
 ```
 
-Never have two engines of your own on the same repository: they would take the same issues. People of a team can, each with theirs
-([how](docs/guide/issues.md#with-more-people-on-the-repository)). Where everything is and how to check a change: [AGENTS.md](AGENTS.md).
+An engine that you start with `--data` counts as another computer: do not give it a repository that your app already has. Where everything is and how
+to check a change: [AGENTS.md](AGENTS.md).
 
 ## Licence
 
