@@ -100,6 +100,13 @@ func TestDetectPorts(t *testing.T) {
 	got := detected(t, "go1.27.4", map[string]string{"go.mod": "module x", "in/a_test.go": "s := httptest.NewServer(h)"})
 	same(t, "go", []any{got.Checks, got.More}, []any{[]string{"go vet ./..."}, []string{"go test ./..."}})
 	equal(t, "note", got.Notes[0], "Some tests open a port, and a session cannot: `go test ./...` is left out. Only your CI would run it.")
+	// Go runs its tests by package: only those that open one are left out.
+	got = detected(t, "go1.27.4", map[string]string{"go.mod": "// It is x.\nmodule example.com/x\n\ngo 1.27\n", "root_test.go": "net.Listen()\nfunc TestA(", "in/a_test.go": "s := httptest.NewServer(h)",
+		"in/b_test.go": "func TestB(", "well/c_test.go": "func TestC(", "$(x)/d_test.go": "net.Listen()"})
+	same(t, "go by packages", []any{got.Checks, got.More}, []any{[]string{"go vet ./...", "go test $(go list ./... | grep -vxF -e example.com/x -e example.com/x/in)"}, []string{"go test ./..."}})
+	equal(t, "note", got.Notes[0], "Some tests open a port, and a session cannot: `go test` leaves out `.` and `in`. Only your CI would run them.")
+	got = detected(t, "go1.27.4", map[string]string{"go.mod": "module x", "in/a_test.go": "net.Listen()\nfunc TestA(", "tools/go.mod": "module y", "tools/b_test.go": "func TestB("})
+	same(t, "no other package has tests", got.Checks, []string{"go vet ./..."})
 	got = detected(t, "", map[string]string{"package.json": `{"scripts":{"test":"t","lint":"l","build":"b"}}`, "test/a.test.ts": "server.listen(0)"})
 	same(t, "js", []any{got.Checks, got.More}, []any{[]string{"npm run lint"}, []string{"npm test", "npm run build"}})
 	got = detected(t, "", map[string]string{"pyproject.toml": "pytest", "uv.lock": "", "tests/test_a.py": `HTTPServer(("127.0.0.1", 0), H)`, "package.json": `{"scripts":{"test":"t"}}`, "a.spec.js": "x.listen(1)"})

@@ -3,6 +3,7 @@ package work
 import (
 	"cmp"
 	"fmt"
+	"path"
 	"regexp"
 	"slices"
 	"strconv"
@@ -40,6 +41,7 @@ type kind struct {
 	checks, more, domains []string
 	files                 []string
 	opens                 string
+	without               func(open []string) string // the command that leaves out the tests of some folders, if it can be told to
 	notes                 []string
 	start                 string
 }
@@ -52,6 +54,8 @@ var (
 	yarn1      = regexp.MustCompile(lineStart + `# yarn lockfile v1` + lineEnd)
 	usesPytest = regexp.MustCompile(`\bpytest\b`)
 	hasPytest  = regexp.MustCompile(lineStart + space + `*pytest\b`)
+	goModule   = regexp.MustCompile(`(?m)^module\s+"?([\w./~+-]+)`)
+	goFolder   = regexp.MustCompile(`^[\w./~+-]+$`) // of others go says that they are not valid, and they would go in a command
 	goVersion  = regexp.MustCompile(`go(\d+)\.(\d+)`)
 	anExample  = regexp.MustCompile(`^\.env[\w.-]*\.?(example|sample|template|dist)$`)
 	aVariable  = regexp.MustCompile(lineStart + space + `*(?:export +)?([A-Z][A-Z0-9_]*)=`)
@@ -147,6 +151,16 @@ func golang(t tree) *kind {
 		return nil
 	}
 	k := &kind{from: []string{"go.mod"}, test: "go test ./...", checks: []string{"go vet ./...", "go test ./..."}, files: []string{"*_test.go"}, opens: `httptest\.New(TLS|Unstarted)?Server|net\.Listen|ListenAndServe`}
+	if module := goModule.FindStringSubmatch(t.show("go.mod")); module != nil {
+		k.without = func(open []string) string {
+			var b strings.Builder
+			b.WriteString("go test $(go list ./... | grep -vxF")
+			for _, folder := range open {
+				b.WriteString(" -e " + path.Join(module[1], folder))
+			}
+			return b.String() + ")"
+		}
+	}
 	if slices.Contains(t.all, "vendor/modules.txt") { // it carries what it needs
 		return k
 	}
@@ -282,7 +296,7 @@ func Detect(run host.Run, dir, base string) (*Detected, error) {
 	}
 
 	d := Detected{Env: variables(t)}
-	var setups, left []string
+	var setups, left, apart []string
 	known := map[string]bool{}
 	for _, language := range languages {
 		k := language.of(t)
@@ -296,14 +310,40 @@ func Detect(run host.Run, dir, base string) (*Detected, error) {
 		d.Domains = append(d.Domains, k.domains...) // no two languages name one twice
 		d.From = append(d.From, k.from...)
 		d.Start = cmp.Or(d.Start, k.start)
+		foldersWith := func(what string) (all []string) {
+			for _, file := range strings.Split(out(slices.Concat([]string{"grep", "-lE", "-e", what, ref, "--"}, k.files, inner)...), "\n") {
+				if _, name, is := strings.Cut(file, ":"); is {
+					all = append(all, path.Dir(name))
+				}
+			}
+			slices.Sort(all)
+			return slices.Compact(all)
+		}
 		// A session cannot open a port, and a check that can never pass would keep the agent from finishing.
-		opens := k.test != "" && out(slices.Concat([]string{"grep", "-lE", "-e", k.opens, ref, "--"}, k.files, inner)...) != ""
-		if opens {
-			left = append(left, k.test)
+		var open []string
+		if k.test != "" {
+			open = foldersWith(k.opens)
+		}
+		test := k.test
+		if len(open) > 0 {
 			d.More = append(d.More, k.test)
+			test = ""
+			named := slices.DeleteFunc(slices.Clone(open), func(folder string) bool { return !goFolder.MatchString(folder) })
+			others := func(folder string) bool { return !slices.Contains(open, folder) }
+			if k.without != nil && len(named) > 0 && slices.ContainsFunc(foldersWith("^func Test"), others) {
+				test = k.without(named)
+				for _, folder := range named {
+					apart = append(apart, "`"+folder+"`")
+				}
+			} else {
+				left = append(left, k.test)
+			}
 		}
 		for _, check := range k.checks {
-			if !opens || check != k.test {
+			if check == k.test {
+				check = test
+			}
+			if check != "" {
 				d.Checks = append(d.Checks, check)
 			}
 		}
@@ -311,6 +351,9 @@ func Detect(run host.Run, dir, base string) (*Detected, error) {
 		d.Notes = append(d.Notes, k.notes...)
 	}
 	d.Setup = strings.Join(setups, " && ")
+	if len(apart) > 0 {
+		d.Notes = slices.Insert(d.Notes, 0, "Some tests open a port, and a session cannot: `go test` leaves out "+and(apart)+". Only your CI would run them.")
+	}
 	if len(left) > 0 {
 		quoted := make([]string, len(left))
 		for i, command := range left {
