@@ -204,6 +204,16 @@ func TestPage(t *testing.T) {
 	}
 }
 
+func TestVersion(t *testing.T) {
+	defer func(was string) { Version = was }(Version)
+	for version, want := range map[string]string{"1.2.3": `<small id="version">v1.2.3</small>`, "": `<small id="version"></small>`} {
+		Version = version
+		if _, page := open(t).ask("GET /"); !strings.Contains(page, want) {
+			t.Errorf("with %q, the page does not have %s", version, want)
+		}
+	}
+}
+
 func TestState(t *testing.T) {
 	d := open(t)
 	state, err := json.Marshal(map[string]string{"title": evil})

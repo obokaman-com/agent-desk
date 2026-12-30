@@ -24,7 +24,7 @@ The subject of a commit has 72 characters at most, not counting the ` (#12)` tha
 
 Not installed: `docs/`, `.github/`, `test/`, the Go tests and their `testdata`, the `.md` files of the root, `package.json`, `cmd/check-sandbox` and `scripts/` (except the one that draws the icons). The guide and the skill for writing on GitHub do count: they go inside the program.
 
-**`packaging/version` is the lowest version that can come out.** With no tag at all, that one comes out. To reach 1.0, `1.0.0` is written there, in a pull request: no commit gets there on its own. It is also the one carried by the apps that are built by hand.
+**`packaging/version` is the lowest version that can come out.** With no tag at all, that one comes out. To reach 1.0, `1.0.0` is written there, in a pull request: no commit gets there on its own. It is also the one carried by the apps that are built by hand, unless `VERSION` says another. The board shows it under the name of the app.
 
 ## The release
 

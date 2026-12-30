@@ -83,6 +83,8 @@ header { display: flex; align-items: center; gap: 16px; height: 68px; }
 .brand { display: flex; align-items: center; gap: 8px; }
 .brand .mascot { width: 48px; height: 36px; translate: 0 -6px; } /* its body, in the middle */
 h1 { font-size: var(--text-head); font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.name { display: grid; line-height: 1.2; }
+#version { color: var(--muted); font-size: var(--text-key); font-variant-numeric: tabular-nums; }
 #counts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--text-ui); transition: opacity .15s; }
 #counts a { display: inline-flex; align-items: center; gap: 6px; color: var(--soft); text-decoration: none; white-space: nowrap; }
 #counts a:hover { color: var(--ink); }
@@ -589,7 +591,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--page) 60%, transparent);
   body { --edge: 0px; margin: 0; min-height: 100dvh; border-radius: 0; }
   body::before { background: var(--corners, none), radial-gradient(340px 190px at 100% -40px, var(--light-1), transparent 72%), var(--card); }
   .wrap { padding-inline: 12px; }
-  header { gap: 8px; height: 56px; } h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .brand .mascot { width: 32px; height: 24px; translate: 0 -4px; }
+  header { gap: 8px; height: 56px; } h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #version { display: none; } .brand .mascot { width: 32px; height: 24px; translate: 0 -4px; }
   #counts { flex-wrap: nowrap; gap: 8px; } #counts span { display: none; } #app { gap: 0; }
   #fresh:not(.stopping) #fresh-said { display: none; } .hbtn { justify-content: center; width: 44px; height: 44px; padding: 0; } #fresh { width: 28px; } #fresh.stopping { width: auto; padding: 0 8px; } #sess { width: auto; min-width: 44px; padding: 0 10px; } .peek-acts button { min-height: 44px; } .msg:has(> .peek:not(.short)) { padding-bottom: 0; }
   #bar { flex-wrap: wrap; padding-bottom: 8px; } #filters { width: calc(100% + 24px); margin: 0 -12px; padding: 0 12px; } #repo { margin-left: 0; } #repo-pop, #repos-pop { right: auto; left: 0; } .rr-pick, #repos-go { min-height: 44px; }

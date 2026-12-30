@@ -6,7 +6,7 @@ The local page where the owner sees what is theirs to do, what is under way and 
 
 ## Header
 
-- The mascot, `Agent Desk` and the counters, `8 need you · 2 at work · 3 waiting · 11 to start`, which lead to their section. They do not change with the filters and do not count what is snoozed or finished. The tab title, `Agent Desk (8)`, and the app icon carry what waits for the owner.
+- The mascot, `Agent Desk` with its version in small under it (`v1.2.3`; an engine started with `go run` has none, and below 600 px neither shows) and the counters, `8 need you · 2 at work · 3 waiting · 11 to start`, which lead to their section. They do not change with the filters and do not count what is snoozed or finished. The tab title, `Agent Desk (8)`, and the app icon carry what waits for the owner.
 - What is under way, with its clock (`widgets Issue #12 11:00`); pressing it opens it. It does not show below 1180 px.
 - `Live · GitHub <ago>` with a green dot, `Offline` with a red one, or `Connecting`. On pressing it, and every time the owner comes back to the board, the page sends `POST /refresh`: the engine reads GitHub right away, unless it did so in the last 10 s. After the click it says `Reading GitHub…` until a new reading arrives.
 - The Claude Code icon with a number: the Claude sessions on this computer that are not from agent-desk and are still running. Pressing it gives the list (`Other Claude sessions on this computer`), each with its name and state (`working`, `idle`, `waiting for an answer`, `blocked` or one it does not know), first those that wait for the owner. With none, it does not show.

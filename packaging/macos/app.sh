@@ -29,7 +29,7 @@ if [ -n "${AGENT_DESK_ENGINE:-}" ]; then
   cp "$AGENT_DESK_ENGINE" "$ENGINE"
 else
   for arch in arm64 amd64; do
-    (cd "$REPO" && CGO_ENABLED=0 GOOS=darwin GOARCH=$arch go build -trimpath -ldflags="-s -w" -o "$TMP/$arch" ./cmd/agent-desk)
+    (cd "$REPO" && CGO_ENABLED=0 GOOS=darwin GOARCH=$arch go build -trimpath -ldflags="-s -w -X agent-desk/internal/board.Version=$VERSION" -o "$TMP/$arch" ./cmd/agent-desk)
   done
   lipo -create -output "$ENGINE" "$TMP/arm64" "$TMP/amd64"
 fi

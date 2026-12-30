@@ -27,6 +27,9 @@ import (
 //go:embed manifest.json
 var manifest []byte
 
+// Version is that of the app. The scripts of packaging/ write it; with go run there is none.
+var Version string
+
 // Server is the board: the page, its files and the state, only on this computer.
 type Server struct {
 	run, token string // of this start: with another one, the page loads itself again
@@ -50,7 +53,11 @@ type Server struct {
 // gives the photo of a login and its type, if it is already here; the one of "" is that of the owner.
 func New(files fs.FS, face func(login string) ([]byte, string), refuse string) *Server {
 	read := func(name string) string { return read(files, name) }
-	page := strings.NewReplacer("__STYLE__", read("board.css"), "__SCRIPT__", read("board.js")+read("board-repos.js")+read("board-design.js")).Replace(read("board.html"))
+	version := ""
+	if Version != "" {
+		version = "v" + Version
+	}
+	page := strings.NewReplacer("__VERSION__", version, "__STYLE__", read("board.css"), "__SCRIPT__", read("board.js")+read("board-repos.js")+read("board-design.js")).Replace(read("board.html"))
 	return &Server{run: rand.Text(), token: rand.Text(), page: page, files: files, face: face, refuse: refuse, changed: make(chan struct{})}
 }
 

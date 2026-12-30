@@ -57,6 +57,7 @@ A click, or `Enter`, opens a row on the right. From top to bottom:
 
 ## The header
 
+- Under the name, the version that you have.
 - The counters take you to their section. The number also shows on the tab and on the icon of the app.
 - The filters: `All`, `Yours`, `Issues`, `My PRs` and `Their PRs`, and the list of repositories, where each one has a gear with its settings.
   `Reviews only` marks the ones that you have not added.

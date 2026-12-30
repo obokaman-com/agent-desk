@@ -18,7 +18,7 @@ if tar --version | grep -q GNU; then OF_NOBODY=(--owner=0 --group=0 --numeric-ow
 for arch in ${ARCHS:-amd64 arm64}; do
   IN="$TMP/$arch/$NAME"
   mkdir -p "$IN"
-  (cd "$REPO" && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -ldflags="-s -w" -o "$IN/agent-desk" ./cmd/agent-desk)
+  (cd "$REPO" && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -ldflags="-s -w -X agent-desk/internal/board.Version=$VERSION" -o "$IN/agent-desk" ./cmd/agent-desk)
   cp "$REPO/packaging/start.sh" "$FROM/install.sh" "$FROM/agent-desk.desktop" "$IN/"
   cp "$REPO/web/icons/icon-512.png" "$IN/agent-desk.png"
   chmod 755 "$IN/agent-desk" "$IN/start.sh" "$IN/install.sh"
