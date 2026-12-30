@@ -6,7 +6,7 @@ How the version is decided, what is published and how it is installed or updated
 
 ## On each pull request, and on each push to `main`
 
-- `CI` runs what `AGENTS.md` asks for: the tests of the page, of the docs and of the commits, and `gofmt`, `go vet` and `go test` on Linux and on macOS. On Linux it installs bubblewrap and socat, and with `AGENT_DESK_SANDBOX=1` a limit that cannot be checked is a failure.
+- `CI` runs what `AGENTS.md` asks for: the tests of the page, of the docs and of the commits, and `gofmt`, `go vet` and `go test`, all on Linux. It installs bubblewrap and socat, and with `AGENT_DESK_SANDBOX=1` a limit that cannot be checked is a failure. There is no Mac in it, as GitHub takes long to give one and often gives none: of what is only for macOS it sees that it compiles (`GOOS=darwin go vet`), and its tests run on the Mac of `scripts/release.sh`, before each release.
 - `Pull request`, only there, checks that the title is valid as a commit message, because it will be one if everything is squashed into one, and writes in the summary of the run the version that would come out and its notes, if it is merged as a single commit. It runs again if the title changes.
 
 The subject of a commit has 72 characters at most, not counting the ` (#12)` that GitHub adds when it merges a pull request.
