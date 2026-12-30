@@ -49,3 +49,5 @@
 {"at":"2026-12-29T20:06:00.000Z","key":"widgets#7","attempt":2,"what":"explained","detail":"The test is in b_test.go."}
 {"at":"2026-12-29T20:07:00.000Z","key":"widgets#7","attempt":2,"what":"spoken","detail":"https://github.com/dana/widgets/pull/9#issuecomment-1\nIt holds."}
 {"at":"2026-12-30T10:00:00.000Z","key":"widgets#8","attempt":0,"what":"handed","detail":"{\"title\":\"Fix it\",\"body\":\"It fails\",\"criteria\":[\"It works\"]}"}
+{"at":"2026-12-30T10:00:00.000Z","key":"widgets#7","attempt":0,"what":"reserved","detail":"0123456789012345678901234567890123456789"}
+{"at":"2026-12-30T10:01:00.000Z","key":"widgets#7","attempt":1,"what":"taken","detail":""}

@@ -77,6 +77,7 @@ All in `~/.agent-desk` (mode 0700), or in the folder of `--data` (with `--port`)
 
 - `config.json`, `nuances/` and `learnings.json`, what the engine learns from what the owner corrects (`Learned from you`);
 - `lock`: the lock with the engine's pid;
+- `computer`: the id of this computer (see [two-computers.md](two-computers.md));
 - `journal.jsonl`: the journal (see [journal-and-recovery.md](journal-and-recovery.md));
 - `faces/<user>`: the GitHub photo of the owner and of whoever shows up in the history of a PR. Each one is asked for once and the board serves them at `/images/owner` and `/images/face?login=<user>`;
 - `workspaces/<repo>/<n>` and `workspaces/<repo>/<n>.json`: the worktree of each issue and what the engine knows about it;

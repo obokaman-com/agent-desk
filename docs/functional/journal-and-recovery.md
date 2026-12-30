@@ -8,7 +8,7 @@ How the engine starts and stops, what it keeps in the journal and how it goes on
 
 The app starts the engine that it carries inside, or it is started by hand with `agent-desk` (`go run ./cmd/agent-desk`). With no options it works with `~/.agent-desk` on port 4747. There are two other ways:
 
-- `--data <folder> --port <n>` (both at once): another data folder, with its own `config.json`, journal, lock, worktrees and clones. It has to be in what sessions do not read (`/Users`, `/Volumes` or `/private/tmp`; on Linux, `/home`, `/tmp` and others). Two engines of the same owner must not follow the same repo; those of different people can (see [life-of-an-issue.md](life-of-an-issue.md#who-can-start)).
+- `--data <folder> --port <n>` (both at once): another data folder, with its own `config.json`, journal, lock, worktrees and clones. It has to be in what sessions do not read (`/Users`, `/Volumes` or `/private/tmp`; on Linux, `/home`, `/tmp` and others). It counts as another computer of the owner: on the same repo, each one has different issues (see [two-computers.md](two-computers.md)).
 - `--watch`: a board that only looks, on 4748. It does nothing and writes nothing.
 
 On starting:
@@ -43,6 +43,7 @@ The events come out on the console, one line each (time, key, type of event and 
 `~/.agent-desk/journal.jsonl`, one JSON line per event: `{"at":"…","key":"widgets#4","attempt":2,"what":"published","detail":"…"}`. A 0600 file in a 0700 folder. A line that is broken, or of another shape, is skipped.
 
 - Of an issue: `started`, `retried`, `published`, `needs-you`, `stopped`, `merged`, `error`, `kept`, `asking`, `commented`, `dropped`, `no-result`, `result`, `command`, `labelled`, `replied`, `explained` (what the agent answers to the review), `spoken` (what it posted on the pull request), `joined`, `resumed`, `approved`, `handed` (what the owner handed over from the board).
+- Of which computer has it: `reserved` (the commit of this one, written down before it is on the ref) and `taken` (the owner took it from another one). See [two-computers.md](two-computers.md).
 - Of a pause for a usage limit: `limited` (until when) and `freed`.
 - Of a conversation: `said` (with an `id`; with `begins` if it starts another attempt, and then it goes after its `command`, `desk <id>`), `heard` (the `id`s that are delivered, written down before the session is relaunched), `unheard` (the relaunch failed; on the third in a row the message did not arrive) and `answered` (the answer, or empty).
 - Of a review: `review-requested`, `reviewing`, `review-invalid`, `reviewed`, `review-posted`, `review-marked`, `review-back`, `review-dropped`, `review-reset`, `review-closed`, `review-ignored`; if it goes out in steps, `review-started`, `review-unsent` and `review-threads`.
@@ -60,12 +61,12 @@ Each effect on GitHub or on disk is written down before or after, according to w
 - `agent:review` is put before writing down `review-requested`.
 - `review-started` is written down before creating the unsubmitted review on GitHub: after a crash the engine knows it is its own and deletes it, or sees that it went out (see [other-peoples-pull-requests.md](other-peoples-pull-requests.md)).
 - `published` is written down after creating the pull request; a merge that was left halfway is finished from there.
-- Before something that comes out of a session goes out, the engine looks again whether the owner has written or has entered, and then it does not go out.
+- Before something that comes out of a session goes out, the engine looks again whether the owner has written or has entered, and whether another computer has taken it, and then it does not go out.
 
 ## What happens on coming back
 
 - The state of each task comes from GitHub (labels, pull requests) together with the journal and the worktrees.
-- The lists from GitHub and of sessions can lag: after writing labels, it trusts its own for 60 s if the list still brings the previous ones. A session that should show and does not is waited for 120 s before it is given up as gone; meanwhile, nothing of that task is resumed, asked, launched, stopped or posted.
+- The lists from GitHub and of sessions can lag: after writing labels or a reservation, it trusts its own for 60 s if the list still brings the previous ones. A session that should show and does not is waited for 120 s before it is given up as gone; meanwhile, nothing of that task is resumed, asked, launched, stopped or posted.
 - The owner is inside the session that their `claude attach` says: the one with that `id`, short or whole, and if there is none, all those that have it in their name.
 - If they are inside a session that does not show in `claude agents`, nothing at all is decided: `You are inside a session that is not in the list from Claude: waiting a little before going on.` It lasts until the list brings it, they leave or 120 s go by.
 - A folder that was set aside (see [session-isolation.md](session-isolation.md)) is put back in its place before anything else.
@@ -73,6 +74,7 @@ Each effect on GitHub or on disk is written down before or after, according to w
 
 ## If the journal is lost
 
+- What this computer had reserved seems to be of another one, until the owner presses `Take it here`.
 - Issues go on from their labels; the history and the counts (attempts, pauses) are lost, and so are the conversations.
 - An open pull request with no events is rebuilt from the hidden marks of the engine's comments (see [verdict.md](verdict.md)): the record comes back as published, with its rounds and open problems without the body.
 - Reviews on other people's pull requests carry no marks: one that still has its `agent:review` label is reviewed again, and its draft waits for the owner.

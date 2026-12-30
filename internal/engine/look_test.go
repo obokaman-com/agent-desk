@@ -42,8 +42,9 @@ type computer struct {
 	reviewed list // the ones of others that she reviewed
 	answers  list // what others say on hers
 	sessions list
-	fails    string   // a command that has this fails
-	ran      []string // the commands
+	refs     map[string]string // the reservations, by their name whole
+	fails    string            // a command that has this fails
+	ran      []string          // the commands
 }
 
 const working = `{"repos":[{"name":"dana/widgets","path":"/w/widgets"}],"owner":"dana","model":"opus"}`
@@ -147,6 +148,14 @@ func (c *computer) run(x host.Command) (host.Result, error) {
 		out = object{"data": object{"search": with(nodes(c.asks...), object{"issueCount": len(c.asks)}), "reviewed": with(nodes(c.reviewed...), object{"pageInfo": page["pageInfo"]})}}
 	case strings.Contains(line, "author:@me"):
 		out = object{"data": object{"search": with(nodes(c.answers...), object{"pageInfo": page["pageInfo"]})}}
+	case strings.Contains(line, "/git/matching-refs/"):
+		all := list{}
+		for ref, commit := range c.refs {
+			if strings.HasPrefix(line, "gh api --paginate --slurp repos/dana/widgets/") && strings.HasPrefix(ref, "refs/"+line[strings.Index(line, "agent-desk/"):]) {
+				all = append(all, object{"ref": ref, "object": object{"sha": commit}})
+			}
+		}
+		out = list{all}
 	case strings.HasPrefix(line, "gh repo view eve/gears"):
 		out = object{"defaultBranchRef": object{"name": "trunk"}}
 	case strings.HasPrefix(line, "gh pr view 6 -R eve/gears"):

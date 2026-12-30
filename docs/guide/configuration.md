@@ -138,7 +138,7 @@ same short name (`dana/widgets` and `eve/widgets`) cannot be there at once.
 | Options of `agent-desk` | What it does |
 |---|---|
 | None | The normal engine, with `~/.agent-desk` and the port 4747 |
-| `--data <folder> --port <n>` | Another engine, with a folder and a port of its own. Never two of yours on the same repository |
+| `--data <folder> --port <n>` | Another engine, with a folder and a port of its own. It counts as [another computer](issues.md#on-more-than-one-computer): on the same repository, each one works on different issues |
 | `--watch` | A board that only looks, at <http://127.0.0.1:4748>. It does nothing and writes nothing |
 
 ## What it keeps

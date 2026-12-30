@@ -218,7 +218,7 @@ function page(o: Browser = {}) {
   const context = createContext({
     document, Date: Clock, setInterval: (fn: () => void, ms: number) => (ms === 1000 && !tick1 && (tick1 = fn), 0),
     setTimeout: (fn: () => void, ms: number) => (timers.set(next, { at: seen.now + ms, fn }), next++), clearTimeout: (id: number) => void timers.delete(id),
-    CSS: { escape: (x: string) => x }, innerWidth: 1000, fetch: (u: string, init: { method?: string; headers: Record<string, string>; body: string }) => (u === '/noticed' ? posted(u, init) : (['/quit', '/favicon.ico', '/take', '/criteria', '/ask-review', '/say', '/snooze', '/wake', '/add-pull', '/remove-pull', '/hide-pull', '/show-pull', '/mark-posted', '/discard-review', '/approve', '/post-review', '/merge', '/reviewers', '/invite', '/uninvite', '/try-now', '/attach', '/open-claude', '/refresh', '/repos', '/repo-form', '/find-start', '/repo-tree', '/choose-folder', '/trust-folder', '/repo', '/stop-repo', '/settings-form', '/settings', '/keep-lesson', '/dismiss-lesson'].includes(u) || u.startsWith('/review?')) && o.net ? (browser.calls.push({ url: u, ...init }), o.net(u, init)) : new Promise(() => {})),
+    CSS: { escape: (x: string) => x }, innerWidth: 1000, fetch: (u: string, init: { method?: string; headers: Record<string, string>; body: string }) => (u === '/noticed' ? posted(u, init) : (['/quit', '/favicon.ico', '/take', '/criteria', '/ask-review', '/say', '/snooze', '/wake', '/take-here', '/add-pull', '/remove-pull', '/hide-pull', '/show-pull', '/mark-posted', '/discard-review', '/approve', '/post-review', '/merge', '/reviewers', '/invite', '/uninvite', '/try-now', '/attach', '/open-claude', '/refresh', '/repos', '/repo-form', '/find-start', '/repo-tree', '/choose-folder', '/trust-folder', '/repo', '/stop-repo', '/settings-form', '/settings', '/keep-lesson', '/dismiss-lesson'].includes(u) || u.startsWith('/review?')) && o.net ? (browser.calls.push({ url: u, ...init }), o.net(u, init)) : new Promise(() => {})),
     crypto: globalThis.crypto, TextEncoder, scrollY: 0,
     ...(o.session ? { sessionStorage: { getItem: (k: string) => o.session!.get(k) ?? null, setItem: (k: string, v: string) => void o.session!.set(k, String(v)), removeItem: (k: string) => void o.session!.delete(k) } } : {}),
     ...(o.storage ? { localStorage: { getItem: (k: string) => o.storage!.get(k) ?? null, setItem: (k: string, v: string) => void o.storage!.set(k, String(v)) } } : {}),
@@ -2292,6 +2292,41 @@ test('what is open keeps its name, its pull request and its step in sight once i
   assert.equal(p.$('snoozes').hidden, false)
   p.$('close').click()
   assert.deepEqual([mast.hidden, mast.children.length], [true, 0])
+})
+
+test('one that another computer has says so, and can be taken here', async () => {
+  const p = page({ net: answers(200) })
+  const s = desk(task({ label: 'needs-you', question: 'Which one?', sessionId: null }))
+  const rows = journeysOf(s, NOW, new Map(), new Map()).map((j) => ({ ...j, turn: 'waiting', need: null, elsewhere: 'widgets!9', what: 'Your other computer has it' }))
+  p.source.onmessage!({ data: JSON.stringify({ ...s, rows }), lastEventId: 'r1' })
+  p.open('widgets#7')
+  assert.match(p.now().textContent, /^WaitingYour other computer has it/)
+  assert.equal(p.acts()[0], 'Take it here')
+  const b = p.now().querySelectorAll('button').find((x) => x.textContent.includes('Take it here'))!
+  assert.match(b.title, /What the other one has not published stays there/)
+  b.click()
+  await p.settle()
+  assert.deepEqual(last(p), ['/take-here', { key: 'widgets!9' }], 'what is held, which may be only the pull request')
+})
+
+test('“Take it here” says that it is on its way, and can be pressed again if the other computer takes it back', async () => {
+  const p = page({ net: answers(200) })
+  const s = desk(task({ label: 'needs-you', question: 'Which one?', sessionId: null }))
+  const send = (o: object) => p.source.onmessage!({ data: JSON.stringify({ ...s, rows: journeysOf(s, NOW, new Map(), new Map()).map((j) => ({ ...j, ...o })) }), lastEventId: 'r1' })
+  const there = { turn: 'waiting', need: null, elsewhere: 'widgets!9', what: 'Your other computer has it' }
+  const b = () => p.now().querySelector('.acts')!.children[0], said = () => [b().querySelector('.lb')!.textContent, b().disabled]
+  send(there)
+  p.open('widgets#7')
+  assert.deepEqual(said(), ['Take it here', false])
+  b().click()
+  assert.deepEqual([...said(), b().attrs['aria-busy']], ['Taking it…', true, 'true'])
+  await p.settle()
+  send(there)
+  assert.deepEqual(said(), ['Taking it…', true], 'the state has not shown it yet')
+  send({})
+  assert.notEqual(said()[0], 'Taking it…')
+  send(there)
+  assert.deepEqual(said(), ['Take it here', false])
 })
 
 test('Snooze on an issue nobody has started: only times, and it says that it goes back to You can start', () => {

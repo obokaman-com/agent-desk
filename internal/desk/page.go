@@ -71,27 +71,28 @@ type ClosedReview struct {
 // Row is a thing of the board with its journey: its steps, the one where it is and whose move it is. An issue and the pull request that its agent
 // opened are one row. The page only paints it.
 type Row struct {
-	ID      string   `json:"id"`
-	Kind    RowKind  `json:"kind"`
-	Turn    Turn     `json:"turn"`
-	Need    OrNull   `json:"need"`
-	Repo    string   `json:"repo"` // its short name
-	Issue   *int     `json:"issue"`
-	Pull    *int     `json:"pull"`
-	Author  OrNull   `json:"author"` // only of the pull requests of others
-	Title   string   `json:"title"`
-	Steps   []string `json:"steps"`
-	Cur     int      `json:"cur"`     // the step where it is: past the last one, all are over
-	Stopped bool     `json:"stopped"` // it ended there
-	Loop    OrNull   `json:"loop"`    // why it is at that step again
-	Red     bool     `json:"red"`     // its CI failed
-	What    string   `json:"what"`
-	Since   OrNull   `json:"since"`  // when it got there
-	Waits   OrNull   `json:"waits"`  // why it is not his turn: `answer`, as he spoke last, `approval` of others, or `snooze`
-	Missed  OrNull   `json:"missed"` // what came while it was put off
-	Snooze  OrNull   `json:"snooze"` // what it can be put off until: `any` of the menu, or only a `time`
-	Act     OrNull   `json:"act"`    // what the news ask of him: to `answer` somebody, to have it read again (`review`), or to `decide` how it goes on
-	Queue   *Queue   `json:"queue"`
+	ID        string   `json:"id"`
+	Kind      RowKind  `json:"kind"`
+	Turn      Turn     `json:"turn"`
+	Need      OrNull   `json:"need"`
+	Repo      string   `json:"repo"` // its short name
+	Issue     *int     `json:"issue"`
+	Pull      *int     `json:"pull"`
+	Author    OrNull   `json:"author"` // only of the pull requests of others
+	Title     string   `json:"title"`
+	Steps     []string `json:"steps"`
+	Cur       int      `json:"cur"`     // the step where it is: past the last one, all are over
+	Stopped   bool     `json:"stopped"` // it ended there
+	Loop      OrNull   `json:"loop"`    // why it is at that step again
+	Red       bool     `json:"red"`     // its CI failed
+	What      string   `json:"what"`
+	Since     OrNull   `json:"since"`              // when it got there
+	Waits     OrNull   `json:"waits"`              // why it is not his turn: `answer`, as he spoke last, `approval` of others, or `snooze`
+	Missed    OrNull   `json:"missed"`             // what came while it was put off
+	Elsewhere string   `json:"elsewhere,omitzero"` // the key of what another computer of the owner has, for him to take it here. "": none has it
+	Snooze    OrNull   `json:"snooze"`             // what it can be put off until: `any` of the menu, or only a `time`
+	Act       OrNull   `json:"act"`                // what the news ask of him: to `answer` somebody, to have it read again (`review`), or to `decide` how it goes on
+	Queue     *Queue   `json:"queue"`
 	// The keys of what it is made of.
 	Task    OrNull `json:"task"`
 	Review  OrNull `json:"review"`
@@ -180,6 +181,7 @@ type ShownIssue struct {
 	Approval  Approval          `json:"approval"`
 	Chat      *Chat             `json:"chat"`
 	Offer     *Offer            `json:"offer,omitzero"` // it stopped until he hands it over from the board
+	Elsewhere bool              `json:"-"`              // another computer has it: only its row needs to know
 }
 
 // Visit is the owner inside the session of a task that asked.
@@ -301,6 +303,7 @@ type ShownReview struct {
 	Sent        []Sent              `json:"sent"`   // the text of each review that went out
 	Judged      []Judged            `json:"judged"` // why each review ended as it did
 	Held        bool                `json:"-"`      // it would merge, and its CI keeps that from going out: only its row needs to know
+	Elsewhere   bool                `json:"-"`      // so with one that another computer has
 }
 
 // CodeLines is null where the diff has no such place.

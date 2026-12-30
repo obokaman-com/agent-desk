@@ -188,7 +188,7 @@ func (x *Issue) inCourse() bool {
 func (v View) holders() []*Issue {
 	var out []*Issue
 	for _, x := range v.Issues {
-		if x.live() || x.has(github.LabelWorking) && x.Log.Work.Asking == nil && !(x.Lost && x.reached()) {
+		if x.live() || !x.Claim.Elsewhere && x.has(github.LabelWorking) && x.Log.Work.Asking == nil && !(x.Lost && x.reached()) {
 			out = append(out, x)
 		}
 	}

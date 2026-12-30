@@ -37,6 +37,9 @@ If macOS says that it cannot check the app, it came from the browser: see [Insta
 ## An issue does not move
 
 - **It is in `Waiting`:** the row says what it waits for. Each repository works on one issue at a time, unless you change `Agents at once`.
+- **`Your other computer has it`:** it goes on there. `Take it here` brings it to this one ([what stays there](issues.md#on-more-than-one-computer)).
+- **`could not reserve it for this computer`:** GitHub did not answer or did not let you. Nothing starts, and it is tried again every minute. Your login
+  needs to be able to write in the repository.
 - **`The issue was opened by …`:** hand it over from the board.
 - **`The session ended without a valid result`:** enter with `Open session` to see what happened, or tell it what to do in the box.
 - **`The agent finished, but I have not published its work.`:** it says what is wrong. A comment with `/agent` alone tries again.
@@ -61,7 +64,7 @@ Open it again. Each step is written down before or after it is done, so that not
 working while the engine is not there, and what they did is picked up.
 
 If somebody deletes `~/.agent-desk`, the issues go on from their labels and the pull requests from what was posted. The history and the conversations
-are lost.
+are lost. What it had then says `Your other computer has it`: press `Take it here`.
 
 ## What is known not to work
 

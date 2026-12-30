@@ -70,7 +70,7 @@ func (e *Engine) hand(key, print string, criteria []string) (Answer, error) {
 		return Handed, nil
 	}
 	x := e.issue(key) // one that stopped for that
-	if x == nil || x.Stage != desk.StageNeedsYou || x.Offer() == nil {
+	if x == nil || x.Stage != desk.StageNeedsYou || x.Offer() == nil || x.Claim.Elsewhere {
 		return Gone, nil
 	}
 	if answer, err := e.handed(key, attemptOf(x), x.Offer(), x.On.Title, print, criteria); answer != Handed || err != nil {
@@ -170,14 +170,20 @@ func (e *Engine) lacking(key, print string) (config.Repo, brief.CriteriaBrief, e
 // takeCommands takes each /agent that he wrote on the issue or on its pull request, once: it is written down, then the label is put, and then the comment
 // gets its eyes. A fall at any point leaves what the next pass needs to go on.
 func (e *Engine) takeCommands(x *desk.Issue) error {
-	if x.On == nil || x.Shared || len(x.On.Labels) == 0 {
+	if x.On == nil || x.Shared || len(x.On.Labels) == 0 || x.Claim.Elsewhere {
 		return nil
+	}
+	asks := func(c github.Comment) bool { return !c.Seen && github.CommandOf(c.Body) != github.None }
+	if x.Log.Work.Unlabelled || slices.ContainsFunc(x.On.Comments, asks) || slices.ContainsFunc(x.Feedback, asks) {
+		if err := e.reserve(x.Claim); err != nil {
+			return err
+		}
 	}
 	var unseen []string // their ids
 	fresh := false
 	take := func(place string, all []github.Comment) error {
 		for _, c := range all {
-			if c.Seen || github.CommandOf(c.Body) == github.None {
+			if !asks(c) {
 				continue
 			}
 			unseen = append(unseen, c.ID)

@@ -150,6 +150,11 @@ func TestOnlyReads(t *testing.T) {
 		"DropReview":            func(c *github.Client) { _ = c.DropReview(repo, 9, 7) },
 		"SettleThread":          func(c *github.Client) { _ = c.SettleThread("PRRT_1", true) },
 		"SettleThread, open":    func(c *github.Client) { _ = c.SettleThread("PRRT_1", false) },
+		"ComputerCommit":        func(c *github.Client) { _, _ = c.ComputerCommit(repo, "ab") },
+		"Reserve":               func(c *github.Client) { _, _ = c.Reserve(repo, "issue-7", "abc") },
+		"TakeOver":              func(c *github.Client) { _ = c.TakeOver(repo, "issue-7", "abc") },
+		"Release":               func(c *github.Client) { _ = c.Release(repo, "issue-7", "abc") },
+		"HolderOf, a read":      func(c *github.Client) { _, _ = c.HolderOf(repo, "issue-7") },
 		"MissingLabels, a read": func(c *github.Client) { _, _ = c.MissingLabels(repo) }, // and one more, for what is only done by who acts
 		"Reviewers, a read too": func(c *github.Client) { _, _ = c.Reviewers(repo) },
 		"MyRepos, also a read":  func(c *github.Client) { _, _ = c.MyRepos(true) },
@@ -168,7 +173,7 @@ func TestOnlyReads(t *testing.T) {
 	var fine []host.Command
 	for name, do := range looks {
 		all := f.github(do)
-		if want := map[string]int{"Snapshot": 4, "Feedback": 3}[name]; len(all) != max(want, 1) {
+		if want := map[string]int{"Snapshot": 5, "Feedback": 3}[name]; len(all) != max(want, 1) {
 			t.Errorf("%s: %d commands", name, len(all))
 		}
 		fine = append(fine, all...)

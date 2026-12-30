@@ -59,6 +59,7 @@ export type Journey = {
   what: string; since: string | null // since: when it got there
   waits: 'answer' | 'approval' | 'snooze' | null; missed: string | null; snooze: 'any' | 'time' | null; act: Act | null // waits: it is not his turn because he spoke last, because others have to approve it, or because he put it off; missed: what came meanwhile; snooze: what it can be put off until
   queue: { lane: 'reviewer' | 'agent'; pos: number; after: string | null } | null
+  elsewhere?: string // the key of what another computer of the owner has
   task: string | null; review: string | null; request: string | null; open: string | null; ended: number | null // the keys of what it is made of in the state; ended: its place in agreement.items
 }
 export type TalkNews = { at: string; what: 'answer' | 'commits' | 'asked' | 'ready' | 'mention' }

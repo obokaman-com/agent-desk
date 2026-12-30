@@ -60,7 +60,7 @@ type Working struct {
 	Setup    string // the $TMPDIR of who prepared the worktree, where `setup` leaves what does not fit in it
 	Commit   string // for a reviewer: the one that it reads, which has to be what the worktree has
 	Not      string // why there can be none now. "": there can
-	Fresh    bool   // nobody has prepared a worktree for it: its commit is taken from the copies of its review, and what its app needs is installed here
+	Fresh    bool   // no worktree here has its commit: it is taken from the copies of its review, and what its app needs is installed here
 }
 
 // Deps is what the pictures need of the engine.

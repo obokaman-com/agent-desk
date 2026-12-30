@@ -455,6 +455,9 @@ func (r *Reviews) Changes(repo config.Repo, n int, sha string) (dir string, c Ch
 	return s.PullDir, Changes{base, s.Changed, sha}, err
 }
 
+// Head is the commit that a worktree is at. It does not look at its files.
+func (w *Workspaces) Head(m Workspace) (string, error) { return w.headSHA(m.GitDir) }
+
 // Holds says of a worktree that what it has is that commit, and gives what git ignores in it. If it is not, the error says so to who asks.
 func (w *Workspaces) Holds(r config.Repo, m Workspace, sha string) (unseen []string, err error) {
 	if !aCommit.MatchString(sha) {

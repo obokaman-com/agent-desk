@@ -25,6 +25,7 @@ if (DESIGN) {
       { key: 'widgets#13', number: 13, title: 'The total is wrong with two coupons', url: url('issues', 13), createdAt: at(26), mine: false, assigned: true, offer: { author: 'eve', text: ISSUE, print: 'made-up', lacks: true } }],
     tasks: [
       task(8, { title: 'Pay in two parts', chat: chat({ exchanges: [{ asked: '', said: [{ id: 'm0', text: 'Put the output of the tests on the pull request.', at: at(2), state: 'answered' }], answer: { at: at(1.9), text: `All of them pass.\n\nPublished on the pull request: ${url('pull', 21)}#issuecomment-1` } }] }), question: 'When is the second part charged?\n\nThe issue says “later”. I can do it 30 days after the first one, or on the day the order arrives.' }),
+      task(9, { label: 'working', title: 'Send the invoice by email', sessionId: null }),
       task(7, { label: 'working', title: 'The offer expires after a week', runningMs: 9 * 60_000, events: [ev('widgets#7', 0.15, 'started')], activity: { startedAt: Date.now() - 9 * 60_000, total: 14, steps: [{ at: at(0.01), until: null, kind: 'run', text: 'npm test' }], files: [] }, chat: chat({ busy: true, since: at(0.15), exchanges: [{ asked: '', said: [{ id: 'm1', text: 'Count the week from the first visit, please.', at: at(0.1), state: 'read' }], answer: null }] }) }),
     ],
     reviews: [
@@ -46,6 +47,7 @@ if (DESIGN) {
       row({ id: 'widgets!20', kind: 'their-pr', pull: 20, author: 'eve', title: 'Log every payment', turn: 'you', need: 'draft', cur: 2, review: 'widgets!20', request: 'widgets!20', what: 'Post your review', since: at(1) }),
       row({ id: 'widgets#7', issue: 7, title: 'The offer expires after a week', turn: 'agent', task: 'widgets#7', what: 'Implementer working', snooze: null }),
       row({ id: 'widgets!24', kind: 'my-pr', pull: 24, title: 'Remember the last address', turn: 'waiting', waits: 'approval', cur: 3, review: 'widgets!24', what: 'Waiting for @eve, @maria and @tom', since: at(20), snooze: null }),
+      row({ id: 'widgets#9', issue: 9, title: 'Send the invoice by email', turn: 'waiting', elsewhere: 'widgets#9', task: 'widgets#9', what: 'Your other computer has it', since: at(4), snooze: null }),
       row({ id: 'widgets!25', kind: 'their-pr', pull: 25, author: 'maria', title: 'A map with the shops', turn: 'start', cur: 0, request: 'widgets!25', what: 'Asks for your review', since: at(3) }),
       row({ id: 'widgets#12', issue: 12, title: 'Let people choose a dark theme', turn: 'start', cur: 0, open: 'widgets#12', what: 'Your issue', since: at(30) }),
       row({ id: 'widgets#13', issue: 13, author: 'eve', title: 'The total is wrong with two coupons', turn: 'start', cur: 0, open: 'widgets#13', what: 'Assigned to you', since: at(26) }),

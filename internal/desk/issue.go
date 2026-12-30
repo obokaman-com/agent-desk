@@ -23,6 +23,7 @@ type Issue struct {
 	Repo   config.Repo
 	Number int
 	Stage  Stage
+	Claim  Claim
 	Due    []Action
 	Run
 	Strays []claude.Session // the others of it that are alive or have the owner inside: of an earlier attempt, or of an earlier life of the issue
@@ -153,6 +154,7 @@ func (x *Issue) understand(r Reads, s *journal.State, pulls []github.Pull) {
 	x.Pushed, x.Inspection, x.Broken = read.Pushed, read.Inspection, read.Broken
 	x.Unattached = read.Pictures != nil && len(read.Pictures.Pictures) > 0 && !read.Pictures.Attached
 	x.Pull = x.pullIn(pulls)
+	x.Claim = r.claim(s, x.Repo.Name, x.Number, true)
 	x.setLabels()
 	x.run(r)
 	if len(x.Labels) > 0 && x.Pull != nil && x.Pull.State != github.StateMerged {
@@ -195,6 +197,11 @@ func (x *Issue) setLabels() {
 		return
 	}
 	x.Labels = x.On.Labels
+	// He had this computer take it: it begins again here, whatever the other one was at. Its label on GitHub changes when it does.
+	if x.Log.Work.TakenHere && !x.Claim.Elsewhere && (x.has(github.LabelWorking) || x.has(github.LabelNeedsYou)) {
+		x.Labels = []github.Label{github.LabelReady}
+		return
+	}
 	merged := x.Pull != nil && x.Pull.State == github.StateMerged && x.Pushed
 	if w := x.Log.Work; x.asked() && (w.Resumed && !merged || w.Talked && !x.has(github.LabelReview)) {
 		others := slices.DeleteFunc(slices.Clone(x.Labels), func(l github.Label) bool { return l == github.LabelNeedsYou || l == github.LabelReview })
@@ -305,7 +312,7 @@ func (x *Issue) result(r Reads) {
 
 // OffersApproval says whether its protected files have to be looked at, as the board may offer to approve them: where it asked for it, and where the owner is inside and the session left a new result.
 func (x *Issue) OffersApproval() bool {
-	return x.asked() && x.finished() && !x.Worktree.Gone && !x.Missing && (x.Log.Work.Reason.Protected || x.Session != nil && x.Session.Attached && x.NewResult)
+	return !x.Claim.Elsewhere && x.asked() && x.finished() && !x.Worktree.Gone && !x.Missing && (x.Log.Work.Reason.Protected || x.Session != nil && x.Session.Attached && x.NewResult)
 }
 
 // Whoever is in the session, the engine does not go on from a question about files that only can be changed by hand, or a worktree that was

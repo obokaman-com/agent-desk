@@ -20,6 +20,7 @@ type Review struct {
 	Repo  config.Repo
 	Stage ReviewStage
 	Due   []Action
+	Claim Claim
 	Own   bool // the owner's or an agent's: it gets labels and is posted alone
 	Run
 	Pull *github.Pull
@@ -184,6 +185,7 @@ func (x *Review) understand(r Reads, s *journal.State, issues []*Issue) {
 		x.Labelled, x.ByOwner = read.Labelled, strings.EqualFold(read.Labelled.By, owner)
 	}
 	x.issue(s, issues)
+	x.Claim = r.claimOf(s, x)
 	x.Round = past.RoundOf(x.Pull.SHA, journal.LastOf(s.Of(x.Issue).Events, journal.Commanded).Time(), x.Pull.AgentDesk)
 	if past.Last != nil {
 		x.last = *past.Last
