@@ -1,0 +1,413 @@
+# prepare
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","fetch","--quiet","--no-recurse-submodules","--prune","origin","+refs/heads/main:refs/remotes/origin/main","+refs/heads/agent/7-*:refs/remotes/origin/agent/7-*"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","ls-tree","-r","-z","origin/main"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","for-each-ref","--format=%(refname:lstrip=2)","refs/heads/agent/7-*"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-anade-el-aviso"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--path-format=absolute","--git-common-dir"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","worktree","add","--quiet","--no-track","-B","agent/7-anade-el-aviso","$TOP/ws/widgets/7","origin/main"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--path-format=absolute","--git-common-dir"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+= {"Gone":false,"Stuck":"","attempt":1,"branch":"agent/7-anade-el-aviso","createdAt":"1970-01-01T00:01:00.000Z","dir":"$TOP/ws/widgets/7","gitDir":"$TOP/repo/.git/worktrees/7","gitFile":"gitdir: $TOP/repo/.git/worktrees/7\n","issue":7,"published":null,"startSha":"88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"} 
+
+# inspect
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+= {"Approvable":true,"ByHand":[],"Changed":[".github/link","src/ñ b.ts","supabase/new.sql","supabase/x.sql","vercel.json"],"HasWork":true,"Print":"2426bcff0eff2c0c63dde1a20d8f9ffb270ba3d815263052d02b7cad84e4aad8","Protected":[".github/link","supabase/new.sql","supabase/x.sql","vercel.json"],"Tampered":""} 
+
+# review
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","read-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/ws/widgets/7" for 120000 ms with ["GIT_INDEX_FILE=desk-review/index","GIT_LITERAL_PATHSPECS=1","GIT_CONFIG_COUNT=1","GIT_CONFIG_KEY_0=core.quotePath","GIT_CONFIG_VALUE_0=false"]
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","update-index","--add","--remove","--",".github/link","supabase/new.sql","supabase/x.sql","vercel.json"]
+  in "$TOP/ws/widgets/7" for 120000 ms with ["GIT_INDEX_FILE=desk-review/index","GIT_LITERAL_PATHSPECS=1","GIT_CONFIG_COUNT=1","GIT_CONFIG_KEY_0=core.quotePath","GIT_CONFIG_VALUE_0=false"]
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--cached","--no-renames","--no-ext-diff","--no-textconv","--text","--no-color","--ignore-submodules=none","--src-prefix=a/","--dst-prefix=b/","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--",".github/link","supabase/new.sql","supabase/x.sql","vercel.json"]
+  in "$TOP/ws/widgets/7" for 120000 ms with ["GIT_INDEX_FILE=desk-review/index","GIT_LITERAL_PATHSPECS=1","GIT_CONFIG_COUNT=1","GIT_CONFIG_KEY_0=core.quotePath","GIT_CONFIG_VALUE_0=false"]
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+= {"Approvable":true,"Patch":"diff --git a/.github/link b/.github/link\nnew file mode 120000\nindex 0000000..c7204b1\n--- /dev/null\n+++ b/.github/link\n@@ -0,0 +1 @@\n+../vercel.json\n\\ No newline at end of file\ndiff --git a/supabase/new.sql b/supabase/new.sql\nnew file mode 100644\nindex 0000000..8ba3a16\n--- /dev/null\n+++ b/supabase/new.sql\n@@ -0,0 +1 @@\n+n\ndiff --git a/supabase/x.sql b/supabase/x.sql\ndeleted file mode 100644\nindex 82198ea..0000000\n--- a/supabase/x.sql\n+++ /dev/null\n@@ -1 +0,0 @@\n-select 1\ndiff --git a/vercel.json b/vercel.json\nold mode 100644\nnew mode 100755\nindex 0967ef4..0187f3b\n--- a/vercel.json\n+++ b/vercel.json\n@@ -1 +1 @@\n-{}\n+{\"a\":1}\n","Paths":[".github/link","supabase/new.sql","supabase/x.sql","vercel.json"],"Print":"2426bcff0eff2c0c63dde1a20d8f9ffb270ba3d815263052d02b7cad84e4aad8"} 
+
+# changes
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","read-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "" for 120000 ms with ["GIT_INDEX_FILE=desk-base/index"]
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","ls-files","-z"]
+  in "" for 120000 ms with ["GIT_INDEX_FILE=desk-base/index"]
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","checkout-index","--prefix=$TOP/ws/out/","-z","--stdin"]
+  in "" for 120000 ms with ["GIT_INDEX_FILE=desk-base/index"] given "supabase/x.sql\u0000vercel.json\u0000"
+= {"Base":"88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","Paths":[".github/link","src/ñ b.ts","supabase/new.sql","supabase/x.sql","vercel.json"],"Print":"f17a40913bae725ba0af63012b86b506cd6b2afd58c754a2d34f69ec1f2b3116"} 
+
+# outcome
+= {"At":"2026-01-02T03:04:00.000Z","Text":"{\"commit\":\"feat: b\"}\n"} 
+
+# publish
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+= null Not published: it touches protected paths: .github/link, supabase/new.sql, supabase/x.sql, vercel.json
+
+# publish
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","symbolic-ref","-q","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-s","-z"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","add","-A","--",".",":(exclude,top,icase).agent-desk-outcome.json"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--cached","--raw","--no-renames","-z","--ignore-submodules=none","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","HEAD"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","commit","--quiet","--no-verify","--no-signoff","-m","feat: b\n\nWhy."]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","push","--no-verify","--no-follow-tags","--recurse-submodules=no","origin","HEAD:refs/heads/agent/7-anade-el-aviso"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+= "95028992128658e6b5219bb387e353a7af56bdee" 
+
+# unpublished
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+= false 
+
+# prepare
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","fetch","--quiet","--no-recurse-submodules","--prune","origin","+refs/heads/main:refs/remotes/origin/main","+refs/heads/agent/7-*:refs/remotes/origin/agent/7-*"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","ls-tree","-r","-z","origin/main"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-anade-el-aviso"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","--is-ancestor","c4a84e31eee00da0accde3ab900f2158a68eed2d","95028992128658e6b5219bb387e353a7af56bdee"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","--is-ancestor","95028992128658e6b5219bb387e353a7af56bdee","c4a84e31eee00da0accde3ab900f2158a68eed2d"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","merge","--ff-only","--quiet","c4a84e31eee00da0accde3ab900f2158a68eed2d"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-anade-el-aviso"]
+  in "" for 120000 ms
+= {"Gone":false,"Stuck":"","attempt":2,"branch":"agent/7-anade-el-aviso","createdAt":"1970-01-01T00:01:00.000Z","dir":"$TOP/ws/widgets/7","gitDir":"$TOP/repo/.git/worktrees/7","gitFile":"gitdir: $TOP/repo/.git/worktrees/7\n","issue":7,"published":{"attempt":1,"sha":"c4a84e31eee00da0accde3ab900f2158a68eed2d"},"startSha":"c4a84e31eee00da0accde3ab900f2158a68eed2d"} 
+
+# unpublished
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+= true 
+
+# list
+= [{"Gone":true,"Stuck":"","attempt":2,"branch":"agent/7-anade-el-aviso","createdAt":"1970-01-01T00:01:00.000Z","dir":"$TOP/ws/widgets/7","gitDir":"$TOP/repo/.git/worktrees/7","gitFile":"gitdir: $TOP/repo/.git/worktrees/7\n","issue":7,"published":{"attempt":1,"sha":"c4a84e31eee00da0accde3ab900f2158a68eed2d"},"startSha":"c4a84e31eee00da0accde3ab900f2158a68eed2d"}] 
+
+# prepare
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","fetch","--quiet","--no-recurse-submodules","--prune","origin","+refs/heads/main:refs/remotes/origin/main","+refs/heads/agent/7-*:refs/remotes/origin/agent/7-*"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","ls-tree","-r","-z","origin/main"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","for-each-ref","--format=%(refname:lstrip=2)","refs/heads/agent/7-*"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-anade-el-aviso"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-list","--max-count=1","refs/heads/agent/7-anade-el-aviso","--not","refs/remotes/origin/main","c4a84e31eee00da0accde3ab900f2158a68eed2d","c4a84e31eee00da0accde3ab900f2158a68eed2d"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-anade-el-aviso"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-x"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--path-format=absolute","--git-common-dir"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","worktree","add","--quiet","--no-track","-B","agent/7-x","$TOP/ws/widgets/7","origin/main"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--path-format=absolute","--git-common-dir"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+= {"Gone":false,"Stuck":"","attempt":3,"branch":"agent/7-x","createdAt":"1970-01-01T00:12:00.000Z","dir":"$TOP/ws/widgets/7","gitDir":"$TOP/repo/.git/worktrees/7","gitFile":"gitdir: $TOP/repo/.git/worktrees/7\n","issue":7,"kept":"agent/7-anade-el-aviso","published":null,"startSha":"88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"} 
+
+# review
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","read-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/ws/widgets/7" for 120000 ms with ["GIT_INDEX_FILE=desk-review/index","GIT_LITERAL_PATHSPECS=1","GIT_CONFIG_COUNT=1","GIT_CONFIG_KEY_0=core.quotePath","GIT_CONFIG_VALUE_0=false"]
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","update-index","--add","--remove","--","vercel.json"]
+  in "$TOP/ws/widgets/7" for 120000 ms with ["GIT_INDEX_FILE=desk-review/index","GIT_LITERAL_PATHSPECS=1","GIT_CONFIG_COUNT=1","GIT_CONFIG_KEY_0=core.quotePath","GIT_CONFIG_VALUE_0=false"]
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--cached","--no-renames","--no-ext-diff","--no-textconv","--text","--no-color","--ignore-submodules=none","--src-prefix=a/","--dst-prefix=b/","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--","vercel.json"]
+  in "$TOP/ws/widgets/7" for 120000 ms with ["GIT_INDEX_FILE=desk-review/index","GIT_LITERAL_PATHSPECS=1","GIT_CONFIG_COUNT=1","GIT_CONFIG_KEY_0=core.quotePath","GIT_CONFIG_VALUE_0=false"]
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/ws/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/ws/widgets/7" for 120000 ms
+= {"Approvable":true,"Patch":"","Paths":["vercel.json"],"Print":"c173523a1ed7c802573f0a6e146097c4bd12bc967db69321e959b516b24428c4"} 
+
+# publish
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--ignored","--exclude-standard","--directory","--no-empty-directory"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+= null Not published: it touches protected paths: vercel.json
+
+# publish
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","symbolic-ref","-q","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-s","-z"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","add","-A","--",".",":(exclude,top,icase).agent-desk-outcome.json"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--cached","--raw","--no-renames","-z","--ignore-submodules=none","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","reset","-q"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+= null Not published: sub is a submodule (mode 160000)
+
+# unpublished
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/heads/agent/7-x"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","merge-base","origin/main","b05987212f0b3e32d0afb10397749fe3fa00b150"]
+  in "" for 120000 ms
+= true 
+
+# prepare
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","fetch","--quiet","--no-recurse-submodules","--prune","origin","+refs/heads/main:refs/remotes/origin/main","+refs/heads/agent/7-*:refs/remotes/origin/agent/7-*"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","ls-tree","-r","-z","origin/main"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","for-each-ref","--format=%(refname:lstrip=2)","refs/heads/agent/7-*"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-anade-el-aviso"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-list","--max-count=1","refs/heads/agent/7-anade-el-aviso","--not","refs/remotes/origin/main","c4a84e31eee00da0accde3ab900f2158a68eed2d"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-x"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-list","--max-count=1","refs/heads/agent/7-x","--not","refs/remotes/origin/main"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-x"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-x"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/remotes/origin/agent/7-x-2"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--path-format=absolute","--git-common-dir"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","worktree","add","--quiet","--no-track","-B","agent/7-x-2","$TOP/ws/widgets/7","origin/main"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--path-format=absolute","--git-common-dir"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+= {"Gone":false,"Stuck":"","attempt":4,"branch":"agent/7-x-2","createdAt":"1970-01-01T00:17:00.000Z","dir":"$TOP/ws/widgets/7","gitDir":"$TOP/repo/.git/worktrees/7","gitFile":"gitdir: $TOP/repo/.git/worktrees/7\n","issue":7,"kept":"agent/7-x","published":null,"startSha":"88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"} 
+
+# publish
+= null The commit message is empty
+
+# publish
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","merge-base","origin/main","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--name-only","-z","--no-renames","--ignore-submodules=all","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-z","--others","--exclude-standard"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","--full-tree","88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","symbolic-ref","-q","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-files","-s","-z"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--no-optional-locks","rev-parse","--verify","HEAD"]
+  in "" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","add","-A","--",".",":(exclude,top,icase).agent-desk-outcome.json"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","diff","--cached","--raw","--no-renames","-z","--ignore-submodules=none","--no-ext-diff","--no-textconv","HEAD","--"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","ls-tree","-r","-z","--name-only","HEAD"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","commit","--quiet","--no-verify","--no-signoff","-m","fix: c"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+git ["--git-dir","$TOP/repo/.git/worktrees/7","--work-tree","$TOP/sealed/widgets/7","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","--attr-source=88cc8ddaf7bc8a955c67e5d5a21a5797d4d888ad","--no-optional-locks","push","--no-verify","--no-follow-tags","--recurse-submodules=no","origin","HEAD:refs/heads/agent/7-x-2"]
+  in "$TOP/sealed/widgets/7" for 120000 ms
+= null Could not publish agent/7-x-2: the remote branch has commits that this worktree does not have. Detail: To $TOP/remote.git
+ ! [rejected]        HEAD -> agent/7-x-2 (fetch first)
+error: failed to push some refs to '$TOP/remote.git'
+
+To bring them together with what is here, run: git -C $TOP/ws/widgets/7 pull --rebase --autostash origin agent/7-x-2
+
+# remove
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/heads/agent/7-x-2"]
+  in "" for 120000 ms
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","branch","-D","--quiet","agent/7-x-2"]
+  in "" for 120000 ms
+= null 
+
+# remove
+git ["-C","$TOP/repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","rev-parse","--verify","--quiet","refs/heads/agent/7-x-2"]
+  in "" for 120000 ms
+= null 
+

@@ -1,0 +1,9 @@
+[
+  {"Texts":[],"Print":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"},
+  {"Texts":[""],"Print":"055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"},
+  {"Texts":["The button says «Guardar»"],"Print":"fbf65b89bbe77270b1ab1bd3e66aaba548b53b59c56abe6e61e5fce22680b391"},
+  {"Texts":["b","a","B","a"],"Print":"49aff7ef709551f0ba5db5cd31bed935968ccb60801e9370c5cf6ad40c97eed9"},
+  {"Texts":["🎬 a film","Ａ wide","","ñ","ñ","z"],"Print":"e8787207fe44cb4e7f32f8e78136bd3da2c84b273c9b46bdf7f07b134530c1fc"},
+  {"Texts":["a \"quoted\" \\ one","two\nlines\tand\r\u0001","<b>&amp;</b>","  and  ","\b\f/"],"Print":"da7d6c38c59227e1551e1ae62131b1b065e2575174b0b1ddfc7a94e022c9a55b"},
+  {"Texts":["Ａ","A","􏿿","�"],"Print":"831800746e0d648c92cfdefda8342b6accd2229ca0b858914472734598af1672"}
+]

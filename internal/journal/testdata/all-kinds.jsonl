@@ -1,0 +1,51 @@
+{"at":"2026-12-19T10:01:01.003Z","key":"widgets#7","attempt":1,"what":"command","detail":"issue IC_1\n/agent <b>arregla</b> & «cuenta»"}
+{"at":"2026-12-19T10:02:02.006Z","key":"widgets#7","attempt":1,"what":"labelled","detail":""}
+{"at":"2026-12-19T10:03:03.009Z","key":"widgets#7","attempt":1,"what":"started","detail":""}
+{"at":"2026-12-19T10:04:04.012Z","key":"widgets#7","attempt":1,"what":"no-result","detail":"The session ended"}
+{"at":"2026-12-19T10:05:05.015Z","key":"widgets#7","attempt":1,"what":"retried","detail":""}
+{"at":"2026-12-19T10:06:06.018Z","key":"widgets#7","attempt":1,"what":"result","detail":""}
+{"at":"2026-12-19T10:07:07.021Z","key":"widgets#7","attempt":1,"what":"asking","detail":"¿Caduca la oferta? 🎬 Sí o no\t\"hoy\"\\"}
+{"at":"2026-12-19T10:08:08.024Z","key":"widgets#7","attempt":1,"what":"commented","detail":""}
+{"at":"2026-12-19T10:09:09.027Z","key":"widgets#7","attempt":1,"what":"needs-you","detail":"¿Caduca la oferta? 🎬"}
+{"at":"2026-12-19T10:10:10.030Z","key":"widgets#7","attempt":1,"what":"joined","detail":""}
+{"at":"2026-12-19T10:11:11.033Z","key":"widgets#7","attempt":1,"what":"said","detail":"{\"id\":\"00000001\",\"text\":\"No caduca 👍\\n\\\"nunca\\\"\"}"}
+{"at":"2026-12-19T10:12:12.036Z","key":"widgets#7","attempt":1,"what":"heard","detail":"{\"ids\":[\"00000001\"]}"}
+{"at":"2026-12-19T10:13:13.039Z","key":"widgets#7","attempt":1,"what":"unheard","detail":"claude no responde"}
+{"at":"2026-12-19T10:14:14.042Z","key":"widgets#7","attempt":1,"what":"resumed","detail":""}
+{"at":"2026-12-19T10:15:15.045Z","key":"widgets#7","attempt":1,"what":"answered","detail":"Entendido"}
+{"at":"2026-12-19T10:16:16.048Z","key":"widgets#7","attempt":1,"what":"approved","detail":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"}
+{"at":"2026-12-19T10:17:17.051Z","key":"widgets#7","attempt":1,"what":"error","detail":"Could not publish: no\nroute"}
+{"at":"2026-12-19T10:18:18.054Z","key":"widgets#7","attempt":1,"what":"published","detail":"https://github.com/dana/widgets/pull/9"}
+{"at":"2026-12-19T10:19:19.057Z","key":"widgets#7","attempt":1,"what":"replied","detail":""}
+{"at":"2026-12-19T10:20:20.060Z","key":"widgets#7","attempt":1,"what":"stopped","detail":"desk widgets#7 i1"}
+{"at":"2026-12-19T10:21:21.063Z","key":"widgets#7","attempt":2,"what":"kept","detail":"agent/7-tarea"}
+{"at":"2026-12-19T10:22:22.066Z","key":"widgets#7","attempt":2,"what":"dropped","detail":""}
+{"at":"2026-12-19T10:23:23.069Z","key":"widgets!9","attempt":0,"what":"review-requested","detail":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+{"at":"2026-12-19T10:24:24.072Z","key":"widgets!9","attempt":0,"what":"reviewing","detail":"{\"sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"round\":1,\"mode\":\"full\"}"}
+{"at":"2026-12-19T10:25:25.075Z","key":"widgets!9","attempt":0,"what":"review-invalid","detail":"It is not JSON"}
+{"at":"2026-12-19T10:26:26.078Z","key":"widgets!9","attempt":0,"what":"reviewed","detail":"{\"sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"round\":1,\"verdict\":\"back\",\"result\":{\"mode\":\"full\",\"findings\":[{\"path\":\"src/añadir.ts\",\"line\":3,\"severity\":\"medium\",\"category\":\"quality\",\"title\":\"It closes twice\",\"body\":\"With <no> rows & \\\"none\\\"\"}],\"stillOpen\":[],\"complexity\":{\"level\":\"low\",\"reason\":\"x\"},\"matchesDescription\":{\"result\":true,\"reason\":\"x\"},\"rollback\":{\"difficulty\":\"easy\",\"reason\":\"x\"},\"criteria\":[],\"review\":{\"opening\":\"One thing 🧵\",\"stance\":\"changes\",\"aside\":false,\"comments\":[]}},\"signals\":[{\"name\":\"quality\",\"asks\":true,\"short\":\"1 medium\",\"reason\":\"It closes twice\"}],\"by\":\"dana\"}"}
+{"at":"2026-12-19T10:27:27.081Z","key":"widgets!9","attempt":0,"what":"review-posted","detail":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+{"at":"2026-12-19T10:28:28.084Z","key":"widgets!9","attempt":0,"what":"review-back","detail":"{\"sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"why\":\"review\",\"reply\":\"Hecho ✅\"}"}
+{"at":"2026-12-19T10:29:29.087Z","key":"widgets!9","attempt":0,"what":"review-dropped","detail":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+{"at":"2026-12-19T10:30:30.090Z","key":"widgets!9","attempt":0,"what":"review-reset","detail":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+{"at":"2026-12-19T10:31:31.093Z","key":"widgets!9","attempt":0,"what":"review-ignored","detail":"{\"by\":\"eve\",\"at\":\"2026-12-19T10:20:00Z\"}"}
+{"at":"2026-12-19T10:32:32.096Z","key":"widgets!50","attempt":0,"what":"review-added","detail":"{\"repo\":\"dana/widgets\",\"url\":\"https://github.com/dana/widgets/pull/50\",\"by\":\"dana\"}"}
+{"at":"2026-12-19T10:33:33.099Z","key":"widgets!50","attempt":0,"what":"review-hidden","detail":"{\"repo\":\"dana/widgets\"}"}
+{"at":"2026-12-19T10:34:34.102Z","key":"widgets!50","attempt":0,"what":"review-shown","detail":"{\"repo\":\"dana/widgets\"}"}
+{"at":"2026-12-19T10:35:35.105Z","key":"widgets!50","attempt":0,"what":"review-asked","detail":"{\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"repo\":\"dana/widgets\",\"from\":\"board\"}"}
+{"at":"2026-12-19T10:36:36.108Z","key":"widgets!50","attempt":0,"what":"review-discarded","detail":"{\"repo\":\"dana/widgets\"}"}
+{"at":"2026-12-19T10:37:37.111Z","key":"widgets!50","attempt":0,"what":"review-marked","detail":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+{"at":"2026-12-19T10:38:38.114Z","key":"widgets!50","attempt":0,"what":"review-started","detail":"{\"repo\":\"dana/widgets\",\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"since\":\"2026-12-19T10:30:00.000Z\",\"prints\":[\"p1\",\"p2\"],\"close\":[\"T1\"],\"reopen\":[]}"}
+{"at":"2026-12-19T10:39:39.117Z","key":"widgets!50","attempt":0,"what":"review-unsent","detail":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+{"at":"2026-12-19T10:40:40.120Z","key":"widgets!50","attempt":0,"what":"review-threads","detail":"{\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"left\":[\"T1\"],\"tries\":1}"}
+{"at":"2026-12-19T10:41:41.123Z","key":"widgets!50","attempt":0,"what":"review-removed","detail":"{\"repo\":\"dana/widgets\"}"}
+{"at":"2026-12-19T10:42:42.126Z","key":"widgets!50","attempt":0,"what":"review-closed","detail":"{\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"verdict\":null,\"state\":\"CLOSED\",\"agreed\":null}"}
+{"at":"2026-12-19T10:43:43.129Z","key":"widgets!50","attempt":0,"what":"snoozed","detail":"news"}
+{"at":"2026-12-19T10:44:44.132Z","key":"widgets!50","attempt":0,"what":"woken","detail":""}
+{"at":"2026-12-19T10:45:45.135Z","key":"widgets!50","attempt":0,"what":"theirs","detail":"{\"at\":\"2026-12-19T10:40:00Z\",\"what\":\"commit\",\"id\":\"c1\",\"by\":\"eve\",\"name\":\"Eve\",\"said\":\"fix: añade más 🎬\"}"}
+{"at":"2026-12-19T10:46:46.138Z","key":"widgets!9","attempt":0,"what":"merged","detail":"https://github.com/dana/widgets/pull/9"}
+{"at":"2026-12-29T20:00:00.000Z","key":"widgets#7","attempt":1,"what":"limited","detail":"2026-12-29T23:00:00Z"}
+{"at":"2026-12-29T20:05:00.000Z","key":"widgets#7","attempt":0,"what":"freed","detail":""}
+{"at":"2026-12-29T20:06:00.000Z","key":"widgets#7","attempt":2,"what":"explained","detail":"The test is in b_test.go."}
+{"at":"2026-12-29T20:07:00.000Z","key":"widgets#7","attempt":2,"what":"spoken","detail":"https://github.com/dana/widgets/pull/9#issuecomment-1\nIt holds."}
+{"at":"2026-12-30T10:00:00.000Z","key":"widgets#8","attempt":0,"what":"handed","detail":"{\"title\":\"Fix it\",\"body\":\"It fails\",\"criteria\":[\"It works\"]}"}

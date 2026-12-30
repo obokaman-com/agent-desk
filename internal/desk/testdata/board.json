@@ -1,0 +1,993 @@
+{
+  "updatedAt": {
+    "github": "2026-12-19T10:59:00.000Z",
+    "sessions": "2026-12-19T11:00:00.000Z"
+  },
+  "problems": [
+    "Could not read the reviews of your pull requests on GitHub: no route"
+  ],
+  "tasks": [
+    {
+      "key": "widgets#7",
+      "label": "working",
+      "title": "The offer expires",
+      "url": "https://github.com/dana/widgets/issues/7",
+      "attempt": 1,
+      "runningMs": 0,
+      "sessionId": "s7",
+      "question": null,
+      "note": null,
+      "activity": {
+        "startedAt": 1797674520000,
+        "total": 1,
+        "steps": [
+          {
+            "at": "2026-12-19T10:03:00.000Z",
+            "until": "2026-12-19T10:04:00.000Z",
+            "kind": "read",
+            "text": "cart.ts"
+          }
+        ]
+      },
+      "pull": null,
+      "criteria": [],
+      "events": [
+        {
+          "at": "2026-12-19T10:01:00.000Z",
+          "key": "widgets#7",
+          "attempt": 1,
+          "what": "command",
+          "detail": "issue\ngo on"
+        },
+        {
+          "at": "2026-12-19T10:02:00.000Z",
+          "key": "widgets#7",
+          "attempt": 1,
+          "what": "started",
+          "detail": ""
+        }
+      ],
+      "shots": {
+        "at": "2026-12-19T10:30:00.000Z",
+        "pictures": [
+          {
+            "title": "Cart",
+            "width": 1200,
+            "after": "1.png",
+            "before": null,
+            "beforeFailed": null
+          }
+        ],
+        "answers": [],
+        "noBefore": null,
+        "stale": false
+      },
+      "folder": true,
+      "askedIn": "issue",
+      "inside": null,
+      "approval": null,
+      "chat": {
+        "open": true,
+        "begins": false,
+        "inside": false,
+        "busy": true,
+        "who": "agent",
+        "since": "2026-12-19T10:02:00.000Z",
+        "exchanges": []
+      }
+    },
+    {
+      "key": "widgets#8",
+      "label": "needs-you",
+      "title": "Pay in blue",
+      "url": "https://github.com/dana/widgets/issues/8",
+      "attempt": 1,
+      "runningMs": 0,
+      "sessionId": "s8",
+      "question": "Which blue?",
+      "note": null,
+      "activity": null,
+      "pull": null,
+      "criteria": [],
+      "events": [
+        {
+          "at": "2026-12-19T10:01:00.000Z",
+          "key": "widgets#8",
+          "attempt": 1,
+          "what": "started",
+          "detail": ""
+        },
+        {
+          "at": "2026-12-19T10:03:00.000Z",
+          "key": "widgets#8",
+          "attempt": 1,
+          "what": "needs-you",
+          "detail": "Which blue?"
+        }
+      ],
+      "shots": null,
+      "folder": true,
+      "askedIn": "issue",
+      "inside": null,
+      "approval": null,
+      "chat": {
+        "open": true,
+        "begins": false,
+        "inside": false,
+        "busy": false,
+        "who": "agent",
+        "since": null,
+        "exchanges": []
+      }
+    },
+    {
+      "key": "widgets#9",
+      "label": "needs-you",
+      "title": "Move the config",
+      "url": "https://github.com/dana/widgets/issues/9",
+      "attempt": 1,
+      "runningMs": 0,
+      "sessionId": null,
+      "question": "The agent changed protected paths: vercel.json.",
+      "note": null,
+      "activity": null,
+      "pull": null,
+      "criteria": [
+        {
+          "text": "It expires",
+          "met": true,
+          "evidence": "e"
+        }
+      ],
+      "events": [
+        {
+          "at": "2026-12-19T10:01:00.000Z",
+          "key": "widgets#9",
+          "attempt": 1,
+          "what": "started",
+          "detail": ""
+        },
+        {
+          "at": "2026-12-19T10:03:00.000Z",
+          "key": "widgets#9",
+          "attempt": 1,
+          "what": "needs-you",
+          "detail": "The agent changed protected paths: vercel.json."
+        }
+      ],
+      "shots": null,
+      "folder": true,
+      "askedIn": "issue",
+      "inside": null,
+      "approval": "needed",
+      "chat": null
+    },
+    {
+      "key": "widgets#3",
+      "label": "merged",
+      "title": "widgets#3",
+      "url": "https://github.com/dana/widgets/issues/3",
+      "attempt": 1,
+      "runningMs": 0,
+      "sessionId": null,
+      "question": null,
+      "note": null,
+      "activity": null,
+      "pull": null,
+      "criteria": [],
+      "events": [
+        {
+          "at": "2026-12-19T10:40:00.000Z",
+          "key": "widgets#3",
+          "attempt": 1,
+          "what": "merged",
+          "detail": ""
+        }
+      ],
+      "shots": null,
+      "folder": false,
+      "askedIn": "issue",
+      "inside": null,
+      "approval": null,
+      "chat": null
+    }
+  ],
+  "open": [
+    {
+      "number": 12,
+      "title": "A dark mode",
+      "url": "https://github.com/dana/widgets/issues/12",
+      "createdAt": "2026-12-19T10:03:00Z",
+      "mine": true,
+      "assigned": false,
+      "key": "widgets#12",
+      "offer": {
+        "author": null,
+        "text": "",
+        "print": "",
+        "lacks": true
+      }
+    }
+  ],
+  "otherSessions": [
+    {
+      "name": "seo-monitor",
+      "state": "working"
+    }
+  ],
+  "reviews": [
+    {
+      "key": "widgets!20",
+      "repo": "dana/widgets",
+      "number": 20,
+      "title": "Log the token",
+      "url": "https://github.com/dana/widgets/pull/20",
+      "author": "eve",
+      "issueKey": null,
+      "stage": "draft",
+      "round": 1,
+      "maxRounds": 3,
+      "sha": "c2",
+      "reviewedSha": "c2",
+      "reviewedAt": "2026-12-19T10:30:00.000Z",
+      "outdated": false,
+      "signals": [
+        {
+          "name": "security",
+          "asks": true,
+          "reason": "One is high"
+        },
+        {
+          "name": "ci",
+          "asks": false,
+          "reason": "CI is passing"
+        }
+      ],
+      "findings": [
+        {
+          "path": "a.ts",
+          "line": 2,
+          "severity": "high",
+          "category": "security",
+          "title": "The token is logged",
+          "body": "Anybody can use it."
+        },
+        {
+          "path": "a.ts",
+          "line": 9,
+          "severity": "low",
+          "category": "quality",
+          "title": "A name",
+          "body": "b",
+          "post": "skip"
+        }
+      ],
+      "earlier": [],
+      "criteria": [
+        {
+          "text": "It expires",
+          "met": true,
+          "reason": "The test covers it"
+        }
+      ],
+      "draft": {
+        "opening": "One thing.",
+        "comments": [
+          {
+            "path": "a.ts",
+            "line": 2,
+            "inline": true,
+            "body": "This logs it."
+          }
+        ],
+        "mark": "<!-- agent-desk review eyJzaGEiOiJjMiIsInJvdW5kIjoxLCJ2ZXJkaWN0IjoibmVlZHMteW91Iiwib3BlbiI6W3sicGF0aCI6ImEudHMiLCJsaW5lIjoyLCJzZXZlcml0eSI6ImhpZ2giLCJjYXRlZ29yeSI6InNlY3VyaXR5IiwidGl0bGUiOiJUaGUgdG9rZW4gaXMgbG9nZ2VkIn0seyJwYXRoIjoiYS50cyIsImxpbmUiOjksInNldmVyaXR5IjoibG93IiwiY2F0ZWdvcnkiOiJxdWFsaXR5IiwidGl0bGUiOiJBIG5hbWUifV19 -->",
+        "text": "One thing.\n\n- `a.ts:2`: This logs it."
+      },
+      "propose": "REQUEST_CHANGES",
+      "leftOut": [
+        {
+          "path": "a.ts",
+          "line": 9,
+          "severity": "low",
+          "category": "quality",
+          "title": "A name",
+          "body": "b",
+          "post": "skip"
+        }
+      ],
+      "editing": null,
+      "edited": null,
+      "unposted": null,
+      "posted": false,
+      "marked": false,
+      "discard": true,
+      "refusedBy": null,
+      "again": null,
+      "kept": false,
+      "unclosed": [],
+      "base": "main",
+      "trustedBase": "main",
+      "board": true,
+      "why": null,
+      "sessionId": "r",
+      "activity": null,
+      "diffRead": null,
+      "events": [
+        {
+          "at": "2026-12-19T10:10:00.000Z",
+          "key": "widgets!20",
+          "attempt": 1,
+          "what": "review-asked",
+          "detail": "{\"repo\":\"dana/widgets\",\"sha\":\"c2\"}"
+        },
+        {
+          "at": "2026-12-19T10:20:00.000Z",
+          "key": "widgets!20",
+          "attempt": 1,
+          "what": "reviewing",
+          "detail": "{\"sha\":\"c2\",\"round\":1,\"mode\":\"full\"}"
+        },
+        {
+          "at": "2026-12-19T10:30:00.000Z",
+          "key": "widgets!20",
+          "attempt": 1,
+          "what": "reviewed",
+          "detail": "{\"sha\":\"c2\",\"round\":1,\"verdict\":\"needs-you\"}"
+        }
+      ],
+      "moves": [],
+      "chat": {
+        "open": true,
+        "begins": false,
+        "inside": false,
+        "busy": false,
+        "who": "reviewer",
+        "since": null,
+        "exchanges": []
+      },
+      "approval": null,
+      "awaits": null,
+      "code": [
+        null
+      ],
+      "sent": [],
+      "judged": [
+        {
+          "at": "2026-12-19T10:30:00.000Z",
+          "sha": "c2",
+          "signals": [
+            {
+              "name": "security",
+              "asks": true,
+              "reason": "One is high"
+            },
+            {
+              "name": "ci",
+              "asks": false,
+              "reason": "CI is passing"
+            }
+          ],
+          "findings": [
+            {
+              "path": "a.ts",
+              "line": 2,
+              "severity": "high",
+              "category": "security",
+              "title": "The token is logged",
+              "body": "Anybody can use it."
+            },
+            {
+              "path": "a.ts",
+              "line": 9,
+              "severity": "low",
+              "category": "quality",
+              "title": "A name",
+              "body": "b",
+              "post": "skip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "widgets!21",
+      "repo": "dana/widgets",
+      "number": 21,
+      "title": "Faster search",
+      "url": "https://github.com/dana/widgets/pull/21",
+      "author": "dana",
+      "issueKey": null,
+      "stage": "automerge",
+      "round": 1,
+      "maxRounds": 3,
+      "sha": "c2",
+      "reviewedSha": "c2",
+      "reviewedAt": "2026-12-19T10:30:00.000Z",
+      "outdated": false,
+      "signals": [],
+      "findings": [],
+      "earlier": [],
+      "criteria": [],
+      "draft": null,
+      "propose": "COMMENT",
+      "leftOut": [],
+      "editing": null,
+      "edited": null,
+      "unposted": null,
+      "posted": true,
+      "marked": false,
+      "discard": false,
+      "refusedBy": null,
+      "again": null,
+      "kept": false,
+      "unclosed": [],
+      "base": "main",
+      "trustedBase": "main",
+      "board": false,
+      "why": null,
+      "sessionId": null,
+      "activity": null,
+      "diffRead": null,
+      "events": [
+        {
+          "at": "2026-12-19T10:10:00.000Z",
+          "key": "widgets!21",
+          "attempt": 1,
+          "what": "review-requested",
+          "detail": "c2"
+        },
+        {
+          "at": "2026-12-19T10:20:00.000Z",
+          "key": "widgets!21",
+          "attempt": 1,
+          "what": "reviewing",
+          "detail": "{\"sha\":\"c2\",\"round\":1,\"mode\":\"full\"}"
+        },
+        {
+          "at": "2026-12-19T10:30:00.000Z",
+          "key": "widgets!21",
+          "attempt": 1,
+          "what": "reviewed",
+          "detail": "{\"sha\":\"c2\",\"round\":1,\"verdict\":\"automerge\"}"
+        },
+        {
+          "at": "2026-12-19T10:31:00.000Z",
+          "key": "widgets!21",
+          "attempt": 1,
+          "what": "review-posted",
+          "detail": "c2"
+        }
+      ],
+      "moves": [],
+      "chat": null,
+      "approval": {
+        "by": [
+          "eve"
+        ],
+        "at": "2026-12-19T10:40:00Z"
+      },
+      "awaits": null,
+      "code": [],
+      "sent": [],
+      "judged": [
+        {
+          "at": "2026-12-19T10:30:00.000Z",
+          "sha": "c2",
+          "signals": [],
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "requested": [
+    {
+      "key": "widgets!20",
+      "repo": "dana/widgets",
+      "number": 20,
+      "url": "https://github.com/dana/widgets/pull/20",
+      "title": "Log the token",
+      "author": "eve",
+      "since": "2026-12-19T10:10:00.000Z",
+      "requested": false,
+      "added": false,
+      "state": "draft",
+      "base": "main",
+      "trustedBase": "main",
+      "canAsk": false,
+      "canRemove": false,
+      "canHide": false,
+      "path": null
+    },
+    {
+      "key": "widgets!22",
+      "repo": "dana/widgets",
+      "number": 22,
+      "url": "https://github.com/dana/widgets/pull/22",
+      "title": "Add a map",
+      "author": "eve",
+      "since": "2026-12-19T10:12:00Z",
+      "requested": true,
+      "added": false,
+      "state": "new",
+      "base": "main",
+      "trustedBase": "main",
+      "canAsk": true,
+      "canRemove": false,
+      "canHide": true,
+      "path": null
+    }
+  ],
+  "hidden": [
+    {
+      "key": "widgets!23",
+      "repo": "dana/widgets",
+      "number": 23,
+      "url": "https://github.com/dana/widgets/pull/23",
+      "title": "Rename it"
+    }
+  ],
+  "agreement": {
+    "agreed": 0,
+    "total": 1,
+    "items": [
+      {
+        "key": "widgets!19",
+        "agreed": false,
+        "verdict": "automerge",
+        "state": "CLOSED",
+        "at": "2026-12-19T10:42:00.000Z",
+        "title": "Drop the cache",
+        "author": "dana",
+        "repo": "dana/widgets",
+        "number": 19
+      }
+    ]
+  },
+  "owner": "dana",
+  "repos": [
+    "dana/widgets"
+  ],
+  "closed": [
+    {
+      "id": "widgets!19@2026-12-19T10:42:00.000Z",
+      "last": {
+        "key": "widgets!19",
+        "repo": "dana/widgets",
+        "number": 19,
+        "title": "Drop the cache",
+        "url": "https://github.com/dana/widgets/pull/19",
+        "author": "dana",
+        "issueKey": null,
+        "stage": "stopped",
+        "round": 1,
+        "maxRounds": 3,
+        "sha": "c9",
+        "reviewedSha": "c9",
+        "reviewedAt": "2026-12-19T10:41:00.000Z",
+        "outdated": false,
+        "signals": [
+          {
+            "name": "security",
+            "asks": true,
+            "reason": "One is high"
+          },
+          {
+            "name": "ci",
+            "asks": false,
+            "reason": "CI is passing"
+          }
+        ],
+        "findings": [
+          {
+            "path": "a.ts",
+            "line": 9,
+            "severity": "low",
+            "category": "quality",
+            "title": "A name",
+            "body": "b",
+            "post": "skip"
+          }
+        ],
+        "earlier": [],
+        "criteria": [
+          {
+            "text": "It expires",
+            "met": true,
+            "reason": "The test covers it"
+          }
+        ],
+        "draft": {
+          "opening": "One thing.",
+          "comments": [
+            {
+              "path": "a.ts",
+              "line": 2,
+              "inline": true,
+              "body": "This logs it."
+            }
+          ],
+          "mark": "<!-- agent-desk review eyJzaGEiOiJjOSIsInJvdW5kIjoxLCJ2ZXJkaWN0IjoiYXV0b21lcmdlIiwib3BlbiI6W3sicGF0aCI6ImEudHMiLCJsaW5lIjo5LCJzZXZlcml0eSI6ImxvdyIsImNhdGVnb3J5IjoicXVhbGl0eSIsInRpdGxlIjoiQSBuYW1lIn1dfQ -->",
+          "text": "One thing.\n\n- `a.ts:2`: This logs it."
+        },
+        "propose": "APPROVE",
+        "leftOut": [],
+        "editing": null,
+        "edited": null,
+        "unposted": null,
+        "posted": false,
+        "marked": false,
+        "discard": false,
+        "refusedBy": null,
+        "again": null,
+        "kept": false,
+        "unclosed": [],
+        "base": "",
+        "trustedBase": "",
+        "board": false,
+        "why": null,
+        "sessionId": null,
+        "activity": null,
+        "diffRead": null,
+        "events": [
+          {
+            "at": "2026-12-19T10:41:00.000Z",
+            "key": "widgets!19",
+            "attempt": 1,
+            "what": "reviewed",
+            "detail": "{\"sha\":\"c9\",\"round\":1,\"verdict\":\"automerge\"}"
+          },
+          {
+            "at": "2026-12-19T10:42:00.000Z",
+            "key": "widgets!19",
+            "attempt": 1,
+            "what": "review-closed",
+            "detail": "{\"sha\":\"c9\",\"verdict\":\"automerge\",\"state\":\"CLOSED\",\"agreed\":false,\"title\":\"Drop the cache\",\"author\":\"dana\",\"repo\":\"dana/widgets\",\"number\":19}"
+          }
+        ],
+        "moves": [],
+        "chat": null,
+        "approval": null,
+        "awaits": null,
+        "code": [
+          null
+        ],
+        "sent": [],
+        "judged": [
+          {
+            "at": "2026-12-19T10:41:00.000Z",
+            "sha": "c9",
+            "signals": [
+              {
+                "name": "security",
+                "asks": true,
+                "reason": "One is high"
+              },
+              {
+                "name": "ci",
+                "asks": false,
+                "reason": "CI is passing"
+              }
+            ],
+            "findings": [
+              {
+                "path": "a.ts",
+                "line": 9,
+                "severity": "low",
+                "category": "quality",
+                "title": "A name",
+                "body": "b",
+                "post": "skip"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "widgets#8",
+      "kind": "issue",
+      "turn": "you",
+      "need": "question",
+      "repo": "widgets",
+      "issue": 8,
+      "pull": null,
+      "author": null,
+      "title": "Pay in blue",
+      "steps": [
+        "Handed",
+        "Work",
+        "PR",
+        "Reviewed",
+        "Merged"
+      ],
+      "cur": 1,
+      "stopped": false,
+      "loop": null,
+      "red": false,
+      "what": "Answer its question",
+      "since": "2026-12-19T10:03:00.000Z",
+      "waits": null,
+      "missed": null,
+      "snooze": "time",
+      "act": null,
+      "queue": null,
+      "task": "widgets#8",
+      "review": null,
+      "request": null,
+      "open": null,
+      "ended": null
+    },
+    {
+      "id": "widgets#9",
+      "kind": "issue",
+      "turn": "you",
+      "need": "files",
+      "repo": "widgets",
+      "issue": 9,
+      "pull": null,
+      "author": null,
+      "title": "Move the config",
+      "steps": [
+        "Handed",
+        "Work",
+        "PR",
+        "Reviewed",
+        "Merged"
+      ],
+      "cur": 1,
+      "stopped": false,
+      "loop": null,
+      "red": false,
+      "what": "Approve the protected files",
+      "since": "2026-12-19T10:03:00.000Z",
+      "waits": null,
+      "missed": null,
+      "snooze": "time",
+      "act": null,
+      "queue": null,
+      "task": "widgets#9",
+      "review": null,
+      "request": null,
+      "open": null,
+      "ended": null
+    },
+    {
+      "id": "widgets!20",
+      "kind": "their-pr",
+      "turn": "you",
+      "need": "draft",
+      "repo": "widgets",
+      "issue": null,
+      "pull": 20,
+      "author": "eve",
+      "title": "Log the token",
+      "steps": [
+        "Asked",
+        "Read",
+        "Draft",
+        "Posted",
+        "Answer"
+      ],
+      "cur": 2,
+      "stopped": false,
+      "loop": null,
+      "red": false,
+      "what": "Post your review",
+      "since": "2026-12-19T10:30:00.000Z",
+      "waits": null,
+      "missed": null,
+      "snooze": "time",
+      "act": null,
+      "queue": null,
+      "task": null,
+      "review": "widgets!20",
+      "request": "widgets!20",
+      "open": null,
+      "ended": null
+    },
+    {
+      "id": "widgets!21",
+      "kind": "my-pr",
+      "turn": "you",
+      "need": "merge",
+      "repo": "widgets",
+      "issue": null,
+      "pull": 21,
+      "author": null,
+      "title": "Faster search",
+      "steps": [
+        "Published",
+        "CI",
+        "Reviewed",
+        "Merged"
+      ],
+      "cur": 3,
+      "stopped": false,
+      "loop": null,
+      "red": false,
+      "what": "Approved by @eve: merge it",
+      "since": "2026-12-19T10:40:00Z",
+      "waits": null,
+      "missed": null,
+      "snooze": "time",
+      "act": null,
+      "queue": null,
+      "task": null,
+      "review": "widgets!21",
+      "request": null,
+      "open": null,
+      "ended": null
+    },
+    {
+      "id": "widgets#7",
+      "kind": "issue",
+      "turn": "agent",
+      "need": null,
+      "repo": "widgets",
+      "issue": 7,
+      "pull": null,
+      "author": null,
+      "title": "The offer expires",
+      "steps": [
+        "Handed",
+        "Work",
+        "PR",
+        "Reviewed",
+        "Merged"
+      ],
+      "cur": 1,
+      "stopped": false,
+      "loop": null,
+      "red": false,
+      "what": "Implementer working",
+      "since": "2026-12-19T10:02:00.000Z",
+      "waits": null,
+      "missed": null,
+      "snooze": null,
+      "act": null,
+      "queue": null,
+      "task": "widgets#7",
+      "review": null,
+      "request": null,
+      "open": null,
+      "ended": null
+    },
+    {
+      "id": "widgets!22",
+      "kind": "their-pr",
+      "turn": "start",
+      "need": null,
+      "repo": "widgets",
+      "issue": null,
+      "pull": 22,
+      "author": "eve",
+      "title": "Add a map",
+      "steps": [
+        "Asked",
+        "Read",
+        "Draft",
+        "Posted",
+        "Answer"
+      ],
+      "cur": 0,
+      "stopped": false,
+      "loop": null,
+      "red": false,
+      "what": "Asks for your review",
+      "since": "2026-12-19T10:12:00Z",
+      "waits": null,
+      "missed": null,
+      "snooze": "time",
+      "act": null,
+      "queue": null,
+      "task": null,
+      "review": null,
+      "request": "widgets!22",
+      "open": null,
+      "ended": null
+    },
+    {
+      "id": "widgets#12",
+      "kind": "issue",
+      "turn": "start",
+      "need": null,
+      "repo": "widgets",
+      "issue": 12,
+      "pull": null,
+      "author": null,
+      "title": "A dark mode",
+      "steps": [
+        "Handed",
+        "Work",
+        "PR",
+        "Reviewed",
+        "Merged"
+      ],
+      "cur": 0,
+      "stopped": false,
+      "loop": null,
+      "red": false,
+      "what": "Your issue",
+      "since": "2026-12-19T10:03:00Z",
+      "waits": null,
+      "missed": null,
+      "snooze": "time",
+      "act": null,
+      "queue": null,
+      "task": null,
+      "review": null,
+      "request": null,
+      "open": "widgets#12",
+      "ended": null
+    },
+    {
+      "id": "widgets!19@2026-12-19T10:42:00.000Z",
+      "kind": "my-pr",
+      "turn": "done",
+      "need": null,
+      "repo": "widgets",
+      "issue": null,
+      "pull": 19,
+      "author": null,
+      "title": "Drop the cache",
+      "steps": [
+        "Published",
+        "CI",
+        "Reviewed",
+        "Merged"
+      ],
+      "cur": 3,
+      "stopped": true,
+      "loop": null,
+      "red": false,
+      "what": "Closed · the reviewer would have merged",
+      "since": "2026-12-19T10:42:00.000Z",
+      "waits": null,
+      "missed": null,
+      "snooze": null,
+      "act": null,
+      "queue": null,
+      "task": null,
+      "review": null,
+      "request": null,
+      "open": null,
+      "ended": 0
+    },
+    {
+      "id": "widgets#3",
+      "kind": "issue",
+      "turn": "done",
+      "need": null,
+      "repo": "widgets",
+      "issue": 3,
+      "pull": null,
+      "author": null,
+      "title": "widgets#3",
+      "steps": [
+        "Handed",
+        "Work",
+        "PR",
+        "Reviewed",
+        "Merged"
+      ],
+      "cur": 5,
+      "stopped": false,
+      "loop": null,
+      "red": false,
+      "what": "Merged",
+      "since": "2026-12-19T10:40:00.000Z",
+      "waits": null,
+      "missed": null,
+      "snooze": null,
+      "act": null,
+      "queue": null,
+      "task": "widgets#3",
+      "review": null,
+      "request": null,
+      "open": null,
+      "ended": null
+    }
+  ]
+}

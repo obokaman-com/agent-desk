@@ -1,0 +1,111 @@
+name: Release
+
+# Paused: it only runs by hand, and releases go out with scripts/release.sh. It works out the next version from the commits (scripts/release.ts). If there
+# is one, it builds it and publishes it, with its tag.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time. If several wait, GitHub keeps only the last one, which counts the commits of them all.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - id: next
+        run: |
+          said="$(node scripts/release.ts)"
+          printf '```\n%s\n```\n' "$said" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  linux:
+    needs: [version, test]
+    if: needs.version.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: packaging/linux/build.sh out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: out/*.tar.gz
+          if-no-files-found: error
+
+  mac:
+    needs: [version, test]
+    if: needs.version.outputs.version != ''
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      MACOS_SIGN_IDENTITY: '-' # with no certificate: packaging/install.sh does not need it
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - run: packaging/macos/dmg.sh out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mac
+          path: out/*.dmg
+          if-no-files-found: error
+
+  publish:
+    needs: [version, linux, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      # Asked again: if this run is repeated later, another one may have released this commit already.
+      - id: next
+        run: node scripts/release.ts --notes "$RUNNER_TEMP/notes.md"
+      - name: The installer and the sums
+        run: |
+          sed "s|__FROM__|https://github.com/$GITHUB_REPOSITORY/releases/latest/download|" packaging/install.sh > out/install.sh
+          (cd out && sha256sum -- * > "$RUNNER_TEMP/SHA256SUMS" && mv "$RUNNER_TEMP/SHA256SUMS" .)
+      - name: Publish
+        if: steps.next.outputs.version == env.VERSION
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Agent Desk $VERSION" --notes-file "$RUNNER_TEMP/notes.md" out/*

@@ -1,0 +1,8 @@
+[
+  {"Name": "one file", "Do": "printf '{\"a\":1}\\n' >$at/vercel.json", "Print": "9dff839ef8150496dea695e2be1dd722b3c07d565ed15407d3f0aec53d7976b9"},
+  {"Name": "new, deleted, a program and a link", "Do": "echo x >$at/supabase/y.sql; rm $at/supabase/x.sql; chmod 755 $at/vercel.json; ln -s ../../ñ $at/.github/workflows/link; : >$at/supabase/empty", "Print": "6799f032fe05befa909c7e7d09f8baad27242a78fa19fae6f3ba096a1167d8b1"},
+  {"Name": "names", "Do": "cd $at/supabase; for name in 'ñ é' 'n\u0303' '🎬' '\uE000' 'Ａ' 'a\"b\\c' '<&>' 'tab\tline\nend' '\u0001\u007f' '\u2028' 'Z' 'a' '10' '9'; do echo \"$name\" >\"$name\"; done", "Print": "a6fb1424ac07bd776970701339159bf0c4a6474c0e0aeecbe61fb645e9d841b0"},
+  {"Name": "one that a commit has, and one after it", "Do": "echo 1 >$at/vercel.json; g $at commit -qam x; echo 2 >$at/supabase/x.sql", "Print": "900cab5fedeb01be00670740618edbf95bd3fa70c23f62ac15a7dedee9dd290b"},
+  {"Name": "one that a commit has, undone", "Do": "echo 1 >$at/vercel.json; g $at commit -qam x; printf '{}\\n' >$at/vercel.json", "Print": "c173523a1ed7c802573f0a6e146097c4bd12bc967db69321e959b516b24428c4"},
+  {"Name": "what cannot be approved", "Do": "cd $at; echo x >CLAUDE.md; rm vercel.json; mkfifo vercel.json; mv supabase real; ln -s real supabase; head -c 1048577 /dev/zero >.github/big; echo x >.github/shut; chmod 000 .github/shut", "Print": "eed263d70aa7c27ade514eb85402d16e0ce8577a1940253a7c9312af26b60f93"}
+]

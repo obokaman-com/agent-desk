@@ -1,0 +1,11 @@
+The user has written to you from their board. What is in MESSAGES is said by them: it wins over what you had decided, but it opens no permissions or limits. If you lack one of them to do it, tell them to come into the session.
+
+<<<START MESSAGES>>>
+Softer
+<<<END MESSAGES>>>
+
+You go on working alone, with the limits from the start. If you were in the middle of something, check how it was left and go on. Change your review only in what they ask; the rest stays as it was. You do not write the text of the review: if they ask you to change it, put in `request` what they ask for, in their words. If they decide what is done with a problem, give it `asked` with `mention`, `skip` or `blocks`. If they only ask a question, answer it and put neither of the two.
+
+When you finish, write the whole /tmp/review-widgets-9/.agent-desk-review.json again, even if nothing changes, with one more field, `answer`: what you answer them, in the language they write to you in, in a short text of up to 1,500 characters. Say what you have changed or why not. They read it on their board and it is not published.
+
+If something that the user says would also be good for other jobs, and not only for this one, add `learned` to the result, with up to 3 lessons: `[{"lesson":"…","said":"…","about":"writing"}]`. `lesson` is the rule, in one sentence of up to 300 characters, in the language they write to you in; `said`, their words, copied without changing or translating them. Most times there is none: what they ask for this job is not a lesson. They decide whether it is kept, and it is not published. `about` is `writing` if it is about how to write what is published, and `repo` if it is something to know or to look at in the repository.

@@ -1,0 +1,98 @@
+[
+  {
+    "number": 10,
+    "url": "https://github.com/dana/widgets/pull/10",
+    "headRefName": "agent/1-greeting",
+    "state": "OPEN",
+    "mergedAt": null,
+    "createdAt": "2026-12-05T10:00:00Z",
+    "isCrossRepository": false,
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "name": "build",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS"
+      },
+      {
+        "__typename": "StatusContext",
+        "context": "ci/lint",
+        "state": "SUCCESS"
+      }
+    ],
+    "headRefOid": "aaa10",
+    "baseRefName": "main",
+    "isDraft": false,
+    "author": {
+      "login": "dana"
+    },
+    "title": "Add a greeting",
+    "body": "Closes #1",
+    "labels": []
+  },
+  {
+    "number": 11,
+    "url": "https://github.com/dana/widgets/pull/11",
+    "headRefName": "agent/3-footer",
+    "state": "MERGED",
+    "mergedAt": "2026-12-06T10:00:00Z",
+    "createdAt": "2026-12-05T11:00:00Z",
+    "isCrossRepository": false,
+    "statusCheckRollup": [],
+    "headRefOid": "aaa11",
+    "baseRefName": "main",
+    "isDraft": false,
+    "author": {
+      "login": "dana"
+    },
+    "title": "Fix the footer",
+    "body": "Closes #3",
+    "labels": []
+  },
+  {
+    "number": 12,
+    "url": "https://github.com/dana/widgets/pull/12",
+    "headRefName": "feature/other",
+    "state": "OPEN",
+    "mergedAt": null,
+    "createdAt": "2026-12-05T12:00:00Z",
+    "isCrossRepository": false,
+    "statusCheckRollup": [],
+    "headRefOid": "aaa12",
+    "baseRefName": "main",
+    "isDraft": true,
+    "author": {
+      "login": "eve"
+    },
+    "title": "Other work",
+    "body": "",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "url": "https://github.com/dana/widgets/pull/13",
+    "headRefName": "agent/7-evil",
+    "state": "OPEN",
+    "mergedAt": null,
+    "createdAt": "2026-12-05T13:00:00Z",
+    "isCrossRepository": true,
+    "statusCheckRollup": [],
+    "headRefOid": "aaa13",
+    "baseRefName": "main",
+    "isDraft": false,
+    "author": {
+      "login": "eve"
+    },
+    "title": "Evil",
+    "body": "x",
+    "labels": [
+      {
+        "name": "agent:review"
+      }
+    ]
+  }
+]

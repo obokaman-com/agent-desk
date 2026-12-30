@@ -1,0 +1,48 @@
+[
+  {
+    "id": "aa11bb22",
+    "cwd": "/h/.agent-desk/workspaces/widgets/7",
+    "kind": "background",
+    "startedAt": 1797260758631,
+    "sessionId": "aa11bb22-0000-4000-8000-000000000001",
+    "name": "desk widgets#7 i1",
+    "state": "working",
+    "status": "busy",
+    "pid": 11111
+  },
+  {
+    "id": "cc33dd44",
+    "cwd": "/h/.agent-desk/workspaces/widgets/8",
+    "kind": "background",
+    "startedAt": 1797260758632,
+    "sessionId": "cc33dd44-0000-4000-8000-000000000002",
+    "name": "desk widgets#8 i2",
+    "state": "blocked",
+    "status": "waiting"
+  },
+  {
+    "id": "ee55ff66",
+    "cwd": "/h/code/other",
+    "kind": "background",
+    "startedAt": 1797260758633,
+    "sessionId": "ee55ff66-0000-4000-8000-000000000003",
+    "name": "some old task",
+    "state": "done"
+  },
+  {
+    "pid": 22222,
+    "id": "0a1b2c3d",
+    "cwd": "/h/code/other",
+    "kind": "interactive",
+    "startedAt": 1797260758634,
+    "sessionId": "0a1b2c3d-0000-4000-8000-000000000004",
+    "name": "manual chat",
+    "status": "idle"
+  },
+  {
+    "kind": "interactive",
+    "cwd": "/h/code/other",
+    "id": "99887766",
+    "startedAt": 1797260758635
+  }
+]

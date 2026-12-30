@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Agent Desk
+Comment=GitHub issues to pull requests with Claude Code
+Exec="__AT__/start.sh" open %u
+Icon=agent-desk
+Terminal=false
+Categories=Development;
+MimeType=x-scheme-handler/agent-desk;

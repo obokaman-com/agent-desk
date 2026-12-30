@@ -1,0 +1,6 @@
+node_modules
+.superpowers/
+.check-decoy
+.playwright-mcp/
+/config.json
+/build/

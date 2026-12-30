@@ -1,0 +1,63 @@
+name: CI
+
+# What AGENTS.md asks for before a change is done. The release waits for it too.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  page:
+    name: Page and rules of the repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the messages of the commits are checked
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  engine:
+    name: Engine (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v7 # it draws the icons of the app, and plays the app of a repository in the tests
+        with:
+          node-version: '26'
+      - name: What the sandbox needs on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq bubblewrap socat
+          # Ubuntu does not let a program without a profile of AppArmor enclose another one.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          echo AGENT_DESK_SANDBOX=1 >> "$GITHUB_ENV" # a limit that cannot be checked is a failure, not a test less
+      - name: gofmt
+        run: |
+          bad="$(gofmt -l .)"
+          if [ -n "$bad" ]; then echo "::error::run gofmt -w on: $bad"; exit 1; fi
+      - run: go vet ./...
+      - run: go test ./...

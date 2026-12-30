@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#040509">
+<title>Agent Desk is stopped</title>
+<style>
+html { background: #040509; color: #f3f3f6; font: 400 14px/1.5 system-ui, sans-serif; color-scheme: dark; }
+body { margin: 8px; min-height: calc(100vh - 16px); display: grid; place-items: center; text-align: center; padding: 24px; box-sizing: border-box; border-radius: 16px; background: radial-gradient(62% 46% at 50% -8%, oklch(.6 .2 285 / .34), transparent 72%), radial-gradient(46% 40% at 104% 4%, oklch(.62 .19 262 / .32), transparent 70%), #0c0c13; box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), inset 0 0 0 1px rgb(255 255 255 / .05); }
+main { max-width: 400px; }
+@media (display-mode: standalone), (display-mode: window-controls-overlay) { body { margin: 0; min-height: 100vh; border-radius: 0; box-shadow: none; } }
+@media (display-mode: window-controls-overlay) { body { -webkit-app-region: drag; app-region: drag; } main { -webkit-app-region: no-drag; app-region: no-drag; } }
+img { width: 256px; height: 192px; display: block; margin: 0 auto 20px; }
+h1 { font-size: 27px; font-weight: 650; line-height: 1.15; letter-spacing: -.027em; margin: 0 0 8px; }
+p { margin: 0; color: #b9bac4; }
+button { font: inherit; border: 0; cursor: pointer; }
+button:focus-visible { outline: 2px solid #b6a0f8; outline-offset: 2px; }
+#start { margin: 22px 0 8px; height: 36px; padding: 0 22px; border-radius: 10px; background: linear-gradient(180deg, #ffffff, #dedde6); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 6px 18px -8px #000; color: #15131f; font-weight: 600; }
+#start:hover { filter: brightness(1.06); }
+#start:disabled { opacity: .6; cursor: default; filter: none; }
+#status { min-height: 1.5em; font-size: 13px; }
+#status.warn { color: #ffb547; }
+.terminal { margin-top: 22px; padding: 14px 16px 16px; border-radius: 16px; background: linear-gradient(180deg, rgb(255 255 255 / .062), rgb(255 255 255 / .03) 90px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), inset 0 0 0 1px rgb(255 255 255 / .05); text-align: left; font-size: 13px; }
+.cmd { display: flex; gap: 8px; align-items: center; margin-top: 8px; padding: 6px 6px 6px 12px; border-radius: 10px; background: rgb(0 0 0 / .3); }
+.cmd code { flex: 1; min-width: 0; font: 12.5px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+#copy { flex: none; height: 30px; padding: 0 11px; border-radius: 8px; background: rgb(255 255 255 / .08); color: #f3f3f6; font-weight: 500; }
+#copy:hover { background: rgb(255 255 255 / .13); }
+</style>
+</head>
+<body>
+<main>
+<img src="data:image/svg+xml;base64,__MASCOT__" alt="La mascota durmiendo">
+<h1>Agent Desk is stopped</h1>
+<p>Start it and this page will open by itself.</p>
+<button id="start" type="button">Start</button>
+<p id="status" role="status"></p>
+<div class="terminal">
+<p>If it does not start, in Terminal:</p>
+<div class="cmd"><code id="cmd">__START__</code><button id="copy" type="button">Copy</button></div>
+</div>
+</main>
+<script>
+const status = document.getElementById('status'), start = document.getElementById('start'), copy = document.getElementById('copy')
+let since = 0, timer = 0
+// When the engine answers it goes to the board, never to this same address (this page may be open at any), and never more
+// than once in 5 s: what is behind the board may send it back here.
+function go() {
+  try { sessionStorage.setItem('desk-go', String(Date.now())) } catch {}
+  location.replace('/')
+}
+async function look() {
+  try {
+    if ((await fetch('/favicon.ico', { cache: 'no-store' })).ok) {
+      let last = 0
+      try { last = Number(sessionStorage.getItem('desk-go')) || 0 } catch {}
+      const wait = last + 5000 - Date.now()
+      if (wait <= 0) return go()
+      timer = setTimeout(go, wait)
+      return
+    }
+  } catch {}
+  if (since && Date.now() - since > 45000) {
+    since = 0
+    start.disabled = false
+    status.className = 'warn'
+    status.textContent = 'It did not start. The reason is in ~/.agent-desk/engine.log.'
+  }
+  timer = setTimeout(look, since ? 700 : 3000)
+}
+start.addEventListener('click', () => {
+  since = Date.now()
+  start.disabled = true
+  status.className = ''
+  status.textContent = 'Starting…'
+  clearTimeout(timer)
+  timer = setTimeout(look, 700)
+  location.href = 'agent-desk://start'
+})
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById('cmd').textContent)
+    copy.textContent = 'Copied'
+  } catch {
+    copy.textContent = 'Select it'
+  }
+  setTimeout(() => { copy.textContent = 'Copy' }, 2000)
+})
+// A click on a notification while this is the window: the board is not here, so it is taken to the task.
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => {
+  const d = e.data
+  if (d && d.type === 'task' && typeof d.key === 'string' && d.key.length > 0 && d.key.length <= 200) location.replace('/?task=' + encodeURIComponent(d.key))
+})
+look()
+</script>
+</body>
+</html>

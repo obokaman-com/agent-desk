@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#040509">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>Agent Desk</title>
+<style nonce="__NONCE__">
+__STYLE__</style>
+</head>
+<body>
+<div id="titlebar"></div>
+<div id="top">
+  <header class="wrap">
+    <div class="brand"><img id="mascot" class="mascot" alt=""><h1>Agent Desk</h1></div>
+    <nav id="counts" aria-label="Sections"></nav>
+    <div id="running" aria-label="Running now"></div>
+    <div id="app">
+      <button id="fresh" class="hbtn" type="button"><i></i><span id="fresh-said"></span></button>
+      <div class="menuwrap" id="sess-wrap" hidden>
+        <button id="sess" class="hbtn" type="button" aria-expanded="false" aria-controls="sess-pop"><span class="i-clawd" aria-hidden="true"></span><b id="sess-n"></b></button>
+        <div class="menu" id="sess-pop" hidden><p>Other Claude sessions on this computer</p><ul id="sess-list"></ul></div>
+      </div>
+      <div class="menuwrap" id="app-more">
+        <button class="more" id="app-more-go" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="false"></button>
+        <div class="menu" id="app-menu" role="menu" hidden>
+          <button id="settings" type="button" role="menuitem">Settings</button>
+          <button id="install" type="button" role="menuitem" hidden>Install</button>
+          <button id="alerts" type="button" role="menuitem" title="Tells you when an agent needs you or finishes." hidden>Turn on notifications</button>
+          <span id="blocked" hidden>Notifications blocked in the browser</span>
+          <button id="stop" type="button" role="menuitem" title="Stops the engine. Claude sessions keep going."><span>Stop engine</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div id="bar" class="wrap">
+    <div id="filters" role="toolbar" aria-label="Filter"></div>
+    <div class="menuwrap" id="add">
+      <button class="btn quiet" id="add-go" type="button" aria-expanded="false" aria-controls="add-pop"><span class="lb">Add a PR</span><kbd aria-hidden="true">N</kbd></button>
+      <div class="menu" id="add-pop" hidden>
+        <p>Paste the link of any pull request. It shows up under You can start.</p>
+        <form id="req-add" autocomplete="off">
+          <input id="req-url" class="in" type="text" inputmode="url" spellcheck="false" placeholder="https://github.com/owner/repo/pull/123" aria-label="Pull request link">
+          <button class="btn" id="req-add-go" type="submit">Add a PR</button>
+        </form>
+        <p id="req-add-say" role="status" hidden></p>
+      </div>
+    </div>
+    <div class="menuwrap" id="repos">
+      <button id="repo" type="button" aria-expanded="false" aria-controls="repo-pop">All repos</button>
+      <div class="menu" id="repo-pop" role="group" aria-label="Repositories" hidden>
+        <div id="repo-top" hidden><input id="repo-find" class="in" type="text" spellcheck="false" autocomplete="off" placeholder="Find a repo" aria-label="Find a repo" hidden></div>
+        <div id="repo-rows"></div>
+        <p id="repo-none" role="status" hidden>No repo here with that name.</p>
+        <div id="repo-more"><button id="repos-go" type="button">Add another repo…</button></div>
+      </div>
+      <div class="menu" id="repos-pop" hidden>
+        <p>Add a repo, and agents can take its issues.</p>
+        <div id="repos-top"><input id="repos-find" class="in" type="text" spellcheck="false" autocomplete="off" placeholder="Search your repos" aria-label="Search your repos"></div>
+        <p id="repos-say" role="status"></p>
+        <div id="repos-list"></div>
+      </div>
+    </div>
+    <div class="keys" aria-hidden="true"><span><kbd>J</kbd><kbd>K</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>ESC</kbd> close</span></div>
+  </div>
+</div>
+<div id="alarm" role="alert" hidden></div>
+<div id="desk">
+<div id="col">
+  <main class="wrap" id="list" aria-label="Work">
+    <div id="calm" hidden><button class="calm-go" id="calm-go" type="button" aria-label="A tip" aria-controls="tip" aria-expanded="false"><img class="mascot" id="calm-mascot" alt=""></button><div class="tip" id="tip" role="status" hidden><div class="tip-box"><div class="tip-in"><p class="tip-h"><span id="tip-kind"></span><span id="tip-step"></span></p><p id="tip-text"></p><div class="tip-acts"><button class="pb on" id="tip-ok" type="button"></button><button class="pb" id="tip-next" type="button"></button><button class="tip-off" id="tip-off" type="button"></button></div></div></div><svg class="tip-tail" viewBox="0 0 7 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="1" height="1" fill="#0b0d16"/><rect x="5" y="1" width="1" height="1" fill="#0b0d16"/><rect x="6" y="1" width="1" height="1" fill="#efeadf"/><rect x="4" y="2" width="1" height="1" fill="#0b0d16"/><rect x="5" y="2" width="2" height="1" fill="#efeadf"/><rect x="3" y="3" width="1" height="1" fill="#0b0d16"/><rect x="4" y="3" width="3" height="1" fill="#efeadf"/><rect x="2" y="4" width="1" height="1" fill="#0b0d16"/><rect x="3" y="4" width="3" height="1" fill="#efeadf"/><rect x="6" y="4" width="1" height="1" fill="#efeadf"/><rect x="1" y="5" width="1" height="1" fill="#0b0d16"/><rect x="2" y="5" width="3" height="1" fill="#efeadf"/><rect x="5" y="5" width="2" height="1" fill="#0b0d16"/><rect x="0" y="6" width="1" height="1" fill="#0b0d16"/><rect x="1" y="6" width="2" height="1" fill="#efeadf"/><rect x="3" y="6" width="2" height="1" fill="#0b0d16"/><rect x="0" y="7" width="3" height="1" fill="#0b0d16"/></svg></div><div id="calm-first" hidden><h2>Add your first repo</h2><p>Agents work on its issues and leave you a pull request. Nothing starts until you say.</p><button class="btn commit" id="first-repo" type="button">Choose a repo</button></div><div id="calm-text"><h2>Nothing needs you.</h2><p><span id="calm-said"></span> Agent Desk tells you when something does.</p><button class="btn" id="calm-alerts" type="button" hidden>Turn on notifications</button></div></div>
+    <section class="sec" id="you" data-turn="you" aria-labelledby="you-title" hidden>
+      <h2 class="sec-h" id="you-title"><i class="dot"></i>Your turn <span class="n" id="you-n"></span><span class="note">What stops an agent first, then what is ready to publish</span></h2>
+      <div class="rows" id="you-rows"></div>
+    </section>
+    <section class="sec" id="agent" data-turn="agent" aria-labelledby="agent-title" hidden>
+      <h2 class="sec-h" id="agent-title"><i class="dot"></i>Agents at work <span class="n" id="agent-n"></span><span class="note">Live; it comes to you when it is yours</span></h2>
+      <div class="rows" id="agent-rows"></div>
+    </section>
+    <section class="sec" id="waiting" data-turn="waiting" aria-labelledby="waiting-title" hidden>
+      <h2 class="sec-h" id="waiting-title"><i class="dot"></i>Waiting <span class="n" id="waiting-n"></span><span class="note" id="slots"></span></h2>
+      <div class="rows" id="waiting-rows"></div>
+    </section>
+    <section class="sec" id="start" data-turn="start" aria-labelledby="start-title" hidden>
+      <h2 class="sec-h" id="start-title"><i class="dot"></i>You can start <span class="n" id="start-n"></span><span class="note">Nothing runs until you say</span></h2>
+      <div class="rows" id="start-rows"></div>
+      <button class="linkish" id="more" type="button" hidden></button>
+      <div class="tail">
+        <details id="cant" hidden><summary id="cant-sum"></summary><div id="cant-list"></div></details>
+        <details id="others" hidden><summary id="others-sum"></summary><div id="others-list"></div></details>
+      </div>
+    </section>
+    <section class="sec" id="snoozed" data-turn="snoozed" aria-labelledby="snoozed-go" hidden>
+      <button class="sec-h fold-h" id="snoozed-go" type="button" data-branch="snoozed" aria-expanded="false" aria-controls="snoozed-rows"><svg class="i" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5L9 7l-3.5 3.5"/></svg>Snoozed <span class="n" id="snoozed-n"></span><span class="note" id="snoozed-aside"></span></button>
+      <div class="rows" id="snoozed-rows"></div>
+    </section>
+    <section class="sec" id="done" data-turn="done" aria-labelledby="done-go" hidden>
+      <button class="sec-h fold-h" id="done-go" type="button" data-branch="done" aria-expanded="false" aria-controls="done-rows"><svg class="i" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5L9 7l-3.5 3.5"/></svg>Done <span class="n" id="done-n"></span><span class="note" id="done-aside"></span></button>
+      <p id="agree" hidden></p>
+      <div class="rows" id="done-rows"></div>
+    </section>
+    <section class="sec" id="hidden" data-turn="done" aria-labelledby="hidden-go" hidden>
+      <button class="sec-h fold-h" id="hidden-go" type="button" data-branch="hidden" aria-expanded="false" aria-controls="hidden-list"><svg class="i" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5L9 7l-3.5 3.5"/></svg>Hidden <span class="n" id="hidden-n"></span><span class="note">They do not come back, not even with news</span></button>
+      <div id="hidden-list"></div>
+    </section>
+    <section class="sec" id="learned" data-turn="done" aria-labelledby="learned-go" hidden>
+      <button class="sec-h fold-h" id="learned-go" type="button" data-branch="learned" aria-expanded="false" aria-controls="learned-list"><svg class="i" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5L9 7l-3.5 3.5"/></svg>Learned from you <span class="n" id="learned-n"></span><span class="note">Nothing is used until you keep it</span></button>
+      <div id="learned-list"></div>
+    </section>
+    <p id="empty" hidden>Nothing here with these filters.</p>
+  </main>
+</div>
+<div id="mast" hidden></div>
+<section id="pane" aria-label="Detail"></section>
+</div>
+<p id="credit">Vibecrafted with <span class="heart">♥︎</span> by <a href="https://albert.garcia.gibert.es" target="_blank" rel="noopener">obokaman</a></p>
+<div id="toast" role="status" hidden></div>
+<dialog id="quit-ask" class="ask" role="alertdialog" aria-labelledby="quit-title" aria-describedby="quit-said">
+  <div class="ask-box">
+    <h2 id="quit-title">Stop the engine?</h2>
+    <p id="quit-said">It stops once the work in progress is done. Claude sessions keep going, and the board is offline until you start it again.</p>
+    <div class="ask-acts"><button id="quit-no" class="btn" type="button" autofocus>Cancel</button><button id="quit-yes" class="btn danger" type="button">Stop engine</button></div>
+  </div>
+</dialog>
+<dialog id="shot-big" aria-label="The picture, large"></dialog>
+
+<script nonce="__NONCE__">
+__SCRIPT__</script>
+</body>
+</html>

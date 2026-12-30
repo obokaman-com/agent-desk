@@ -1,0 +1,41 @@
+name: Pull request
+
+# The title is the message of the commit when it is merged as one, so it decides the next version. Apart from the CI, as it is also read when the title changes.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: Title and next version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - name: The title is as a commit message
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s\n' "$TITLE" > "$RUNNER_TEMP/title"
+          node scripts/commit-message.ts "$RUNNER_TEMP/title"
+      - name: What it would release
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # What is checked out is the pull request merged into main: its first parent is main as it is now.
+          said="$(node scripts/release.ts --from "$(git rev-parse HEAD^1)" --squash "$TITLE" --notes "$RUNNER_TEMP/notes.md")"
+          version="$(sed -n 's/^version=//p' <<< "$said")"
+          {
+            if [ -n "$version" ]; then echo "Squashed into one commit, this would release **$version**:"; echo; cat "$RUNNER_TEMP/notes.md"
+            else echo "This would release nothing: it changes nothing that somebody installs."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
