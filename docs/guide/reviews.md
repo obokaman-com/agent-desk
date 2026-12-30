@@ -11,6 +11,8 @@ Another session reads each pull request before you do. This page is about yours 
 It waits for the CI to end. If the CI of an agent's pull request is red, it goes back to the implementer without a review. Drafts wait, and a pull
 request that does not go to the base branch of the repository is not reviewed.
 
+With Agent Desk on several computers, [only one of them](issues.md#on-more-than-one-computer) reviews each of these.
+
 ## What the reviewer does
 
 It has the code of before, the code of now, the diff, the issue and its criteria. It cannot change anything: it can only write its result. It does not

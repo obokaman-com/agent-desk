@@ -7,7 +7,7 @@ const STALE_OPEN_MS = 900000
 const OPEN_MAX = 8 // issues shown at first
 const KIND = { read: ['Read', 'Reading'], edit: ['Edit', 'Editing'], run: ['Run', 'Running'] }
 const CI = { none: 'No CI', pending: 'CI running', passing: 'CI passing', failing: 'CI failing' }
-const WHAT = { started: 'started', retried: 'tried again', published: 'published its work', 'needs-you': 'needs you', stopped: 'ended the session', merged: 'merged it', error: 'had an error', 'no-result': 'ended without a result', kept: 'starts afresh and leaves unpublished commits on branch', command: 'wrote to the implementer on GitHub', joined: 'opened the session', resumed: 'goes on after talking with you', approved: 'approved the protected files', handed: 'handed it to an agent', explained: 'answered the review', spoken: 'commented on the pull request', limited: 'reached your Claude usage limit', freed: 'ended the pause' }
+const WHAT = { started: 'started', retried: 'tried again', published: 'published its work', 'needs-you': 'needs you', stopped: 'ended the session', merged: 'merged it', error: 'had an error', 'no-result': 'ended without a result', kept: 'starts afresh and leaves unpublished commits on branch', command: 'wrote to the implementer on GitHub', joined: 'opened the session', resumed: 'goes on after talking with you', approved: 'approved the protected files', handed: 'handed it to an agent', taken: 'took it from your other computer', explained: 'answered the review', spoken: 'commented on the pull request', limited: 'reached your Claude usage limit', freed: 'ended the pause' }
 // /?design shows the guide of how the board looks, with a made-up state (board-design.js): it neither listens to the engine nor keeps anything.
 const DESIGN = typeof location !== 'undefined' && typeof location.search === 'string' && new URLSearchParams(location.search).has('design')
 const $ = (id) => document.getElementById(id)
@@ -260,6 +260,7 @@ function noteOf(j) {
   if (j.turn === 'agent') return [clockOf(j), barOf(j)]
   if (j.waits === 'approval') return askedOf(j).length ? `for ${whoShort(askedOf(j))}` : 'needs approval'
   if (j.waits) return j.waits === 'snooze' ? 'snoozed' : j.author ? `for @${j.author}` : 'for an answer'
+  if (j.elsewhere) return 'elsewhere'
   return j.queue ? `${ordinal(j.queue.pos)} in line` : waitsCI(j) ? 'CI running' : 'on its way'
 }
 const waitsCI = (j) => j.turn === 'waiting' && !j.queue && !j.waits && !j.held && [(reviewOf(j) || {}).stage === 'waits-ci', (requestOf(j) || {}).state === 'waits-ci', (taskOf(j) || {}).label === 'review' && !(reviewOf(j) || {}).stage].some(Boolean)
@@ -297,7 +298,7 @@ function saysOf(j) {
 function goesOn(j) {
   const t = taskOf(j), r = reviewOf(j), stage = r && r.stage
   if (j.turn === 'agent') { const x = runOf(j); return x && x.task ? (x.task.inside ? j.what : 'Working') : r && r.diffRead && stage === 'reviewing' ? `Reading · ${r.diffRead.read} of ${r.diffRead.total} files` : 'Reading' }
-  if (j.turn !== 'waiting' || j.held) return j.what
+  if (j.turn !== 'waiting' || j.held || j.elsewhere) return j.what
   if (j.queue) return `${ordinal(j.queue.pos)} in line`
   if (j.waits === 'approval') return askedOf(j).length ? `Waiting for ${whoShort(askedOf(j))}` : 'Needs an approval'
   if (j.waits) return j.what
@@ -807,6 +808,8 @@ const hide = (key) => (usedNow('hide'), decide(key, askFor(hiding, key, '/hide-p
 const snoozing = new Map(), waking = new Map()
 // What was his goes on to the next of his; anything else stays open, and the folded list it went to opens with it.
 const snooze = (key, until) => { usedNow('snooze'); const his = rowOf(key)?.turn === 'you', sent = askFor(snoozing, key, '/snooze', { key, until }); void sent.then((ok) => { if (ok && !his && ui.open === key) { ui.snoozed = true; render() } }); return decide(key, sent) }
+const takingHere = new Map()
+const takeHere = (key) => askFor(takingHere, key, '/take-here', { key })
 const wake = (key) => askFor(waking, key, '/wake', { key })
 const unhide = (key) => askFor(showing, key, '/show-pull', { key })
 // “Add a PR”: the link goes to the engine, which reads the PR and lists it. What it answers stays in a line under the field.
@@ -1730,6 +1733,8 @@ const NEED = {
 const unstarted = (j) => j.open !== null
 function waitingFor(j, t, r) {
   if (j.held) return [holdSaid(held.get(j.id)), [el('p', {}, held.get(j.id).act === 'discard' ? 'Nothing is posted. It goes back to where it was before the review.' : held.get(j.id).act === 'merge' ? (j.held === 'sent' ? 'GitHub is merging it…' : 'It is merged in a few seconds.') : j.held === 'sent' ? 'Sending it…' : 'It goes out in a few seconds.')], [j.held === 'yes' && verb('Undo', 'u', () => undo(j.id))]]
+  if (j.elsewhere) return [j.what, [el('p', {}, 'It is worked on there, and what it needs from you is there too.')],
+    [act1(takingHere, j.task || j.review, 'Take it here', 'Taking it…', 't', takeHere, 'This computer goes on with it. What the other one has not published stays there'), openPull(j, 'quiet') || onGitHub(j)]]
   if (j.waits === 'approval') {
     const { by, before } = r.awaits, who = whoAll, asked = askedOf(j)
     return [asked.length ? `Waiting for ${who(asked)}` : 'Needs an approval', [el('p', {}, by.length ? `${who(by)} approved it, and GitHub asks for more.` : before.length ? `${who(before)} approved an earlier commit. GitHub asks for an approval of the last one.` : 'GitHub does not merge it until somebody else approves it.'), el('p', {}, asked.length ? `GitHub has asked ${who(asked)} for a review.` : 'Nobody has been asked yet.'), el('p', {}, 'It comes back to your turn when they approve it, comment or ask for changes, with a notice.'), verdictBox(r)], [askWho(j, r, asked.length ? 'quiet' : 'commit'), openPull(j, 'quiet')]]
@@ -1917,7 +1922,7 @@ function eventLine(e, r, j, of = null) {
   if (!Object.hasOwn(WHAT, e.what)) return null
   return says(WHAT[e.what], !['approved', 'published', 'merged', 'stopped', 'limited'].includes(e.what) && note(e.detail))
 }
-const BY = { explained: 'agent', spoken: 'agent', limited: 'agent', freed: 'you', command: 'you', joined: 'you', approved: 'you', handed: 'you', 'review-asked': 'you', 'review-added': 'you', 'review-posted': 'you', 'review-marked': 'you', 'review-discarded': 'you', 'review-dropped': 'you', 'review-reset': 'you', reviewing: 'reviewer', reviewed: 'reviewer', 'review-invalid': 'reviewer', started: 'agent', retried: 'agent', 'needs-you': 'agent', published: 'agent', resumed: 'agent', 'no-result': 'agent', merged: 'github', 'review-closed': 'github' }
+const BY = { explained: 'agent', spoken: 'agent', limited: 'agent', freed: 'you', command: 'you', joined: 'you', approved: 'you', handed: 'you', taken: 'you', 'review-asked': 'you', 'review-added': 'you', 'review-posted': 'you', 'review-marked': 'you', 'review-discarded': 'you', 'review-dropped': 'you', 'review-reset': 'you', reviewing: 'reviewer', reviewed: 'reviewer', 'review-invalid': 'reviewer', started: 'agent', retried: 'agent', 'needs-you': 'agent', published: 'agent', resumed: 'agent', 'no-result': 'agent', merged: 'github', 'review-closed': 'github' }
 const WHO = { you: 'You', agent: 'Implementer', reviewer: 'Reviewer', github: 'Somebody', desk: 'Agent Desk' }
 // The wrench and the glass are those of what each one writes on GitHub (internal/github). any: an agent, whichever.
 const FACE = { agent: 'wrench', reviewer: 'search', any: 'bot' }

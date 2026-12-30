@@ -52,7 +52,7 @@ type known struct {
 //
 // The files: engine.go has the pass and how things are done; implementer.go, the sessions of an issue; issue.go, what is done for it on GitHub;
 // review.go, the reviews; post.go, what goes out of one; requests.go, what the owner orders about them from the board, and what others did; repos.go,
-// the repos and the settings, as the board changes them; learnings.go, what he said that would serve in other work; pictures.go, those that an agent takes; lock.go and startup.go, what comes before.
+// the repos and the settings, as the board changes them; reserve.go, which of his computers has each thing; learnings.go, what he said that would serve in other work; pictures.go, those that an agent takes; lock.go and startup.go, what comes before.
 type Engine struct {
 	*Look
 	out     Out
@@ -97,7 +97,7 @@ func NewEngine(s Sources, c config.Config, out Out) *Engine {
 	client := claude.New(s.Run, s.Claude, filepath.Join(c.Home, "settings"), claude.GitReadable(s.Home), s.Temp)
 	l := newLook(s, c, client)
 	l.acts, l.written, l.writtenPulls = true, map[string]relabelled[github.Label]{}, map[string]relabelled[github.PullLabel]{}
-	l.known, l.looked = map[string]desk.PullReads{}, map[string]bool{}
+	l.known, l.looked, l.reservations = map[string]desk.PullReads{}, map[string]bool{}, map[string]swapped{}
 	e := &Engine{
 		Look: l, out: out, claude: client, gh: github.New(s.Run, c.Owner, s.Now), journal: journal.File{Path: filepath.Join(c.Home, "journal.jsonl")},
 		asked: map[string]int{}, orders: make(chan func()), ended: make(chan struct{}), held: map[string]string{}, skipped: map[string]bool{}, logged: map[string]bool{}, unmarked: map[string]string{}, merges: map[string]string{}, learnt: map[string]string{},
@@ -281,6 +281,9 @@ func (e *Engine) act(ctx context.Context) {
 	if e.reads.GitHubRead {
 		e.catchUp(ctx)
 	}
+	if e.reads.GitHubRead {
+		e.reserveCurrent(ctx)
+	}
 	e.comesBack()
 	e.nowTrusted()
 	e.learn()
@@ -292,7 +295,7 @@ func (e *Engine) act(ctx context.Context) {
 		e.notify(Notice{"Agent Desk is paused", v.PauseText(), "desk", ""})
 	}
 	for _, x := range e.view().Issues {
-		if e.looseAtWork(x) && e.ready(ctx, x.Key) {
+		if e.looseAtWork(x) && !x.Claim.Elsewhere && e.ready(ctx, x.Key) {
 			e.try(x.Key, func() error { return e.limitAgain(x) })
 		}
 	}
@@ -310,6 +313,7 @@ func (e *Engine) act(ctx context.Context) {
 		e.show()
 	}
 	if e.reads.GitHubRead && ctx.Err() == nil {
+		e.release(ctx)
 		e.sweep()
 	}
 }
@@ -368,6 +372,9 @@ func (e *Engine) ready(ctx context.Context, key string) bool {
 }
 
 func (e *Engine) carryOut(a desk.Action) error {
+	if err := e.reserveFor(a); err != nil {
+		return err
+	}
 	x := e.issue(a.Key)
 	switch {
 	case x == nil:
@@ -398,7 +405,7 @@ func (e *Engine) carryOut(a desk.Action) error {
 
 // ---- how something is done ----
 
-// errWait is no failure: somebody is inside a session, or it cannot be seen. It is decided again in the next pass.
+// errWait is no failure: somebody is inside a session, or it cannot be seen, or another computer has it. It is decided again in the next pass.
 var errWait = errors.New("somebody may be inside its session")
 
 // effect is something done where a fall of the engine does not undo it: GitHub, a session, the owner's repo. The next engine only has the journal and
@@ -408,7 +415,7 @@ var errWait = errors.New("somebody may be inside its session")
 //   - do cannot be repeated (a launch): it is written before, and that has desk wait for what it leaves (Work.Launched) and not do it again.
 //
 // out: it is something that a session left, or what is asked about it. If the owner has just written, or gone into the session, it does not go out:
-// it is decided again.
+// it is decided again. Nor if another computer has taken it meanwhile.
 type effect struct {
 	out    bool
 	before note
@@ -429,6 +436,9 @@ func (e *Engine) do(key string, attempt int, f *effect) error {
 		}
 		if e.obey(); e.changed || e.skipped[key] {
 			return errWait
+		}
+		if err := e.still(e.view().Claim(key)); err != nil {
+			return err
 		}
 	}
 	for _, step := range []func() error{

@@ -28,6 +28,7 @@ func TestSnapshot(t *testing.T) {
 	slices.Sort(asked) // they go at once
 	const fields = " --json number,url,headRefName,state,mergedAt,createdAt,isCrossRepository,statusCheckRollup,headRefOid,baseRefName,isDraft,author,title,body,labels,mergeable"
 	equal(t, "what is asked", asked, []string{
+		"api --paginate --slurp repos/dana/widgets/git/matching-refs/agent-desk/dana",
 		"issue list -R dana/widgets --state open --limit 1000 --json number,title,body,url,author,createdAt,labels,assignees,comments",
 		"pr list -R dana/widgets --state all --limit 100" + fields,
 		"pr list -R dana/widgets --state open --limit 1000" + fields,
@@ -127,7 +128,7 @@ func TestManyComments(t *testing.T) {
 	)
 	s := snapshot(t, f)
 	equal(t, "the comments of each", each(s.Issues, func(i Issue) int { return len(i.Comments) }), []int{120, 1, 99})
-	equal(t, "how many were read apart", len(f.calls), 5)
+	equal(t, "how many were read apart", len(f.calls), 6)
 
 	f.answers[1].out = failed("boom")
 	_, err := f.client().Snapshot("dana/widgets")

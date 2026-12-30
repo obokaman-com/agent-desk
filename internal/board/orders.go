@@ -48,6 +48,7 @@ type Engine interface {
 	ShowPull(key string) (engine.Answer, error)
 	Snooze(id string, until desk.Snooze) (engine.Answer, error)
 	Wake(id string) (engine.Answer, error)
+	TakeHere(key string) (engine.Answer, error)
 	Refresh() bool
 
 	Repos(search string) ([]engine.ListedRepo, error)
@@ -243,6 +244,10 @@ func (s *Server) table(d Desk) map[string]order {
 		"/wake": {fields: key, do: of(d.Engine.Wake), says: map[engine.Answer]reply{
 			engine.Woken: done("woken"), engine.Gone: {gone, "That is not waiting"},
 		}, fails: notWritten},
+
+		"/take-here": {fields: key, him: him{"take what another computer has", "taking it"}, do: of(d.Engine.TakeHere), says: map[engine.Answer]reply{
+			engine.TakenHere: done("taken"), engine.Gone: {gone, "Your other computer does not have it any more"},
+		}, fails: reply{http.StatusBadGateway, "GitHub did not accept the change"}},
 
 		// Which session, and which folder, is what the board shows of that row: nothing in the request says it, nor what to run.
 		"/attach": {fields: key, do: func(o asked) (engine.Answer, error) {

@@ -87,6 +87,14 @@ func (j *Row) is(p place) {
 	j.Turn, j.Need, j.What, j.Steps, j.Cur = p.turn, p.need, p.what, way.steps, way.at[p.at]
 }
 
+// Another computer of the owner has it: whatever it waits for is there.
+func (j *Row) elsewhere(is bool) {
+	if is && j.Turn != TurnDone {
+		j.Elsewhere, j.Turn, j.Need, j.Act, j.Waits, j.Loop, j.Red = true, TurnWaiting, "", "", "", "", false
+		j.What = "Your other computer has it"
+	}
+}
+
 // When the last of those kinds was, or else when anything last was.
 func since(events []journal.Event, kinds ...journal.Kind) OrNull {
 	return OrNull(cmp.Or(journal.LastOf(events, kinds...).At, journal.LastOf(events).At))

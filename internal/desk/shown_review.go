@@ -15,7 +15,7 @@ func (x *Review) shown(read PullReads, moves []journal.Move, activity *claude.Ac
 	r := ShownReview{
 		Key: x.Key, Repo: x.Pull.Repo, Number: x.Pull.Number, Title: x.Pull.Title, URL: x.Pull.URL, Author: x.Pull.Author, Issue: OrNull(x.Issue),
 		Stage: x.Stage, Round: x.Round, MaxRounds: x.Repo.MaxRounds, SHA: x.Pull.SHA, Propose: github.CommentOnly, Base: x.Pull.Base, TrustedBase: x.Repo.Base,
-		OnBoard: x.OnBoard, Conflicts: x.Pull.Conflicts, Held: x.held(), Again: x.answered(read), Moves: moves, Chat: chatOf(x.Log.Talk, x.Session, x.Talks(), "reviewer"),
+		OnBoard: x.OnBoard, Conflicts: x.Pull.Conflicts, Held: x.held(), Again: x.answered(read), Moves: moves, Elsewhere: x.Claim.Elsewhere, Chat: chatOf(x.Log.Talk, x.Session, x.Talks(), "reviewer"),
 	}
 	hers := !x.Own && !x.has(github.PullReview)
 	r.Discard = hers && !(x.Session != nil && x.Session.Attached) && x.Log.Review.Discardable
@@ -119,7 +119,7 @@ func codeOf(r journal.Record) (out []CodeLines) {
 
 // Talks says whether the owner can write to its reviewer: at work, or the one of a draft that is not posted.
 func (x *Review) Talks() Box {
-	if x.Session != nil && (x.Stage == ReviewReviewing || x.Stage == ReviewDraft && !x.latest().Posted) {
+	if !x.Claim.Elsewhere && x.Session != nil && (x.Stage == ReviewReviewing || x.Stage == ReviewDraft && !x.latest().Posted) {
 		return BoxOpen
 	}
 	return BoxClosed

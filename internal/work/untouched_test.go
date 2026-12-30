@@ -126,7 +126,7 @@ func TestUntouched(t *testing.T) {
 			e.sh("echo x >file; mkdir out; echo x >out/x")
 			ws := reflect.ValueOf(e.ws.Untouched())
 			args := map[string][]any{
-				"Fetch": {e.repo, 7}, "Prepare": {e.repo, 7, "x", 2}, "Inspect": {e.repo, m}, "Review": {e.repo, m}, "Changes": {e.repo, m}, "Holds": {e.repo, m, m.StartSHA}, "TakeBranch": {e.repo, e.at("out")}, "TakeOut": {e.repo, m.StartSHA, []string{"README.md"}, e.at("out")},
+				"Fetch": {e.repo, 7}, "Adopt": {e.repo, 7, "agent/7-x", "2026-12-20T10:00:00Z"}, "Prepare": {e.repo, 7, "x", 2}, "Inspect": {e.repo, m}, "Review": {e.repo, m}, "Changes": {e.repo, m}, "Holds": {e.repo, m, m.StartSHA}, "TakeBranch": {e.repo, e.at("out")}, "TakeOut": {e.repo, m.StartSHA, []string{"README.md"}, e.at("out")},
 				"HasUnpublished": {e.repo, m}, "Join": {e.repo, m, true}, "Publish": {e.repo, m, "feat: b", ""}, "Remove": {e.repo, m},
 			}
 			for method := range ws.Type().Methods() {

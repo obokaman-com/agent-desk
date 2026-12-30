@@ -35,6 +35,7 @@ type Work struct {
 	Unlabelled    bool     // the last command has no label noted
 	StartedSince  bool     // and an attempt that began after it answers it all the same
 	Tried         bool     // an attempt began since it last changed hands or left nothing: the next one is no first try
+	TakenHere     bool     // the owner had this computer take it, and nothing has begun since
 	Limited       bool     // its session reached the usage limit, and no other one has begun
 	Handed        *Handing // the last one. nil: he has handed over nothing from the board that had to be read or filled in
 	events        []Event
@@ -96,11 +97,11 @@ type ReasonClass struct {
 
 var (
 	starts    = []Kind{Started, Retried}
-	resumes   = []Kind{Resumed, Heard}              // the same session goes on: that is no new attempt
-	handovers = []Kind{NeedsYou, Published, Merged} // it left the engine's hands: what happened before is of another round
+	resumes   = []Kind{Resumed, Heard}                     // the same session goes on: that is no new attempt
+	handovers = []Kind{NeedsYou, Published, Merged, Taken} // it left the engine's hands: what happened before is of another round
 	begins    = slices.Concat(starts, resumes, handovers)
 	// What ends a visit. A question starts with `asking`: a late `needs-you` must not hide a visit or a result.
-	questions = slices.Concat(starts, resumes, []Kind{Asking, Published, Merged})
+	questions = slices.Concat(starts, resumes, []Kind{Asking, Published, Merged, Taken})
 )
 
 func workOf(events []Event) Work {
@@ -135,10 +136,11 @@ func workOf(events []Event) Work {
 		w.Question, w.Asked = &w.Asking.Reason, true
 	}
 
+	w.TakenHere = LastOf(events, slices.Concat(begins, []Kind{Asking})...).What == Taken
 	w.Joined = last(events[last(events, questions...)+1:], Joined) >= 0
 	w.Visited = LastOf(events, append(slices.Clone(starts), Heard, Joined)...).What == Joined
 	w.Resumed = slices.Contains(resumes, LastOf(events, slices.Concat(begins, []Kind{Asking})...).What)
-	w.Talked = last(events[last(events, slices.Concat(starts, []Kind{Asking, NeedsYou, Merged})...)+1:], resumes...) >= 0
+	w.Talked = last(events[last(events, slices.Concat(starts, []Kind{Asking, NeedsYou, Merged, Taken})...)+1:], resumes...) >= 0
 
 	ask := last(events, Asking, NeedsYou)
 	from := last(events, Asking)
@@ -231,6 +233,12 @@ func (w Work) EndedAsking() (since time.Time, why ReasonClass) {
 
 // Published is the address of the last pull request that was published. "": none was.
 func (w Work) Published() string { return LastOf(w.events, Published).Detail }
+
+// BegunSince says whether an attempt began, or went on, after the last publication.
+func (w Work) BegunSince() bool {
+	what := LastOf(w.events, slices.Concat(starts, resumes, []Kind{Published})...).What
+	return what != "" && what != Published
+}
 
 // LastEmpty is when it last ended with no result. Zero: never.
 func (w Work) LastEmpty() time.Time { return LastOf(w.events, NoResult).Time() }

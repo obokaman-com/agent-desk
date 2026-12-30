@@ -37,6 +37,10 @@ const (
 	Approved  Kind = "approved"  // the print of the protected files that the owner approved from the board
 	Handed    Kind = "handed"    // a Handing: what he handed over from the board, before the label is put
 
+	// Which computer of the owner has it: see github.Client.Reserve.
+	Reserved Kind = "reserved" // the commit of this one, before it is on the ref
+	Taken    Kind = "taken"    // the owner had this computer take it from another one: it begins again here
+
 	// The usage limit of Claude, of an issue or of a review: that end of its session is no failure of it.
 	Limited Kind = "limited" // until when
 	Freed   Kind = "freed"   // the owner ended the pause before that
@@ -81,7 +85,7 @@ const (
 var kinds = map[Kind]int{
 	Started: short, Retried: short, Published: short, NeedsYou: short, Stopped: short, Merged: short, Failed: short, Kept: short, Asking: long, Commented: short,
 	Dropped: short, NoResult: short, Resulted: short, Commanded: long, Labelled: short, Replied: short, Explained: short, Spoken: short, Joined: short, Resumed: short, Approved: short,
-	Handed: 0, Limited: short, Freed: short,
+	Handed: 0, Reserved: short, Taken: short, Limited: short, Freed: short,
 	Said: 0, Heard: 0, Unheard: short, Answered: short,
 	ReviewRequested: short, Reviewing: short, ReviewInvalid: short, Reviewed: 0, ReviewPosted: short, ReviewStarted: short, ReviewUnsent: short, ReviewThreads: short,
 	ReviewMarked: short, ReviewBack: short, ReviewDropped: short, ReviewReset: short, ReviewClosed: short, ReviewIgnored: short,

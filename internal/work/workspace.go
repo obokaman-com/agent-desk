@@ -458,6 +458,50 @@ func (w *Workspaces) prepare(r config.Repo, issue int, title string, attempt int
 	return w.create(r, Workspace{Issue: issue, Dir: dir, Attempt: attempt}, title, old, there)
 }
 
+// Adopt writes down the branch of an issue that another computer of the owner published, for the next attempt here to go on from it as if its folder had
+// been deleted. createdAt: when its pull request was opened.
+func (w *Workspaces) Adopt(r config.Repo, issue int, branch, createdAt string) error {
+	if w.untouched {
+		return errUntouched
+	}
+	old, err := w.read(r, issue)
+	if err != nil || old != nil {
+		return err
+	}
+	dir, err := w.dirFor(r, issue)
+	if err != nil {
+		return err
+	}
+	at, err := time.Parse(time.RFC3339, createdAt)
+	if err != nil {
+		return err
+	}
+	if err := w.Fetch(r, issue); err != nil {
+		return err
+	}
+	registry, err := w.registry(r)
+	if err != nil {
+		return err
+	}
+	m := Workspace{Issue: issue, Dir: dir, GitDir: filepath.Join(registry, strconv.Itoa(issue)), Branch: branch, Attempt: 1, CreatedAt: at.UTC().Format(isoDay)}
+	m.GitFile = "gitdir: " + m.GitDir + "\n"
+	if m.StartSHA, err = w.sha(r, onGitHub(branch)); err != nil {
+		return err
+	}
+	m.Published = &Published{m.StartSHA, m.Attempt}
+	raw, err := json.Marshal(m)
+	if err != nil {
+		return err
+	}
+	if _, err := w.checked(raw, &r); err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(dir), 0o700); err != nil {
+		return err
+	}
+	return w.write(m)
+}
+
 // An entry of a tree, or of the index, that is another repo.
 func isSubmodule(entry string) bool { return strings.HasPrefix(entry, "160000 ") }
 

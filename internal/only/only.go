@@ -35,7 +35,7 @@ var reads = sync.OnceValue(func() (all [][]*regexp.Regexp) {
 		{"gh", "pr", "view", aNum, "-R", aRepo, "--json", ofPull + "|comments,reviews"},
 		{"gh", "auth", "status"},
 		{"gh", "repo", "view", aRepo, "--json", "defaultBranchRef"},
-		{"gh", "api", "--paginate", "--slurp", "repos/" + aRepo + "/(?:pulls/" + aNum + "/(?:reviews|comments)|issues/" + aNum + "/events)"},
+		{"gh", "api", "--paginate", "--slurp", "repos/" + aRepo + "/(?:pulls/" + aNum + "/(?:reviews|comments)|issues/" + aNum + `/events|git/matching-refs/agent-desk/[\w-]+)`},
 		{"claude", "agents", "--json", "--all"},
 		{"ps", "-axo", "command"},
 		{"go", "env", "GOVERSION"},

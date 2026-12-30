@@ -13,6 +13,7 @@ type State struct {
 	Pause  time.Time         // zero: none. Until when nothing new is started, as two different tasks in a row left no result
 	Limit  time.Time         // zero: none. Until when nothing new is started, as a session said that the usage limit was reached
 	events []Event
+	here   map[string]bool // the commits with which this computer reserves
 }
 
 // Thing is an issue or a pull request.
@@ -28,10 +29,11 @@ type Thing struct {
 
 // Understand reads a whole journal.
 func Understand(events []Event) *State {
-	s := &State{Things: map[string]*Thing{}, events: slices.Clip(events)}
+	s := &State{Things: map[string]*Thing{}, events: slices.Clip(events), here: map[string]bool{}}
 	byKey := map[string][]Event{}
 	for _, e := range events {
 		byKey[e.Key] = append(byKey[e.Key], e)
+		s.reserves(e)
 	}
 	for key, its := range byKey {
 		s.Things[key] = understand(its)
@@ -51,6 +53,7 @@ func (s *State) Of(key string) *Thing {
 // Add takes in what the engine has just written. Its key is read whole again, so that what an event undoes needs nothing of its own.
 func (s *State) Add(e Event) {
 	s.events = append(s.events, e)
+	s.reserves(e)
 	var its []Event
 	for _, x := range s.events {
 		if x.Key == e.Key {
@@ -69,6 +72,15 @@ func (s *State) PublishedAs(url string) string {
 		}
 	}
 	return ""
+}
+
+// IsHere says whether the commit of a reservation is the one of this computer.
+func (s *State) IsHere(commit string) bool { return s.here[commit] }
+
+func (s *State) reserves(e Event) {
+	if e.What == Reserved {
+		s.here[e.Detail] = true
+	}
 }
 
 // LeftNothing says whether the last attempt that ended, of any issue, left no result.
@@ -123,7 +135,7 @@ func limitOf(events []Event) (until time.Time) {
 }
 
 var (
-	apart = []Kind{Snoozed, Woken, Theirs}
+	apart = []Kind{Snoozed, Woken, Theirs, Reserved}
 	// What a review leaves, and where one is over: what came before that is not of the next one.
 	ofReview = []Kind{ReviewRequested, ReviewAsked, Reviewing, ReviewInvalid, Reviewed, ReviewReset, ReviewDropped, Failed, Said, Heard, Unheard, Answered}
 	over     = []Kind{ReviewPosted, ReviewMarked, ReviewClosed}

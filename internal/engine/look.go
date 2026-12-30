@@ -64,6 +64,7 @@ type Look struct {
 	writtenPulls map[string]relabelled[github.PullLabel]
 	looked       map[string]bool
 	known        map[string]desk.PullReads
+	reservations map[string]swapped // by repo and name: see freshen
 
 	// As the last pass that read GitHub left it.
 	config   config.Config
@@ -222,6 +223,7 @@ func (l *Look) readGitHub() (gh *github.Client) {
 			l.behind[repo.Name] = true
 			continue
 		}
+		l.freshen(repo.Name, list.Reserved, asked)
 		l.lists[repo.Name] = list
 		for i, x := range list.Issues {
 			key := config.IssueKey(repo.Name, x.Number)

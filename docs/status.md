@@ -6,6 +6,7 @@ What is missing, what is still to be decided and the known minor bugs. It change
 
 - Build the releases on GitHub again. It is paused since 2026-12-30, when its Macs took more than 15 minutes to be free and the run was cancelled. Meanwhile, `scripts/release.sh`.
 - Use the app from scratch on another Mac. The published release has been installed with `curl` on one that never had it, and it opened with its board, but no issue has gone through it.
+- Try two real engines of the same person on the same repository, with a real GitHub: who has each thing, and `Take it here`, have only been tried with tests against an invented one.
 - Have two people with an engine each on the same repository. Whose each issue is has only been tried with tests: there was no second GitHub account.
 - Use it on a computer with Linux, with real `claude` and `gh` and a desktop: what has been tried is a Debian 13 container (arm64), with the limits in Claude Code sessions whose API was a stand-in. On x86-64 only the tests have run, on the Ubuntu of GitHub.
 - Use for real what has only been tried with tests or in a test repo:
@@ -54,6 +55,8 @@ What is missing, what is still to be decided and the known minor bugs. It change
 - An issue that was given to another person and later is of both again has a folder in the two computers, and both engines take it.
 - Changing all the files of a repo for new ones counts as deleting them all, and is not published.
 - The secrets of the environment are emptied by their name: a key in a variable with another name can be read by a session.
+- Two computers of the same person with the same `~/.agent-desk`, as when it is copied to a new one, are the same one for the reservations: each takes for its own what the other one has. The new one has to start with an empty folder.
+- What a computer had reserved in a repo that it no longer follows stays reserved until the owner takes it from another one or deletes the ref.
 - The engine waits up to 2 minutes for a session that does not show in the Claude list before giving it up as lost, also on each startup.
 - On a Mac with Claude Code 2.1.358, `curl` in a session reaches an allowed domain but does not trust its certificate (it ends with 60), so that row of `check-sandbox implementer` fails. npm does work. The cause is not known.
 - On Linux, an old npm (the 9 that Debian 13 ships) cannot install anything in a session: it does not know how to identify itself to the sandbox proxy, which answers 407. A current one does.

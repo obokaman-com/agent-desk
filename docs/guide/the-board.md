@@ -10,7 +10,7 @@ One page, at <http://127.0.0.1:4747>, with each issue and each pull request once
 |---|---|
 | `Your turn` | What waits for you. First what stops an agent, then what is broken, then what is ready |
 | `Agents at work` | What a session is doing now, and for how long |
-| `Waiting` | The line, in its real order, and what waits for the CI, for an approval or for somebody's answer |
+| `Waiting` | The line, in its real order, and what waits for the CI, for an approval or for somebody's answer. Also what [your other computer has](issues.md#on-more-than-one-computer) |
 | `You can start` | Issues of yours or assigned to you, and pull requests that ask for your review. Nothing here runs until you say |
 | `Snoozed` | What you put off, and until when |
 | `Done` | What ended in the last 7 days |
@@ -94,6 +94,7 @@ In the detail, each button shows its letter:
 | `Z` | `Discard the draft`, `Discard review`, `Cancel review` |
 | `X` | `Hide`, `Remove` |
 | `S`, `B` | `Snooze`, `Bring it back now` |
+| `T` | `Take it here`, of what your other computer has |
 
 ## Notices
 

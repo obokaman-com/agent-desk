@@ -32,6 +32,7 @@ Each page starts with the files it describes. A change of behaviour changes its 
 - [Adding and editing a repository from the board](adding-a-repository.md): adding, editing and leaving a repository, and the settings.
 - [Configuration](configuration.md): every field of `config.json`, the guides, the nuances and the skills.
 - [Session isolation](session-isolation.md): permissions, sandbox and protected files.
+- [Several computers of the same person](two-computers.md): which one has each issue and each review, and how it moves.
 - [Startup, journal and recovery](journal-and-recovery.md): start, stop, the journal and going on after a crash.
 - [Versions, releases and installing](versions-and-installing.md): the CI, how the version is decided, the releases and the installer.
 

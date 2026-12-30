@@ -25,8 +25,17 @@ Each person can have their own Agent Desk on the same repository. Who is **assig
 Give an issue to somebody else halfway, and your session stops. A pull request stays with whoever opened it, and you only review those of others when
 they ask you, or when you ask for it.
 
-**Run your own Agent Desk on one computer only.** For GitHub all your computers are the same person, and one does not know what the other has taken:
-both would work on the same issue or review the same pull request.
+## On more than one computer
+
+You can have your Agent Desk on several computers, on the same repositories. The first one that starts an issue, or the review of a pull request of
+yours, has it until it ends. On the others its row is in `Waiting` and says `Your other computer has it`: they do nothing with it, and its questions
+are on the board of the one that has it.
+
+To go on with it on another one, open its row there and press `Take it here`. It starts again on that computer, from what is on GitHub, and the first
+one stops within a minute. **What the first one had not published stays there**, in its folder: wait for it to publish if you want that work.
+
+A computer that is off, or closed for the weekend, keeps what it has. Take it from another one if you do not want to wait. All of them need a version of
+Agent Desk that has this: an older one does not know what the others have.
 
 ## What happens then
 

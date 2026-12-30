@@ -24,10 +24,13 @@ func ask(why string) step { return step{Action: Action{Do: DoNeedsYou, Why: why}
 
 // due is what an issue needs, in order, as if there was no other one: what launches a session has Slot, and Decide sees whether there is room.
 func (x *Issue) due(owner string) []Action {
-	if x.Inside || x.Missing || x.Shared || x.unread() {
+	if x.Inside || x.Missing || !x.Claim.Elsewhere && (x.Shared || x.unread()) {
 		return nil
 	}
-	s := x.rule(owner)
+	var s step // of one that another computer has: what works here is stopped, and its folder stays
+	if !x.Claim.Elsewhere {
+		s = x.rule(owner)
+	}
 	var earlier, its []Action
 	for _, c := range x.Strays {
 		if c.Busy() {
@@ -203,7 +206,7 @@ func (x *Issue) unread() bool {
 
 // It asked, and the owner can go on with it in its session.
 func (x *Issue) resumable() bool {
-	return x.asked() && !x.unread() && !x.refused() && x.Worktree != nil && !x.Worktree.Gone
+	return x.asked() && !x.Claim.Elsewhere && !x.unread() && !x.refused() && x.Worktree != nil && !x.Worktree.Gone
 }
 
 // The owner went into its session and left it at work, or with a new result. Once that is written down, it works.

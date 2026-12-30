@@ -89,10 +89,11 @@ func (i *invented) ShowPull(key string) (engine.Answer, error) { return i.note("
 func (i *invented) Snooze(id string, until desk.Snooze) (engine.Answer, error) {
 	return i.note("snooze", id, until)
 }
-func (i *invented) Wake(id string) (engine.Answer, error)     { return i.note("wake", id) }
-func (i *invented) Refresh() bool                             { yes, _ := i.is("refreshing", "refresh"); return yes }
-func (i *invented) Attach(id string) (opened bool, err error) { return i.is("opened", "attach", id) }
-func (i *invented) OpenIn(dir string) error                   { _, err := i.note("open", dir); return err }
+func (i *invented) Wake(id string) (engine.Answer, error)      { return i.note("wake", id) }
+func (i *invented) TakeHere(key string) (engine.Answer, error) { return i.note("take here", key) }
+func (i *invented) Refresh() bool                              { yes, _ := i.is("refreshing", "refresh"); return yes }
+func (i *invented) Attach(id string) (opened bool, err error)  { return i.is("opened", "attach", id) }
+func (i *invented) OpenIn(dir string) error                    { _, err := i.note("open", dir); return err }
 
 func (i *invented) Repos(search string) ([]engine.ListedRepo, error) {
 	_, err := i.note("repos", search)
@@ -222,6 +223,8 @@ var all = []struct {
 	{"/discard-review", `{"key":"widgets!9"}`, "discard widgets!9", map[engine.Answer]string{
 		engine.Discarded: `200 {"discarded":true}`, engine.Gone: `404 {"error":"There is no review to discard on that pull request any more"}`,
 		engine.Busy: `409 {"error":"Its session is in use. Leave it and try again"}`, "fails": `502 {"error":"The engine could not discard it. Try again."}`}},
+	{"/take-here", `{"key":"widgets#7"}`, "take here widgets#7", map[engine.Answer]string{
+		engine.TakenHere: `200 {"taken":true}`, engine.Gone: `404 {"error":"Your other computer does not have it any more"}`, "fails": `502 {"error":"GitHub did not accept the change"}`}},
 	{"/attach", `{"key":"widgets#7"}`, "attach s7", map[engine.Answer]string{
 		"opened": `200 {"opened":true}`, "no": `200 {"opened":false}`, "fails": `500 {"error":"Internal error"}`}},
 	{"/open-claude", `{"key":"gears!3"}`, "open /x/clones/eve/gears", map[engine.Answer]string{
@@ -354,7 +357,7 @@ func TestOrdersOnlyFromHim(t *testing.T) {
 		w.claude, w.unknown = false, errors.New("lsof: timed out")
 		w.refuses("from nobody knows whom", http.StatusBadGateway, x.path, x.body, w.from()...)
 	}
-	if want := []string{"/take", "/criteria", "/approve", "/say", "/post-review", "/mark-posted", "/discard-review", "/quit", "/try-now",
+	if want := []string{"/take", "/criteria", "/approve", "/say", "/post-review", "/mark-posted", "/discard-review", "/take-here", "/quit", "/try-now",
 		"/repo-form", "/find-start", "/repo-tree", "/choose-folder", "/trust-folder", "/repo", "/stop-repo", "/settings-form", "/settings", "/merge", "/reviewers", "/invite", "/uninvite", "/keep-lesson", "/dismiss-lesson"}; !slices.Equal(only, want) {
 		t.Errorf("only he can %q, and not %q", only, want)
 	}

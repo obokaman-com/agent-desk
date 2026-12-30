@@ -23,7 +23,7 @@ Several people can each have an engine on the same repository: **who is assigned
 | Only other people | Not of the owner, also if the owner opened it. If it was, its session is stopped as when its labels are taken off, and its folder stays. Its pull request, if there is one, is still of who opened it |
 | The owner and others | Of the owner if it has a worktree here. If not, it does not start, and shows in `Your turn` with `It is assigned to more than one person.`, with nothing on GitHub |
 
-The engine never takes the owner off an issue. One person with two computers is still one owner: an engine that finds `agent:implementing` on an issue of its owner with no worktree here takes it for an attempt of its own that was cut, and starts it again. So their two engines cannot follow the same repository.
+The engine never takes the owner off an issue. One person with two computers is still one owner: a reservation on GitHub says which of the two has each issue, and the other one leaves it alone (see [two-computers.md](two-computers.md)). An engine that finds `agent:implementing` on an issue that no other computer has, with no worktree here, takes it for an attempt of its own that was cut, and starts it again.
 
 An attempt starts if the issue is of the owner and:
 
@@ -40,6 +40,8 @@ For an issue with no criteria, the owner writes them on the board, one per line,
 - A slot stays with whoever has it (a live session or `agent:implementing`). The others get in in this order: first those without a question to the owner half written; during a pause, the one that has gone longest without ending empty; then the oldest issue and the lowest number.
 
 ## An attempt
+
+Before the first step it reserves the issue for this computer; if another one of the owner has it, nothing of this is done.
 
 1. It prepares the worktree in `~/.agent-desk/workspaces/<repo>/<n>`, with the branch `agent/<n>-<title>` (at most 50 characters) from the base branch (`base`, or `main`). Later attempts reuse the worktree and bring in what the branch has on GitHub if nothing is lost. The previous result is deleted.
 2. If the pull request conflicts with the base and the owner has asked for something (`/agent`, or `Solve the conflicts`), it brings in the base in a merge commit that does not go out, and the brief says which files have the two versions. It brings in nothing if there is unpublished work. If both sides change a protected file, the owner solves it on GitHub.
@@ -125,3 +127,4 @@ When the limit cannot be read, it is assumed: if two different tasks end without
 - Pull request merged and the issue not in `agent:implementing`: it deletes the worktree, the local branch, the sessions, the temporary folder and the settings, removes the `agent:*` labels and records `merged`. If unpublished work is left, it deletes nothing.
 - Pull request closed without merging with the issue in `agent:implemented`: `needs-you` with `The PR was closed without merging…`.
 - Issue with no `agent:*` labels, or closed: the engine stops its session.
+- When it is merged or closed, the reservation is deleted.

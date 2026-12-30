@@ -14,7 +14,10 @@ func (x *Review) due() []Action {
 	if x.Inside || x.Missing {
 		return nil
 	}
-	s := x.rule()
+	var s step // of one that another computer has: its reviewer here is stopped
+	if !x.open || !x.Claim.Elsewhere {
+		s = x.rule()
+	}
 	var out []Action
 	if !s.goesOn && x.Session != nil && x.Session.Live() {
 		out = append(out, Action{Do: DoStop, Session: x.Session.ID})

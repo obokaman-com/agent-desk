@@ -14,9 +14,10 @@ import (
 
 // Snapshot is what there is in a repo.
 type Snapshot struct {
-	Issues []Issue
-	Open   []OpenIssue
-	Pulls  []Pull // the open ones and the latest, but those from a fork
+	Issues   []Issue
+	Open     []OpenIssue
+	Pulls    []Pull            // the open ones and the latest, but those from a fork
+	Reserved map[string]string // what the computers of the owner have, `issue-7` or `pull-9`, with the commit of the one that has it
 }
 
 // Issue is one that has a label of the engine, whoever wrote it.
@@ -55,10 +56,11 @@ const (
 	commentCut      = 100 // `gh issue list` cuts the comments of each issue here; `gh issue view` gives all of them
 )
 
-// Snapshot reads the open issues, the open pull requests and the latest ones.
+// Snapshot reads the open issues, the open pull requests and the latest ones, and what is reserved.
 func (c *Client) Snapshot(repo string) (Snapshot, error) {
-	issues, open, recent := c.reader("issue list"), c.reader("pr list"), c.reader("pr list")
+	issues, open, recent, reserved := c.reader("issue list"), c.reader("pr list"), c.reader("pr list"), c.reader("api")
 	var issueList, openList, recentList any
+	var s Snapshot
 	var all sync.WaitGroup
 	all.Go(func() {
 		issueList = issues.ask("issue", "list", "-R", repo, "--state", "open", "--limit", strconv.Itoa(openLimit), "--json", "number,title,body,url,author,createdAt,labels,assignees,comments")
@@ -69,18 +71,18 @@ func (c *Client) Snapshot(repo string) (Snapshot, error) {
 	all.Go(func() {
 		recentList = recent.ask("pr", "list", "-R", repo, "--state", "all", "--limit", strconv.Itoa(recentPullLimit), "--json", pullFields)
 	})
+	all.Go(func() { s.Reserved = reserved.reservations(repo) })
 	all.Wait()
 	if issues.err != nil && strings.Contains(issues.err.Error(), "the '"+repo+"' repository has disabled issues") { // in the words of gh
 		issueList, issues.err = []any{}, nil
 	}
-	if err := cmp.Or(issues.err, open.err, recent.err); err != nil {
+	if err := cmp.Or(issues.err, open.err, recent.err, reserved.err); err != nil {
 		return Snapshot{}, err
 	}
 
 	// The open ones must be all there. The recent ones (merged, closed) may be cut: a repo has more than 100 sooner or later, and that must not
 	// stop the engine.
 	open.whole("pr list", len(open.list(openList, "the output")), openLimit, "open pull requests")
-	var s Snapshot
 	seen := map[int]bool{}
 	for _, list := range []any{openList, recentList} {
 		for _, v := range open.list(list, "the output") {

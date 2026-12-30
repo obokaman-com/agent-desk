@@ -83,6 +83,9 @@ type office struct {
 
 	reviewed bool // the pull requests of the repo have a reviewer by themselves
 
+	did []string // what this computer has asked git, gh and claude, with what goes in
+	hub *office  // the GitHub of this one is that of another computer
+
 	also func(line string) (out string, known bool) // what else gh and git answer
 
 	clone   func(to string) // makes one, for gh
@@ -174,6 +177,12 @@ func (o *office) engine() {
 }
 
 func (o *office) run(x host.Command) (r host.Result, err error) {
+	o.mu.Lock() // the lists are read at once
+	o.did = append(o.did, filepath.Base(x.Name)+" "+strings.Join(x.Args, " ")+inputOf(x))
+	o.mu.Unlock()
+	if o.hub != nil && x.Name == "gh" {
+		return o.hub.run(x)
+	}
 	line := filepath.Base(x.Name) + " " + strings.Join(x.Args, " ")
 	if o.around == nil {
 		return o.answer(line, x)
@@ -236,10 +245,15 @@ func (o *office) answer(line string, x host.Command) (host.Result, error) {
 		if o.breaks != nil {
 			if breaks, done := o.breaks(line + inputOf(x)); breaks {
 				if done {
-					o.reviewing(line, x)
+					if _, known := o.reserving(line, inputOf(x)); !known {
+						o.reviewing(line, x)
+					}
 				}
 				return host.Result{}, host.Unfinished{Why: "gh: killed"}
 			}
+		}
+		if out, known := o.reserving(line, inputOf(x)); known {
+			return out, nil
 		}
 		if out, known := o.reviewing(line, x); known {
 			return out, nil
@@ -390,12 +404,12 @@ func (o *office) journal() []journal.Event {
 	return all
 }
 
-// wrote says what the journal has of an issue: the kinds.
+// wrote says what the journal has of an issue: the kinds, but for its reservation, which has tests of its own.
 func (o *office) wrote(key, want string) {
 	o.Helper()
 	var all []string
 	for _, x := range o.journal() {
-		if x.Key == key {
+		if x.Key == key && x.What != journal.Reserved {
 			all = append(all, string(x.What))
 		}
 	}

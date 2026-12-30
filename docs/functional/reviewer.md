@@ -19,6 +19,8 @@ Or, without a label, if the owner asked for it from the board and has not taken 
 
 The oldest pull request goes first, then the one with the lowest number. Each review takes up one of the slots shared with the issues (`sessions`, see [configuration.md](configuration.md)) and goes before new issues; there can be several at once, also of the same repository. It is not started while the implementer of its issue is working, or during a pause.
 
+One of the owner's is reserved for this computer before its first review, and is not reviewed if another computer of theirs has it (see [two-computers.md](two-computers.md)).
+
 ## A pull request of agent-desk with red CI
 
 Before the last round it is not reviewed: it goes back to the implementer (`review-back` with `why: ci`) with the failing checks in the brief, as soon as its issue is in `agent:implemented`. In the last round a verdict is given without reviewing. On other pull requests a red CI does not prevent the review.

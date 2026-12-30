@@ -528,6 +528,26 @@ func TestDeletedByHand(t *testing.T) {
 	}.play(t)
 }
 
+// Another computer published the branch: the next attempt here goes on from it, on the same branch.
+func TestAdopt(t *testing.T) {
+	e := setup(t)
+	e.sh(`advance agent/7-theirs main theirs.txt 't\n'`)
+	tip := e.sh("git -C remote.git rev-parse agent/7-theirs")
+	check(t, e.ws.Adopt(e.repo, 7, "agent/7-theirs", "2026-12-20T10:00:00Z"))
+	all, err := e.ws.List(e.repo)
+	check(t, err)
+	if len(all) != 1 || !all[0].Gone || all[0].Branch != "agent/7-theirs" {
+		t.Fatalf("got %+v", all)
+	}
+	left, err := e.ws.HasUnpublished(e.repo, all[0])
+	check(t, err)
+	equal(t, "unpublished", left, false)
+	next := e.prepare(7, "x", 2)
+	equal(t, "the next one", []any{next.Branch, next.StartSHA, *next.Published, next.CreatedAt}, []any{"agent/7-theirs", tip, Published{tip, 1}, "2026-12-20T10:00:00.000Z"})
+	check(t, e.ws.Adopt(e.repo, 7, "agent/7-another", "2026-12-20T10:00:00Z"))
+	equal(t, "one that has a folder", e.prepare(7, "x", 3).Branch, "agent/7-theirs")
+}
+
 func TestLeftOut(t *testing.T) {
 	t.Parallel()
 	old := &Workspace{Branch: "agent/7-b"}

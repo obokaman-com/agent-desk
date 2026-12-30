@@ -53,6 +53,9 @@ func (f *fake) run(c host.Command) (host.Result, error) {
 			return host.Result{Stdout: js(out)}, nil
 		}
 	}
+	if strings.Contains(line, "matching-refs") { // nothing is reserved, but where it is said
+		return host.Result{Stdout: "[[]]"}, nil
+	}
 	return host.Result{}, host.Unfinished{Why: "nobody said what this answers: gh " + line}
 }
 

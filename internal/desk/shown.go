@@ -38,7 +38,7 @@ func (v View) shown(x *Issue, inside *Issue) ShownIssue {
 	t := ShownIssue{
 		Key: x.Key, Label: x.Stage, Title: x.Key, URL: issueURL(x.Repo, x.Number), Attempt: journal.LastOf(x.Log.Events).Attempt, Ran: x.Ran.Milliseconds(),
 		Note: v.note(x, inside), Pull: shownPull(x.Pull), Events: eventsShown(x.Log.Events), Pictures: v.reads.Issues[x.Key].Pictures, AskedIn: "issue",
-		Inside: x.visit(), Approval: x.Approval(), Chat: x.chat(),
+		Inside: x.visit(), Approval: x.Approval(), Chat: x.chat(), Elsewhere: x.Claim.Elsewhere,
 	}
 	if x.Worktree != nil {
 		t.Title, t.Attempt, t.Folder = x.Worktree.Branch, x.Worktree.Attempt, !x.Worktree.Gone
@@ -47,7 +47,7 @@ func (v View) shown(x *Issue, inside *Issue) ShownIssue {
 	if x.On != nil {
 		t.Title, t.URL = x.On.Title, x.On.URL
 	}
-	if x.Shared {
+	if x.Shared && !x.Claim.Elsewhere {
 		t.Question = new("It is assigned to more than one person.\n\nOnly one Agent Desk can work on it. Leave only yourself assigned on GitHub, and it starts.")
 	}
 	live := x.Session != nil && x.Session.Live()
@@ -143,6 +143,9 @@ func (v View) note(x *Issue, inside *Issue) OrNull {
 	if x.Inside {
 		host = x
 	}
+	if x.Claim.Elsewhere && !x.Inside {
+		return ""
+	}
 	waits := x.has(github.LabelReady) || x.has(github.LabelWorking) && !(x.Session != nil && x.Session.Live())
 	switch {
 	case x.visited() && x.NewResult && !x.busy():
@@ -184,6 +187,9 @@ func (x *Issue) Approval() Approval {
 // Talks says whether the owner can write to its session: to the one at work, or that has just ended and what it left is still here; and to the one that
 // asked. With its pull request out and nobody at work on it, what he writes begins another attempt, as an /agent does.
 func (x *Issue) Talks() Box {
+	if x.Claim.Elsewhere {
+		return BoxClosed
+	}
 	atReview := x.review != nil && slices.Contains([]ReviewStage{ReviewQueued, ReviewWaitsCI, ReviewReviewing, ReviewBack, ReviewBackWaits}, x.review.Stage)
 	switch {
 	case x.Stage == StageReview && x.On != nil && x.Pull != nil && x.Pull.State == github.StateOpen && x.whole() && !atReview:
