@@ -6,7 +6,7 @@ What is missing, what is still to be decided and the known minor bugs. It change
 
 - Build the releases on GitHub again. It is paused since 2026-12-30, when its Macs took more than 15 minutes to be free and the run was cancelled. Meanwhile, `scripts/release.sh`.
 - Use the app from scratch on another Mac. The published release has been installed with `curl` on one that never had it, and it opened with its board, but no issue has gone through it.
-- Try two real engines of the same person on the same repository, with a real GitHub: who has each thing, and `Take it here`, have only been tried with tests against an invented one.
+- Try `Take it here` again with two real engines, on an issue that already has a pull request: that its reviewer can run commands there, in a copy of the commit, has only been tried with tests.
 - Have two people with an engine each on the same repository. Whose each issue is has only been tried with tests: there was no second GitHub account.
 - Use it on a computer with Linux, with real `claude` and `gh` and a desktop: what has been tried is a Debian 13 container (arm64), with the limits in Claude Code sessions whose API was a stand-in. On x86-64 only the tests have run, on the Ubuntu of GitHub.
 - Use for real what has only been tried with tests or in a test repo:

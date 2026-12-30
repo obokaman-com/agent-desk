@@ -1099,6 +1099,7 @@ function settleActs() {
   for (const [k, v] of cancelling) if (v === 'sent' && !underWay(k)) cancelling.delete(k)
   for (const [k, v] of snoozing) if (v === 'sent' && (!row(k) || row(k).waits === 'snooze')) snoozing.delete(k)
   for (const [k, v] of waking) if (v === 'sent' && !(row(k) || {}).waits) waking.delete(k)
+  for (const [k, v] of takingHere) if (v === 'sent' && !state.rows.some((j) => j.elsewhere === k)) takingHere.delete(k)
   for (const k of taking.keys()) if (!state.open.some((i) => i.key === k)) taking.delete(k)
 }
 
@@ -2085,7 +2086,7 @@ function roundBox(j, some, n, live, list, was) {
 const still = (x) => x && { ...x, runningMs: 0, activity: null, events: null, diffRead: x.diffRead && x.diffRead.read }
 const refLinks = (j) => { const parts = [j.repo, j.issue !== null && (link(issueUrlOf(j), `Issue #${j.issue}`) || `Issue #${j.issue}`), j.pull !== null && (link(pullUrlOf(j), `PR #${j.pull}`) || `PR #${j.pull}`), j.author && `@${j.author}`].filter(Boolean); const last = parts.findLast((p) => p.href); if (last) { last.className = 'gh'; keyed(last, 'g'); last.title = 'Open on GitHub (G)' } return parts.flatMap((p, i) => (i ? [' · ', p] : [p])) }
 const nowSig = (j) => [j, many(), still(taskOf(j)), still(reviewOf(j)), reviewOf(j) && verdictOf(reviewOf(j)), requestOf(j), endOf(j), closedOf(j), (issueOf(j) || taskOf(j) || {}).offer, (offers.get(j.id) || {}).seq, posts.get(j.id), look.key === j.id && look.seq, justNow.has(j.id),
-  ...[asking, removing, hiding, marking, cancelling, taking, waking].map((m) => m.get(j.id)), requestOf(j) && entering.get(cloneId(requestOf(j))), cardOn(j) && [onItsWay(cardOn(j)), older.has(cardOn(j).key)]]
+  ...[asking, removing, hiding, marking, cancelling, taking, waking].map((m) => m.get(j.id)), takingHere.get(j.elsewhere), requestOf(j) && entering.get(cloneId(requestOf(j))), cardOn(j) && [onItsWay(cardOn(j)), older.has(cardOn(j).key)]]
 let footActs = []
 // The first is not in the pane but over it, still: what is open and what puts it away. Its name shows once the title has gone up.
 const PANE = [

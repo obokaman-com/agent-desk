@@ -341,6 +341,35 @@ func TestTakesOneThatIsPublished(t *testing.T) {
 	}
 }
 
+// The folder of the issue is written down and does not exist until the next attempt: its reviewer has what it asks for run in a copy of the commit.
+func TestTheReviewerOfOneTakenHereCanRunThings(t *testing.T) {
+	a := newOffice(t)
+	a.reviewed = true
+	a.config = strings.Replace(a.config, `"protected":`, `"app":{"start":"serve","env":{},"images":[]},"protected":`, 1)
+	a.engine()
+	a.e.pictures = &album{}
+	b := a.another(t)
+	shown := &album{}
+	b.e.pictures = shown
+	a.pass(0, true)
+	a.done(doneText)
+	a.goOn(time.Minute)
+	b.now = a.now
+	b.pass(0, true)
+	if answer, err := b.e.takeHere(key); answer != TakenHere || err != nil {
+		t.Fatalf("got %s, %v", answer, err)
+	}
+	b.goOn(time.Minute)
+	b.launched("desk-review widgets#100 r1")
+	x := b.e.review("widgets!100")
+	if w := shown.asker; !w.Fresh || w.Commit != x.Pull.SHA || w.At.Dir != "" || w.Not != "" {
+		t.Errorf("it asks as %+v", w)
+	}
+	if told := b.launches[0].brief; !strings.Contains(told, "installs what the app needs") || strings.Contains(told, "`notInThePull`") {
+		t.Errorf("it was told %q", told)
+	}
+}
+
 // The first one left files that were not published, and the other one published since: it begins from what is on GitHub, and what it had is kept apart.
 func TestTakesBackOneThatIsPublished(t *testing.T) {
 	a := newOffice(t)

@@ -29,6 +29,7 @@ type ReviewerBrief struct {
 	Skills           []Skill
 	Shots            string // the folder of the answers to what it asks to be run, and to its requests of pictures. "": it cannot ask for anything
 	Sees             bool   // it can ask for pictures too
+	Fresh            bool   // what it asks for runs in a copy that the engine prepares: there is no worktree of the implementer here
 	ResultPath       string
 }
 
@@ -87,14 +88,14 @@ func Reviewer(a ReviewerBrief) string {
 	return write("reviewer.md", struct {
 		ReviewerBrief
 		Mode, Commit, Since, Author, Open, Decisions, Chosen, NotItsText, Messages, Decided, Learning string
-		Still, Explained, Reviews, Fresh                                                              bool
+		Still, Explained, Reviews                                                                     bool
 		MaxShots, MaxRequests                                                                         int
 		ShotMinutes, RunMinutes                                                                       float64
 	}{
 		ReviewerBrief: a, Mode: mode, Commit: text.Cut(a.Space.SHA, 12), Since: text.Cut(since, 12), Author: unquotable.ReplaceAllString(a.Pull.Author, ""),
 		Open: listed(open), Decisions: decisions, Still: still && a.Space.Incremental, Explained: len(open) > 0 && a.Pull.AgentDesk,
 		Chosen: chosenSkills(a.Skills), NotItsText: notItsText, Messages: messages(a.Told), Decided: saidBefore(withComments(a.Talk, a.Comments)), Learning: learning,
-		Reviews: true, Fresh: !a.Pull.AgentDesk, MaxShots: maxShots, MaxRequests: maxRequests, ShotMinutes: shotsTime.Minutes(), RunMinutes: runTime.Minutes(),
+		Reviews: true, MaxShots: maxShots, MaxRequests: maxRequests, ShotMinutes: shotsTime.Minutes(), RunMinutes: runTime.Minutes(),
 	})
 }
 

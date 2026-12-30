@@ -144,7 +144,7 @@ func (e *Engine) launchReviewer(x *desk.Review) error {
 	}
 	b := brief.ReviewerBrief{
 		Repo: x.Repo, Pull: *x.Pull, Space: *space, Round: x.Round, MaxRounds: x.Repo.MaxRounds, Previous: previous, Own: x.Own,
-		Rejected: rejected(x), Told: x.Log.Talk.Told, Skills: e.skills(x.Repo.Name), Shots: e.shotsOfReview(x), Sees: e.shotsOfReview(x) != "" && e.pictures.Ready(x.Repo), ResultPath: filepath.Join(temp, config.ReviewFile),
+		Rejected: rejected(x), Told: x.Log.Talk.Told, Skills: e.skills(x.Repo.Name), Shots: e.shotsOfReview(x), Sees: e.shotsOfReview(x) != "" && e.pictures.Ready(x.Repo), Fresh: e.fresh(x), ResultPath: filepath.Join(temp, config.ReviewFile),
 	}
 	if x.Pull.AgentDesk {
 		if issue := e.issue(x.Issue); issue == nil {
@@ -314,7 +314,7 @@ func (e *Engine) tellReviewer(x *desk.Review) error {
 		}
 		says := brief.ToldReviewer(x.Said.Texts, filepath.Join(temp, config.ReviewFile), x.Own)
 		if folder := e.shotsOfReview(x); folder != "" {
-			sees, fresh := e.pictures.Ready(x.Repo), !x.Pull.AgentDesk
+			sees, fresh := e.pictures.Ready(x.Repo), e.fresh(x)
 			can := []string{brief.Runs(x.Repo, folder, sees, fresh)}
 			if sees {
 				can = append(can, brief.Pictures(folder, true, fresh))

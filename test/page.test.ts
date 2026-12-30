@@ -2309,6 +2309,26 @@ test('one that another computer has says so, and can be taken here', async () =>
   assert.deepEqual(last(p), ['/take-here', { key: 'widgets!9' }], 'what is held, which may be only the pull request')
 })
 
+test('“Take it here” says that it is on its way, and can be pressed again if the other computer takes it back', async () => {
+  const p = page({ net: answers(200) })
+  const s = desk(task({ label: 'needs-you', question: 'Which one?', sessionId: null }))
+  const send = (o: object) => p.source.onmessage!({ data: JSON.stringify({ ...s, rows: journeysOf(s, NOW, new Map(), new Map()).map((j) => ({ ...j, ...o })) }), lastEventId: 'r1' })
+  const there = { turn: 'waiting', need: null, elsewhere: 'widgets!9', what: 'Your other computer has it' }
+  const b = () => p.now().querySelector('.acts')!.children[0], said = () => [b().querySelector('.lb')!.textContent, b().disabled]
+  send(there)
+  p.open('widgets#7')
+  assert.deepEqual(said(), ['Take it here', false])
+  b().click()
+  assert.deepEqual([...said(), b().attrs['aria-busy']], ['Taking it…', true, 'true'])
+  await p.settle()
+  send(there)
+  assert.deepEqual(said(), ['Taking it…', true], 'the state has not shown it yet')
+  send({})
+  assert.notEqual(said()[0], 'Taking it…')
+  send(there)
+  assert.deepEqual(said(), ['Take it here', false])
+})
+
 test('Snooze on an issue nobody has started: only times, and it says that it goes back to You can start', () => {
   const p = page()
   p.send({ ...desk(), open: [issue(4)] })

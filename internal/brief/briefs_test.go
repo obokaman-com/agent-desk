@@ -100,7 +100,9 @@ func review(change func(*ReviewerBrief)) asked {
 }
 
 // It is of eve.
-func ofEve(a *ReviewerBrief) { a.Own, a.Pull.AgentDesk, a.Pull.Author = false, false, "eve" }
+func ofEve(a *ReviewerBrief) {
+	a.Own, a.Pull.AgentDesk, a.Fresh, a.Pull.Author = false, false, true, "eve"
+}
 
 func before() *work.Before {
 	said := func(author, body, at string) github.Message {
@@ -173,13 +175,13 @@ func kept() map[string]asked {
 		}),
 		"reviewer-again-clean": review(func(a *ReviewerBrief) {
 			a.Shots = "/tmp/review-widgets-9/shots"
-			a.Pull.AgentDesk, a.Round, a.Space.Incremental, a.Space.Lines = false, 2, true, nil
+			a.Pull.AgentDesk, a.Fresh, a.Round, a.Space.Incremental, a.Space.Lines = false, true, 2, true, nil
 		}),
 		"reviewer-rebased": review(func(a *ReviewerBrief) {
 			a.Round, a.Previous = 2, &journal.Record{SHA: oldSHA, Open: []journal.Finding{problem(nil)}}
 		}),
 		"reviewer-known": review(func(a *ReviewerBrief) {
-			a.Pull.AgentDesk, a.Round, a.Space.Incremental, a.Previous = false, 2, true, &journal.Record{SHA: oldSHA}
+			a.Pull.AgentDesk, a.Fresh, a.Round, a.Space.Incremental, a.Previous = false, true, 2, true, &journal.Record{SHA: oldSHA}
 		}),
 		"reviewer-other": review(func(a *ReviewerBrief) {
 			ofEve(a)
