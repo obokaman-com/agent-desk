@@ -60,4 +60,6 @@ jobs:
           bad="$(gofmt -l .)"
           if [ -n "$bad" ]; then echo "::error::run gofmt -w on: $bad"; exit 1; fi
       - run: go vet ./...
-      - run: go test ./...
+      # Those of the browser have limits of time, and the Macs of GitHub are slow: they run on their own.
+      - run: go test $(go list ./... | grep -v /internal/shots$)
+      - run: go test ./internal/shots
