@@ -8,7 +8,7 @@ import type { DeskState, Finding, Rest, Signal, Talk } from './state.ts'
 // The script of the page running on a page of its own, with just enough of a browser for what it uses.
 // The engine puts it together the same way (internal/board).
 const part = (name: string) => readFileSync(new URL(`../web/${name}`, import.meta.url), 'utf8')
-const HTML = part('board.html').replace('__STYLE__', () => part('board.css')).replace('__SCRIPT__', () => part('board.js') + part('board-repos.js') + part('board-design.js'))
+const HTML = part('board.html').replace('__VERSION__', 'v0.1.23456789').replace('__STYLE__', () => part('board.css')).replace('__SCRIPT__', () => part('board.js') + part('board-repos.js') + part('board-design.js'))
 const SCRIPT = /<script[^>]*>([\s\S]*)<\/script>/.exec(HTML)![1]
 const EVIL = '<img src=x onerror=alert(1)>'
 const NOW = Date.parse('2026-12-19T10:00:00.000Z')
@@ -1286,6 +1286,14 @@ test('without a repo, what there is to do is to add the first one', () => {
   assert.deepEqual([p.$('repos-pop').hidden, p.focused === p.$('repos-find')], [false, true])
   p.send(desk())
   assert.deepEqual([p.$('calm-first').hidden, p.$('calm-text').hidden], [true, false])
+})
+
+test('the version is drawn in pixels, each number with its own shape, and it can be read out', () => {
+  const version = page().$('version'), drawn = version.querySelector('svg')!
+  assert.deepEqual([version.attrs.role, version.attrs['aria-label'], version.textContent, drawn.attrs['aria-hidden']], ['img', 'v0.1.23456789', '', 'true'])
+  const shapes = drawn.querySelectorAll('path').map((x) => x.attrs.d)
+  assert.equal(shapes.length, 13, 'one for each character')
+  assert.equal(new Set([...'0123456789'].map((n) => shapes['v0.1.23456789'.indexOf(n)])).size, 10)
 })
 
 test('with nothing for you it says so, with what runs and what can start, and no mascot can be read out', () => {

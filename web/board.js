@@ -121,6 +121,29 @@ function icon(name, cls = '') {
   for (const [tag, props] of shapes) { const s = document.createElementNS(SVG, tag); for (const [k, v] of Object.entries(props)) s.setAttribute(k, v); n.append(s) }
   return n
 }
+// The version, made of pixels like the mascot: seven rows for each character, one CSS pixel for each cross.
+const PIXELS = {
+  0: '.xxx. x...x x...x x...x x...x x...x .xxx.', 1: '..x.. .xx.. ..x.. ..x.. ..x.. ..x.. .xxx.', 2: '.xxx. x...x ....x ..xx. .x... x.... xxxxx',
+  3: '.xxx. x...x ....x ..xx. ....x x...x .xxx.', 4: '...x. ..xx. .x.x. x..x. xxxxx ...x. ...x.', 5: 'xxxxx x.... xxxx. ....x ....x x...x .xxx.',
+  6: '..xx. .x... x.... xxxx. x...x x...x .xxx.', 7: 'xxxxx ....x ...x. ...x. ..x.. ..x.. ..x..', 8: '.xxx. x...x x...x .xxx. x...x x...x .xxx.',
+  9: '.xxx. x...x x...x .xxxx ....x ...x. .xx..', v: '..... ..... x...x x...x x...x .x.x. ..x..', '.': '. . . . . . x',
+}
+function inPixels(host) {
+  const text = host.textContent, drawing = document.createElementNS(SVG, 'svg')
+  if (!text || [...text].some((c) => !PIXELS[c])) return // it stays as it is written
+  let x = 0
+  for (const c of text) {
+    const rows = PIXELS[c].split(' '), shape = document.createElementNS(SVG, 'path')
+    shape.setAttribute('transform', `translate(${x} 0)`)
+    shape.setAttribute('d', rows.flatMap((row, y) => [...row].map((dot, i) => (dot === 'x' ? `M${i} ${y}h1v1h-1z` : ''))).join(''))
+    drawing.append(shape)
+    x += rows[0].length + 1
+  }
+  for (const [k, v] of Object.entries({ width: x - 1, height: 7, viewBox: `0 0 ${x - 1} 7`, fill: 'currentColor', 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' })) drawing.setAttribute(k, v)
+  host.setAttribute('role', 'img')
+  host.setAttribute('aria-label', text)
+  host.replaceChildren(drawing)
+}
 // Clawd, the mascot of Claude Code: only on what opens a session of Claude Code.
 const claudeMark = () => el('i', { class: 'i-clawd', 'aria-hidden': 'true' })
 // A button of the detail: its words, and the letter that presses it.
@@ -2575,6 +2598,7 @@ if (typeof navigator !== 'undefined' && navigator.serviceWorker) {
   if (navigator.permissions) navigator.permissions.query({ name: 'notifications' }).then((s) => { s.onchange = appSync }).catch(() => {})
 }
 appPaint()
+inPixels($('version'))
 // Back on the board, from GitHub or another app, or a click on the time of GitHub: the engine reads GitHub now. It says no when it just did.
 async function refresh(byHand = false) {
   if (!state || !online) return

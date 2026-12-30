@@ -83,8 +83,8 @@ header { display: flex; align-items: center; gap: 16px; height: 68px; }
 .brand { display: flex; align-items: center; gap: 8px; }
 .brand .mascot { width: 48px; height: 36px; translate: 0 -6px; } /* its body, in the middle */
 h1 { font-size: var(--text-head); font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
-.name { display: grid; line-height: 1.2; }
-#version { color: var(--muted); font-size: var(--text-key); font-variant-numeric: tabular-nums; }
+.name { position: relative; }
+#version { position: absolute; top: 100%; right: 0; margin-top: 2px; color: var(--soft); font-size: var(--text-key); line-height: 1; } #version svg { display: block; }
 #counts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--text-ui); transition: opacity .15s; }
 #counts a { display: inline-flex; align-items: center; gap: 6px; color: var(--soft); text-decoration: none; white-space: nowrap; }
 #counts a:hover { color: var(--ink); }
