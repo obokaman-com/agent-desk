@@ -130,7 +130,7 @@ func TestUntouched(t *testing.T) {
 				"HasUnpublished": {e.repo, m}, "Join": {e.repo, m, true}, "Publish": {e.repo, m, "feat: b", ""}, "Remove": {e.repo, m},
 			}
 			for method := range ws.Type().Methods() {
-				if slices.Contains([]string{"List", "Outcome", "KeptFrom", "Untouched"}, method.Name) {
+				if slices.Contains([]string{"List", "Head", "Outcome", "KeptFrom", "Untouched"}, method.Name) {
 					continue
 				}
 				if args[method.Name] == nil {

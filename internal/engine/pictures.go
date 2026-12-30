@@ -40,17 +40,24 @@ func (e *Engine) shotsOf(x *desk.Issue) (out string) {
 	return out
 }
 
-// fresh says whether nobody has prepared here what is reviewed: it is not of an agent, or the folder of its issue is not on this computer, as when the
-// other one of the owner did it.
+// fresh says whether nobody has prepared here what is reviewed: it is not of an agent, or the folder of its issue is not on this computer or is at
+// another commit, as when the other one of the owner did it. With the implementer at work the folder counts, wherever it is by now.
 func (e *Engine) fresh(x *desk.Review) bool {
 	issue := e.issue(x.Issue)
-	return !x.Pull.AgentDesk || issue == nil || issue.Worktree == nil || issue.Worktree.Gone
+	if !x.Pull.AgentDesk || issue == nil || issue.Worktree == nil || issue.Worktree.Gone {
+		return true
+	} else if issue.Session != nil && e.sessions.alive(*issue.Session) {
+		return false
+	}
+	_, sha := tried(x)
+	head, err := e.work.Head(*issue.Worktree)
+	return err == nil && head != sha // if it cannot be told, who asks is told why
 }
 
 // shotsOfReview is where a reviewer has the answers to what it asks to be run, and to its requests of pictures. What an agent did has what it needs in
 // its worktree. The rest is copied here, and never that of a fork.
 func (e *Engine) shotsOfReview(x *desk.Review) (out string) {
-	if !e.fresh(x) || !x.Pull.Fork && !x.Repo.Clone {
+	if !x.Pull.Fork && !x.Repo.Clone || !e.fresh(x) {
 		_, out, _ = claude.Shots(e.Temp, x.Repo.Name, x.Pull.Number, true)
 	}
 	return out

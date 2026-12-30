@@ -29,7 +29,7 @@ type ReviewerBrief struct {
 	Skills           []Skill
 	Shots            string // the folder of the answers to what it asks to be run, and to its requests of pictures. "": it cannot ask for anything
 	Sees             bool   // it can ask for pictures too
-	Fresh            bool   // what it asks for runs in a copy that the engine prepares: there is no worktree of the implementer here
+	Fresh            bool   // what it asks for runs in a copy that the engine prepares: there is no worktree of the implementer here with that commit
 	ResultPath       string
 }
 

@@ -584,6 +584,9 @@ func TestHolds(t *testing.T) {
 			check(t, err)
 			equal(t, "unseen", unseen, []string{".env.local", "node_modules/"})
 			const not = "is not the commit of the pull request"
+			head, err := e.ws.Head(m)
+			check(t, err)
+			equal(t, "head", head, sha)
 			_, err = e.ws.Holds(e.repo, m, m.StartSHA)
 			says(t, "another commit", err, not)
 			for change, back := range map[string]string{

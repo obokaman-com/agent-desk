@@ -370,6 +370,58 @@ func TestTheReviewerOfOneTakenHereCanRunThings(t *testing.T) {
 	}
 }
 
+// Its folder stayed at what it published, and the other one published since: that folder is of no use to its reviewer, and a copy of the commit is.
+func TestTheReviewerOfOneTakenBackCanRunThings(t *testing.T) {
+	a := newOffice(t)
+	a.reviewed = true
+	a.config = strings.Replace(a.config, `"protected":`, `"app":{"start":"serve","env":{},"images":[]},"protected":`, 1)
+	a.engine()
+	shown := &album{}
+	a.e.pictures = shown
+	b := a.another(t)
+	b.reviewed = false // it only implements
+	b.engine()
+	b.e.pictures = &album{}
+	a.pass(0, true)
+	a.done(doneText)
+	a.goOn(time.Minute)
+	b.now = a.now
+	b.pass(0, true)
+	if answer, err := b.e.takeHere(key); answer != TakenHere || err != nil {
+		t.Fatalf("got %s, %v", answer, err)
+	}
+	b.pass(second, true)
+	a.comments("7", "/agent and the tests")
+	b.goOn(time.Minute)
+	b.launched("widgets#7 i2")
+	with(a.on("7")["comments"].(list)[0].(object), object{"reactionGroups": list{object{"content": "EYES", "users": object{"totalCount": 1}}}})
+	b.write("workspaces/widgets/7/more.go", "package a\n")
+	b.done(doneText)
+	b.goOn(time.Minute)
+	a.must(exec.Command("git", "-C", a.e.config.Repos[0].Path, "fetch", "-q").Run())
+	a.pushed()
+	a.now = b.now
+	a.goOn(time.Minute)
+	if answer, err := a.e.takeHere(key); answer != TakenHere || err != nil {
+		t.Fatalf("got %s, %v", answer, err)
+	}
+	from := len(a.launches)
+	a.goOn(time.Minute)
+	if len(a.launches) != from+1 {
+		t.Fatalf("it launched %d", len(a.launches)-from)
+	}
+	x := a.e.review("widgets!100")
+	if at := a.e.issue(key).Worktree; at == nil || at.Gone || at.Published.SHA == x.Pull.SHA {
+		t.Fatalf("its folder is not behind: %+v", at)
+	}
+	if w := shown.asker; !w.Fresh || w.Commit != x.Pull.SHA || w.At.Dir != "" || w.Not != "" {
+		t.Errorf("it asks as %+v", w)
+	}
+	if told := a.launches[from].brief; !strings.Contains(told, "installs what the app needs") || strings.Contains(told, "`notInThePull`") {
+		t.Errorf("it was told %q", told)
+	}
+}
+
 // The first one left files that were not published, and the other one published since: it begins from what is on GitHub, and what it had is kept apart.
 func TestTakesBackOneThatIsPublished(t *testing.T) {
 	a := newOffice(t)
