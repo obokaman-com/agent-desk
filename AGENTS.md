@@ -27,7 +27,7 @@ What it is for and how to install it is in [README.md](README.md), and every opt
 - `go test ./...`: the tests of the engine. They need no network and no login.
 - `npm test`: the page, the docs and the conventions. `npm run typecheck`: their types.
 - `go run ./cmd/agent-desk --watch`: the board with the real data, only looking, at `127.0.0.1:4748`. Use it to look at a change. `/?design` is the design guide.
-- `go run ./cmd/agent-desk --data <folder> --port <n>`: an engine at work with a folder of its own. **Never two engines of the same person on the same repository**: only the assignee of an issue keeps them apart.
+- `go run ./cmd/agent-desk --data <folder> --port <n>`: an engine at work with a folder of its own. **Never on a repository that another engine of this computer follows**: they share the Claude sessions, and each one stops those of the other. On two computers it is fine ([docs/functional/two-computers.md](docs/functional/two-computers.md)).
 - `go run ./cmd/check-sandbox [implementer|review|app]`: run it after changing what a session may do.
 - `packaging/macos/dmg.sh [folder]`: the app and its DMG, signed if there is a certificate. `packaging/linux/build.sh [folder]`: what installs it on Linux.
 - `node scripts/release.ts [--notes <file>]`: the version that would come out now, and what its release would say.

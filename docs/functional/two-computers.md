@@ -55,6 +55,10 @@ On a reading of GitHub, by the computer that has it, and only if the ref still h
 
 An issue whose `agent:*` labels were taken off keeps its reservation while it is open.
 
+## On the same computer
+
+Two engines on one computer (`--data`) take different issues in the same way, but they see the same Claude sessions. Each one stops those that it does not know, also the ones of the other: they cannot follow the same repository.
+
 ## If something is lost
 
 - With the journal lost and the id kept, or with the whole folder lost, this computer takes its own reservations for those of another one: `Take it here` gets them back.
