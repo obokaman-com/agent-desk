@@ -89,7 +89,7 @@ type Row struct {
 	Since     OrNull   `json:"since"`              // when it got there
 	Waits     OrNull   `json:"waits"`              // why it is not his turn: `answer`, as he spoke last, `approval` of others, or `snooze`
 	Missed    OrNull   `json:"missed"`             // what came while it was put off
-	Elsewhere bool     `json:"elsewhere,omitzero"` // another computer of the owner has it, and he can take it here
+	Elsewhere string   `json:"elsewhere,omitzero"` // the key of what another computer of the owner has, for him to take it here. "": none has it
 	Snooze    OrNull   `json:"snooze"`             // what it can be put off until: `any` of the menu, or only a `time`
 	Act       OrNull   `json:"act"`                // what the news ask of him: to `answer` somebody, to have it read again (`review`), or to `decide` how it goes on
 	Queue     *Queue   `json:"queue"`

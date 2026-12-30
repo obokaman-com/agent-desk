@@ -6,6 +6,7 @@ import (
 
 	"agent-desk/internal/github"
 	"agent-desk/internal/journal"
+	"agent-desk/internal/work"
 )
 
 // held is what there is with that reservation: `here` is the commit of this computer.
@@ -161,11 +162,25 @@ func TestRowOfWhatAnotherComputerHas(t *testing.T) {
 		s.at = nil
 		s.labels(label)
 		rows := Board(s.held("issue-7", "there")).Rows
-		if len(rows) != 1 || !rows[0].Elsewhere || rows[0].Turn != TurnWaiting || rows[0].Need != "" || rows[0].What != "Your other computer has it" || rows[0].Queue != nil {
+		if len(rows) != 1 || rows[0].Elsewhere != "widgets#7" || rows[0].Turn != TurnWaiting || rows[0].Need != "" || rows[0].What != "Your other computer has it" || rows[0].Queue != nil {
 			t.Errorf("with %s: %+v", label, rows)
 		}
-		if rows = Board(s.held("issue-7", "here")).Rows; rows[0].Elsewhere {
+		if rows = Board(s.held("issue-7", "here")).Rows; rows[0].Elsewhere != "" {
 			t.Errorf("with %s, here: %+v", label, rows)
 		}
+	}
+}
+
+// Its issue is closed, and there is an old folder of it here: what is taken is the pull request.
+func TestRowOfAPullThatAnotherComputerHas(t *testing.T) {
+	s := pulledOf(9)
+	r, events := inOne(s)
+	list := r.Lists[aRepo]
+	list.Issues, list.Reserved = nil, map[string]string{"pull-9": "there"}
+	r.Lists[aRepo] = list
+	r.Worktrees = map[string][]work.Workspace{aRepo: {{Issue: 7, Branch: s.Branch, Attempt: 1, CreatedAt: minute(2).Format(inGitHub)}}}
+	rows := Board(Understand(r, journal.Understand(events))).Rows
+	if len(rows) != 1 || rows[0].Task != "widgets#7" || rows[0].Elsewhere != "widgets!9" {
+		t.Errorf("got %+v", rows)
 	}
 }

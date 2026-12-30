@@ -2297,7 +2297,7 @@ test('what is open keeps its name, its pull request and its step in sight once i
 test('one that another computer has says so, and can be taken here', async () => {
   const p = page({ net: answers(200) })
   const s = desk(task({ label: 'needs-you', question: 'Which one?', sessionId: null }))
-  const rows = journeysOf(s, NOW, new Map(), new Map()).map((j) => ({ ...j, turn: 'waiting', need: null, elsewhere: true, what: 'Your other computer has it' }))
+  const rows = journeysOf(s, NOW, new Map(), new Map()).map((j) => ({ ...j, turn: 'waiting', need: null, elsewhere: 'widgets!9', what: 'Your other computer has it' }))
   p.source.onmessage!({ data: JSON.stringify({ ...s, rows }), lastEventId: 'r1' })
   p.open('widgets#7')
   assert.match(p.now().textContent, /^WaitingYour other computer has it/)
@@ -2306,7 +2306,7 @@ test('one that another computer has says so, and can be taken here', async () =>
   assert.match(b.title, /What the other one has not published stays there/)
   b.click()
   await p.settle()
-  assert.deepEqual(last(p), ['/take-here', { key: 'widgets#7' }])
+  assert.deepEqual(last(p), ['/take-here', { key: 'widgets!9' }], 'what is held, which may be only the pull request')
 })
 
 test('Snooze on an issue nobody has started: only times, and it says that it goes back to You can start', () => {

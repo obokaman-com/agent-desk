@@ -47,7 +47,7 @@ if (DESIGN) {
       row({ id: 'widgets!20', kind: 'their-pr', pull: 20, author: 'eve', title: 'Log every payment', turn: 'you', need: 'draft', cur: 2, review: 'widgets!20', request: 'widgets!20', what: 'Post your review', since: at(1) }),
       row({ id: 'widgets#7', issue: 7, title: 'The offer expires after a week', turn: 'agent', task: 'widgets#7', what: 'Implementer working', snooze: null }),
       row({ id: 'widgets!24', kind: 'my-pr', pull: 24, title: 'Remember the last address', turn: 'waiting', waits: 'approval', cur: 3, review: 'widgets!24', what: 'Waiting for @eve, @maria and @tom', since: at(20), snooze: null }),
-      row({ id: 'widgets#9', issue: 9, title: 'Send the invoice by email', turn: 'waiting', elsewhere: true, task: 'widgets#9', what: 'Your other computer has it', since: at(4), snooze: null }),
+      row({ id: 'widgets#9', issue: 9, title: 'Send the invoice by email', turn: 'waiting', elsewhere: 'widgets#9', task: 'widgets#9', what: 'Your other computer has it', since: at(4), snooze: null }),
       row({ id: 'widgets!25', kind: 'their-pr', pull: 25, author: 'maria', title: 'A map with the shops', turn: 'start', cur: 0, request: 'widgets!25', what: 'Asks for your review', since: at(3) }),
       row({ id: 'widgets#12', issue: 12, title: 'Let people choose a dark theme', turn: 'start', cur: 0, open: 'widgets#12', what: 'Your issue', since: at(30) }),
       row({ id: 'widgets#13', issue: 13, author: 'eve', title: 'The total is wrong with two coupons', turn: 'start', cur: 0, open: 'widgets#13', what: 'Assigned to you', since: at(26) }),

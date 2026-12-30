@@ -34,12 +34,14 @@ A ref on GitHub, which makes each one only once, whoever asks at the same time. 
 
 ## `Take it here`
 
-The button of that row (POST `/take-here`, `{"key"}`). Only the owner: a session of Claude gets a 403. It answers 200 `{"taken":true}`, 404 `Your other computer does not have it any more` or 502 `GitHub did not accept the change`.
+The button of that row (POST `/take-here`, `{"key"}`, with the key of what is held: the issue, or its pull request if only that is). Only the owner: a session of Claude gets a 403. It answers 200 `{"taken":true}`, 404 `Your other computer does not have it any more` or 502 `GitHub did not accept the change`.
 
-1. If the issue has an open pull request of an agent and no worktree here, its branch is written down, so that the next attempt goes on from what is published.
+1. What is published of the issue is looked for: the branch of the open pull request of an agent, or else that of the worktree here. With no worktree here, that branch is written down, so that the next attempt goes on from it. A worktree here stays if it has all of it, or if it has nothing of its own and can go forward to it. If not, it is kept apart and the next attempt begins clean (see below).
 2. The ref is moved to the commit of this computer, and `taken` is recorded.
-3. An issue in `agent:implementing` or `agent:needs-you` counts as `agent:implement`: it goes to the line and begins another attempt, whatever was left here from before. With `agent:implemented` there is nothing to begin: its review goes on here.
+3. An issue in `agent:implementing` or `agent:needs-you` counts as `agent:implement`: it goes to the line and begins another attempt, from the worktree that stayed or from what is published. With `agent:implemented` there is nothing to begin: its review goes on here.
 4. A pull request with no review of its last commit goes back to the queue.
+
+A worktree is kept apart whole, with its files and its commits: the folder `<n>` moves to `<n>-kept-1` next to it (`-2` if that is used), on the branch `<branch>-kept-1`. Git still knows it, and the engine never looks at it nor deletes it. One with a session alive, with the owner inside, half done or tampered with is not moved: the next attempt says what is wrong.
 
 The other computer sees it on its next reading of GitHub, in a minute at most, or before, if it was about to publish. What it had not published stays in its folder, and is not brought here.
 

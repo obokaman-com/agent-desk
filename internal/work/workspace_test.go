@@ -860,3 +860,84 @@ func TestRemove(t *testing.T) {
 		},
 	}.play(t)
 }
+
+// Another computer published on the branch of a folder that is here.
+func TestAdoptWithAFolder(t *testing.T) {
+	const at = "2026-12-28T10:00:00Z"
+	theirs := `advance agent/7-x agent/7-x theirs.txt 't\n'`
+	scenes{
+		"with changes here, they are kept apart and it begins from GitHub": func(t *testing.T, e *env) {
+			e.publishedOnce()
+			e.sh(theirs + "; echo c >$at/src/c.ts; g $at add -A; g $at commit -qm c")
+			put(t, e.in("src/a.ts"), "mine\n")
+			put(t, e.in("new.ts"), "mine\n")
+			check(t, e.ws.Adopt(e.repo, 7, "agent/7-x", at))
+			m := e.prepare(7, "x", 2)
+			equal(t, "branch and start", []string{m.Branch, m.StartSHA, m.Kept}, []string{"agent/7-x", e.sh("git -C remote.git rev-parse agent/7-x"), "agent/7-x-kept-1"})
+			equal(t, "theirs", contents(t, e.in("theirs.txt")), "t\n")
+			equal(t, "clean", e.sh("g $at status --porcelain"), "")
+			kept := e.at("ws/widgets/7-kept-1")
+			equal(t, "kept", contents(t, kept+"/src/a.ts")+contents(t, kept+"/new.ts")+contents(t, kept+"/src/c.ts"), "mine\nmine\nc\n")
+			equal(t, "its branch", e.sh("g "+kept+" symbolic-ref --short HEAD"), "agent/7-x-kept-1")
+			check(t, e.ws.Remove(e.repo, m))
+			equal(t, "still kept", contents(t, kept+"/new.ts"), "mine\n")
+			e.quiet()
+		},
+		"nothing begins since, and what is known of it can be removed": func(t *testing.T, e *env) {
+			e.publishedOnce()
+			e.sh(theirs)
+			put(t, e.in("new.ts"), "mine\n")
+			check(t, e.ws.Adopt(e.repo, 7, "agent/7-x", at))
+			m := e.read(7)
+			equal(t, "unpublished", e.unpublished(m), false)
+			check(t, e.ws.Remove(e.repo, m))
+			equal(t, "kept", contents(t, e.at("ws/widgets/7-kept-1/new.ts")), "mine\n")
+		},
+		"twice, each one in a folder": func(t *testing.T, e *env) {
+			e.publishedOnce()
+			for i, name := range []string{"7-kept-1", "7-kept-2"} {
+				e.sh(fmt.Sprintf("advance agent/7-x agent/7-x theirs%d.txt t", i))
+				put(t, e.in("new.ts"), name)
+				check(t, e.ws.Adopt(e.repo, 7, "agent/7-x", at))
+				e.prepare(7, "x", i+2)
+			}
+			equal(t, "kept", contents(t, e.at("ws/widgets/7-kept-1/new.ts"))+contents(t, e.at("ws/widgets/7-kept-2/new.ts")), "7-kept-17-kept-2")
+		},
+		"cut between its branch and its folder, it is finished the next time": func(t *testing.T, e *env) {
+			e.publishedOnce()
+			e.sh(theirs)
+			put(t, e.in("new.ts"), "mine\n")
+			run := e.ws.run
+			e.ws.run = func(c host.Command) (host.Result, error) {
+				if asks(c, "worktree", "move") {
+					return host.Result{}, errors.New("cut")
+				}
+				return run(c)
+			}
+			says(t, "cut", e.ws.Adopt(e.repo, 7, "agent/7-x", at), "cut")
+			e.ws = e.engine()
+			check(t, e.ws.Adopt(e.repo, 7, "agent/7-x", at))
+			equal(t, "kept", contents(t, e.at("ws/widgets/7-kept-1/new.ts")), "mine\n")
+			e.prepare(7, "x", 2)
+		},
+		"one on another branch": func(t *testing.T, e *env) {
+			e.prepare(7, "old title", 1)
+			put(t, e.in("new.ts"), "mine\n")
+			e.sh("git -C remote.git update-ref refs/heads/agent/7-x main")
+			check(t, e.ws.Adopt(e.repo, 7, "agent/7-x", at))
+			equal(t, "branch", e.prepare(7, "x", 2).Branch, "agent/7-x")
+			equal(t, "kept", contents(t, e.at("ws/widgets/7-kept-1/new.ts")), "mine\n")
+		},
+		"one that can go on stays: with nothing of its own, or with nothing new there": func(t *testing.T, e *env) {
+			before := e.publishedOnce()
+			put(t, e.in("new.ts"), "mine\n")
+			check(t, e.ws.Adopt(e.repo, 7, "agent/7-x", at))
+			equal(t, "nothing new there", e.read(7), before)
+			remove(t, e.in("new.ts"))
+			e.sh(theirs)
+			check(t, e.ws.Adopt(e.repo, 7, "", ""))
+			equal(t, "nothing of its own", e.read(7), before)
+			equal(t, "folders", present(e.at("ws/widgets/7-kept-1")), false)
+		},
+	}.play(t)
+}

@@ -4,6 +4,7 @@
 package work
 
 import (
+	"cmp"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
@@ -458,36 +459,59 @@ func (w *Workspaces) prepare(r config.Repo, issue int, title string, attempt int
 	return w.create(r, Workspace{Issue: issue, Dir: dir, Attempt: attempt}, title, old, there)
 }
 
-// Adopt writes down the branch of an issue that another computer of the owner published, for the next attempt here to go on from it as if its folder had
-// been deleted. createdAt: when its pull request was opened.
+// Adopt has the next attempt here go on from what another computer of the owner published on the branch of an issue, as if its folder had been deleted.
+// A folder that is here stays if it can go on from there. If not, it is kept apart, whole. createdAt: when its pull request was opened. No branch: no
+// pull request is known, and it is the one of the folder.
 func (w *Workspaces) Adopt(r config.Repo, issue int, branch, createdAt string) error {
 	if w.untouched {
 		return errUntouched
 	}
 	old, err := w.read(r, issue)
-	if err != nil || old != nil {
+	if err != nil {
 		return err
 	}
 	dir, err := w.dirFor(r, issue)
 	if err != nil {
 		return err
 	}
-	at, err := time.Parse(time.RFC3339, createdAt)
-	if err != nil {
+	m := Workspace{Issue: issue, Dir: dir, Branch: branch, Attempt: 1}
+	if old != nil {
+		if err := w.putBack(dir); err != nil {
+			return err
+		}
+		if there, err := onDisk(dir); err != nil || !there {
+			return err
+		}
+		m.Branch, m.Attempt = cmp.Or(branch, old.Branch), old.Attempt
+	}
+	if createdAt == "" && old != nil {
+		m.CreatedAt = old.CreatedAt
+	} else if at, err := time.Parse(time.RFC3339, createdAt); err != nil {
 		return err
+	} else {
+		m.CreatedAt = at.UTC().Format(isoDay)
 	}
 	if err := w.Fetch(r, issue); err != nil {
 		return err
+	}
+	if m.StartSHA, err = w.sha(r, onGitHub(m.Branch)); err != nil {
+		return err
+	}
+	if old != nil {
+		if apart, err := w.cannotGoOn(r, *old, m); err != nil || !apart {
+			return err
+		}
+		if err := w.keepApart(r, *old); err != nil {
+			return err
+		}
 	}
 	registry, err := w.registry(r)
 	if err != nil {
 		return err
 	}
-	m := Workspace{Issue: issue, Dir: dir, GitDir: filepath.Join(registry, strconv.Itoa(issue)), Branch: branch, Attempt: 1, CreatedAt: at.UTC().Format(isoDay)}
+	// Git never gives that name to one: what it keeps of the folder that was kept apart may still have the number.
+	m.GitDir = filepath.Join(registry, strconv.Itoa(issue)+"-adopted")
 	m.GitFile = "gitdir: " + m.GitDir + "\n"
-	if m.StartSHA, err = w.sha(r, onGitHub(branch)); err != nil {
-		return err
-	}
 	m.Published = &Published{m.StartSHA, m.Attempt}
 	raw, err := json.Marshal(m)
 	if err != nil {
@@ -500,6 +524,58 @@ func (w *Workspaces) Adopt(r config.Repo, issue int, branch, createdAt string) e
 		return err
 	}
 	return w.write(m)
+}
+
+// cannotGoOn says whether a folder has to be left for its issue to go on from what is published. One that is half done or was tampered with is left as
+// it is: the next attempt says so.
+func (w *Workspaces) cannotGoOn(r config.Repo, m, published Workspace) (bool, error) {
+	if published.StartSHA == "" || assertComplete(r, m, true) != nil {
+		return false, nil
+	}
+	if head, err := w.headRef(m.GitDir); err != nil || strings.HasPrefix(head, "refs/heads/"+m.Branch+keptApart) { // it was cut
+		return err == nil, err
+	}
+	if top, err := topProblem(m.Dir); err != nil || top != "" {
+		return false, err
+	}
+	apart := false
+	err := w.sealed(m, func(s Workspace) error {
+		way, seen, err := w.wayTo(r, s, published.StartSHA)
+		apart = seen.Tampered == "" && (way == diverged || published.Branch != m.Branch)
+		return err
+	})
+	return apart, err
+}
+
+const keptApart = "-kept-" // and a number, after the folder and the branch
+
+// keepApart moves a folder next to its place, on a branch of its own. Git still knows it, and the engine does not.
+func (w *Workspaces) keepApart(r config.Repo, m Workspace) error {
+	head, err := w.headRef(m.GitDir)
+	if err != nil {
+		return err
+	}
+	for i := 1; ; i++ {
+		end := fmt.Sprintf("%s%d", keptApart, i)
+		branch, dir := m.Branch+end, m.Dir+end
+		if used, err := onDisk(dir); err != nil {
+			return err
+		} else if used {
+			continue
+		}
+		if head != "refs/heads/"+branch {
+			if tip, err := w.sha(r, "refs/heads/"+branch); err != nil {
+				return err
+			} else if tip != "" {
+				continue
+			}
+			if _, err := w.git(inRepo(r, "branch", "-m", strings.TrimPrefix(head, "refs/heads/"), branch)); err != nil {
+				return err
+			}
+		}
+		_, err := w.git(inRepo(r, "worktree", "move", m.Dir, dir))
+		return err
+	}
 }
 
 // An entry of a tree, or of the index, that is another repo.
@@ -540,35 +616,49 @@ func (w *Workspaces) reuse(r config.Repo, m Workspace, attempt int) (Workspace, 
 // Brings what the branch has on GitHub and the worktree does not, only when that loses nothing: otherwise a person decides.
 func (w *Workspaces) follow(r config.Repo, m Workspace) error {
 	remote, err := w.sha(r, onGitHub(m.Branch))
-	if err != nil {
-		return err
-	}
-	head, err := w.headSHA(m.GitDir)
 	if err != nil || remote == "" {
 		return err
+	}
+	way, seen, err := w.wayTo(r, m, remote)
+	if err != nil || way == upToDate || seen.Tampered != "" { // Inspect says it better
+		return err
+	}
+	if way == diverged {
+		return fail("Branch %s has commits on GitHub that are not in %s. %s", m.Branch, m.Dir, w.howToJoin(r, m))
+	}
+	_, err = w.git(inWorktree(m, seen.base, "merge", "--ff-only", "--quiet", remote))
+	return err
+}
+
+type way int
+
+const (
+	upToDate way = iota // it has that commit
+	forward             // it can go there, and loses nothing
+	diverged            // it has something of its own that is not there
+)
+
+// wayTo says how a worktree gets to a commit of GitHub. seen is only filled in if it is not up to date, and if it was tampered with the way is worth nothing.
+func (w *Workspaces) wayTo(r config.Repo, m Workspace, remote string) (to way, seen look, err error) {
+	head, err := w.headSHA(m.GitDir)
+	if err != nil {
+		return upToDate, seen, err
 	}
 	within := func(a, b string) (bool, error) {
 		r, err := w.git(inGitDir(m.GitDir, "merge-base", "--is-ancestor", a, b), 1)
 		return r.Code == 0, err
 	}
 	if here, err := within(remote, head); err != nil || here {
-		return err
+		return upToDate, seen, err
 	}
-	seen, err := w.examine(r, m)
-	if err != nil || seen.Tampered != "" { // Inspect says it better
-		return err
+	seen, err = w.examine(r, m)
+	if err != nil || seen.Tampered != "" || len(seen.dirty) > 0 {
+		return diverged, seen, err
 	}
-	behind := len(seen.dirty) == 0
-	if behind {
-		if behind, err = within(head, remote); err != nil {
-			return err
-		}
+	if behind, err := within(head, remote); err != nil || !behind {
+		return diverged, seen, err
 	}
-	if !behind {
-		return fail("Branch %s has commits on GitHub that are not in %s. %s", m.Branch, m.Dir, w.howToJoin(r, m))
-	}
-	_, err = w.git(inWorktree(m, seen.base, "merge", "--ff-only", "--quiet", remote))
-	return err
+	return forward, seen, nil
 }
 
 // The folder is the one that the owner knows, also while the worktree is sealed.

@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"agent-desk/internal/claude"
 	"agent-desk/internal/desk"
 	"agent-desk/internal/journal"
 )
@@ -172,16 +173,27 @@ func (e *Engine) takeHere(key string) (Answer, error) {
 	return TakenHere, nil
 }
 
-// adopt has the next attempt here go on from the pull request that the other computer opened, if this one has no folder of that issue.
+// adopt has the next attempt here go on from what the other computer published. With a session alive in the folder, or the owner inside, it is not
+// touched.
 func (e *Engine) adopt(c desk.Claim) error {
 	if !c.Issue {
 		return nil
 	}
 	x, p := e.issue(c.Key), e.view().PullOf(c.Repo, c.Number)
-	if x == nil || x.Worktree != nil || p == nil {
+	if x == nil || x.Worktree == nil && p == nil || x.Worktree != nil && x.Worktree.Stuck != "" {
 		return nil
 	}
-	return e.work.Adopt(x.Repo, x.Number, p.Branch, p.CreatedAt)
+	now, err := e.sessions.again(x.Key)
+	if errors.Is(err, errWait) || slices.ContainsFunc(now, func(s claude.Session) bool { return e.sessions.alive(s) && isOf(x.Key, s) }) {
+		return nil
+	} else if err != nil {
+		return err
+	}
+	branch, createdAt := "", ""
+	if p != nil {
+		branch, createdAt = p.Branch, p.CreatedAt
+	}
+	return e.work.Adopt(x.Repo, x.Number, branch, createdAt)
 }
 
 // ---- what a late list does not show yet ----

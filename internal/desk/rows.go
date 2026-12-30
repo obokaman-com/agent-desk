@@ -65,7 +65,11 @@ func (l *listing) issues() {
 			r = nil
 		}
 		j.ofIssue(t, r)
-		j.elsewhere(t.Elsewhere || r != nil && r.Elsewhere)
+		if t.Elsewhere {
+			j.elsewhere(t.Key)
+		} else if r != nil && r.Elsewhere { // only its pull request: the issue is closed
+			j.elsewhere(r.Key)
+		}
 		if j.Turn == TurnDone && slices.ContainsFunc(l.Open, func(o OpenIssue) bool { return (o.Mine || o.Assigned) && o.Key == t.Key }) {
 			l.before[t.Key] = t // no agent has it, and it is open: it is one that can begin
 			continue
@@ -113,7 +117,9 @@ func (l *listing) reviews() {
 			j.Author = OrNull(r.Author)
 		}
 		j.ofReview(r)
-		j.elsewhere(r.Elsewhere)
+		if r.Elsewhere {
+			j.elsewhere(r.Key)
+		}
 		l.rows = append(l.rows, j)
 	}
 }
@@ -248,7 +254,7 @@ func (l *listing) line() {
 			if l.Sessions < 2 { // with more, nobody knows which one ends first
 				ahead = j.name()
 			}
-		case j.Turn != TurnWaiting, j.Elsewhere:
+		case j.Turn != TurnWaiting, j.Elsewhere != "":
 		case t != nil && t.Label == StageReady:
 			workers = append(workers, j)
 		case t != nil && t.Label != StageReview:

@@ -104,8 +104,7 @@ func (o *office) changes(from int) []string {
 }
 
 type rowSeen struct {
-	ID, Turn, What string
-	Elsewhere      bool
+	ID, Turn, What, Elsewhere string
 }
 
 func (o *office) rowOf(id string) (row rowSeen) {
@@ -131,10 +130,10 @@ func TestTwoComputersAndOneIssue(t *testing.T) {
 	if got := b.changes(0); len(got) != 0 || !a.has(issue7) || b.has(issue7) {
 		t.Errorf("the second one changed %q, and the refs are %v", got, a.refs)
 	}
-	if r := b.rowOf(key); r != (rowSeen{key, "waiting", itHas, true}) || len(b.problems()) != 0 || len(b.notices) != 0 {
+	if r := b.rowOf(key); r != (rowSeen{key, "waiting", itHas, key}) || len(b.problems()) != 0 || len(b.notices) != 0 {
 		t.Errorf("its row is %+v, with %q and %v", r, b.problems(), b.notices)
 	}
-	if r := a.rowOf(key); r.Elsewhere || r.Turn != "agent" {
+	if r := a.rowOf(key); r.Elsewhere != "" || r.Turn != "agent" {
 		t.Errorf("that of the first one is %+v", r)
 	}
 }
@@ -342,6 +341,47 @@ func TestTakesOneThatIsPublished(t *testing.T) {
 	}
 }
 
+// The first one left files that were not published, and the other one published since: it begins from what is on GitHub, and what it had is kept apart.
+func TestTakesBackOneThatIsPublished(t *testing.T) {
+	a := newOffice(t)
+	b := a.another(t)
+	a.pass(0, true)
+	a.write("workspaces/widgets/7/mine.go", "package mine\n")
+	b.pass(0, true)
+	if answer, err := b.e.takeHere(key); answer != TakenHere || err != nil {
+		t.Fatalf("got %s, %v", answer, err)
+	}
+	b.pass(second, true)
+	b.done(doneText)
+	b.goOn(time.Minute)
+	a.now = b.now
+	a.goOn(time.Minute)
+	if answer, err := a.e.takeHere(key); answer != TakenHere || err != nil {
+		t.Fatalf("got %s, %v", answer, err)
+	}
+	a.pass(second, true)
+	a.launched("widgets#7 i1")
+	a.comments("7", "/agent and the tests")
+	a.goOn(time.Minute)
+	a.launched("widgets#7 i1", "widgets#7 i2")
+	theirs, err := os.ReadFile(filepath.Join(a.data(), "workspaces/widgets/7/s1.go"))
+	if err != nil || !strings.Contains(string(theirs), "package a") {
+		t.Errorf("it does not have what was published: %q, %v", theirs, err)
+	}
+	if _, err := os.Stat(filepath.Join(a.data(), "workspaces/widgets/7/mine.go")); err == nil {
+		t.Error("it begins with what was left here")
+	}
+	if kept, err := os.ReadFile(filepath.Join(a.data(), "workspaces/widgets/7-kept-1/mine.go")); err != nil || string(kept) != "package mine\n" {
+		t.Errorf("what it had is not kept: %q, %v", kept, err)
+	}
+	a.write("workspaces/widgets/7/more.go", "package a\n")
+	a.done(doneText)
+	a.goOn(time.Minute)
+	if len(a.pulls) != 1 || a.labels(7) != "implemented" {
+		t.Errorf("there are %d pull requests, and the issue has %q", len(a.pulls), a.labels(7))
+	}
+}
+
 func TestTwoComputersAndOneReview(t *testing.T) {
 	a := reviewed(t)
 	b := a.another(t)
@@ -350,7 +390,7 @@ func TestTwoComputersAndOneReview(t *testing.T) {
 	b.goOn(time.Minute)
 	a.launched("desk-review widgets#9 r1")
 	b.launched()
-	if r := b.rowOf(own); !a.has(pull9) || r.What != itHas || !r.Elsewhere {
+	if r := b.rowOf(own); !a.has(pull9) || r.What != itHas || r.Elsewhere != own {
 		t.Fatalf("the refs are %v, and the other one says %+v", a.refs, r)
 	}
 	if answer, err := b.e.takeHere(own); answer != TakenHere || err != nil {

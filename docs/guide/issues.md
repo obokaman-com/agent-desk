@@ -34,6 +34,10 @@ are on the board of the one that has it.
 To go on with it on another one, open its row there and press `Take it here`. It starts again on that computer, from what is on GitHub, and the first
 one stops within a minute. **What the first one had not published stays there**, in its folder: wait for it to publish if you want that work.
 
+If you take back an issue and this computer still had work of its own, it goes on with it when the other one has published nothing since. If it has, it
+starts clean from what is on GitHub, and the old folder is kept whole in `~/.agent-desk/workspaces/<repository>/<number>-kept-1`. Nothing deletes it:
+take what you want from it, and then remove it with `git worktree remove --force <folder>` in your copy of the repository.
+
 A computer that is off, or closed for the weekend, keeps what it has. Take it from another one if you do not want to wait. All of them need a version of
 Agent Desk that has this: an older one does not know what the others have.
 

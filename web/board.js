@@ -1734,7 +1734,7 @@ const unstarted = (j) => j.open !== null
 function waitingFor(j, t, r) {
   if (j.held) return [holdSaid(held.get(j.id)), [el('p', {}, held.get(j.id).act === 'discard' ? 'Nothing is posted. It goes back to where it was before the review.' : held.get(j.id).act === 'merge' ? (j.held === 'sent' ? 'GitHub is merging it…' : 'It is merged in a few seconds.') : j.held === 'sent' ? 'Sending it…' : 'It goes out in a few seconds.')], [j.held === 'yes' && verb('Undo', 'u', () => undo(j.id))]]
   if (j.elsewhere) return [j.what, [el('p', {}, 'It is worked on there, and what it needs from you is there too.')],
-    [act1(takingHere, j.task || j.review, 'Take it here', 'Taking it…', 't', takeHere, 'This computer goes on with it. What the other one has not published stays there'), openPull(j, 'quiet') || onGitHub(j)]]
+    [act1(takingHere, j.elsewhere, 'Take it here', 'Taking it…', 't', takeHere, 'This computer goes on with it. What the other one has not published stays there'), openPull(j, 'quiet') || onGitHub(j)]]
   if (j.waits === 'approval') {
     const { by, before } = r.awaits, who = whoAll, asked = askedOf(j)
     return [asked.length ? `Waiting for ${who(asked)}` : 'Needs an approval', [el('p', {}, by.length ? `${who(by)} approved it, and GitHub asks for more.` : before.length ? `${who(before)} approved an earlier commit. GitHub asks for an approval of the last one.` : 'GitHub does not merge it until somebody else approves it.'), el('p', {}, asked.length ? `GitHub has asked ${who(asked)} for a review.` : 'Nobody has been asked yet.'), el('p', {}, 'It comes back to your turn when they approve it, comment or ask for changes, with a notice.'), verdictBox(r)], [askWho(j, r, asked.length ? 'quiet' : 'commit'), openPull(j, 'quiet')]]
